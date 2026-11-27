@@ -212,6 +212,7 @@ $('#btn-aereo').onclick = () => setMode('aereo');
 $('#btn-caminar').onclick = () => startWalk();
 $('#btn-certeza').onclick = () => toggleCerteza();
 $('#btn-fuentes').onclick = () => showFuentes();
+$('#btn-contacto').onclick = () => { $('#mas').hidden = true; $('#btn-mas').classList.remove('on'); showContacto(); };
 $('#btn-autor').onclick = () => { $('#mas').hidden = true; $('#btn-mas').classList.remove('on'); showBienvenida(); };
 const alternarMapa = () => { const m = $('#minimapa'); const on = isTouch || innerWidth <= 640 ? document.body.classList.toggle('mapa-abierto') : !m.classList.toggle('oculto'); $('#btn-mapa').classList.toggle('activo', on); };
 $('#btn-mapa').onclick = alternarMapa;
@@ -347,14 +348,58 @@ const AUTOR_HTML = `
       </div>
     </div>
     <p>Es un proyecto personal, no un trabajo académico. No soy historiador: armé esta reconstrucción de Montevideo hacia 1810 con planos, catastros y fuentes libres, y por eso cada pieza dice de dónde sale y qué tan segura es. Lo que no tiene fuente está marcado como supuesto.</p>
-    <p>Si encontrás un error, tenés un plano o un dato que me falta, escribime. Más sobre mí y otros proyectos en <a href="https://gustavguez.com" target="_blank" rel="noopener">gustavguez.com</a>.</p>
-    <p class="autor-links"><a class="boton" href="mailto:gustavguez@gmail.com?subject=Ciudadela%203D">gustavguez@gmail.com</a> <a class="boton" href="https://gustavguez.com" target="_blank" rel="noopener">gustavguez.com</a></p>`;
+    <p>Si encontrás un error, tenés un plano, fotos o un dato que me falta, escribime desde el formulario. Más sobre mí y otros proyectos en <a href="https://gustavguez.com" target="_blank" rel="noopener">gustavguez.com</a>.</p>
+    <p class="autor-links"><button type="button" class="boton" data-contacto>Escribime</button> <a class="boton" href="https://gustavguez.com" target="_blank" rel="noopener">gustavguez.com</a></p>`;
 function showBienvenida() {
   $('#modal-cuerpo').innerHTML = `<h2>Montevideo amurallado</h2>${AUTOR_HTML}<p class="credito">El dibujo a tinta, la línea de tiempo y buena parte del método vienen del <a href="https://baires.mormon.garden" target="_blank" rel="noopener">visor de Buenos Aires de 1867</a> de @mormonnegro (<a href="https://github.com/mormonnegro/baires-interactivo" target="_blank" rel="noopener">código MIT</a>).</p><div class="empezar-pie"><button type="button" id="empezar" class="boton lleno">Entrar al mapa</button></div>`;   // v52: fijo al pie (Gus: en el celular no se veía)
   $('#modal').classList.add('abierto', 'bienvenida');
   // v47-49 (Gus): al entrar, la cámara gira y se acerca hasta quedar de frente a la Puerta de la Ciudadela
   $('#empezar').onclick = () => { $('#modal').classList.remove('abierto', 'bienvenida'); if (mode === 'aereo') irAPuerta(); };
 }
+
+// Formulario de contacto (Gus: reclamos, mejoras, bugs y fotos de lugares, sin publicar su mail).
+// Lo recibe Netlify Forms: el <form name="contacto"> oculto de index.html es el que Netlify detecta al publicar.
+function showContacto() {
+  const donde = $('#donde')?.textContent.trim();
+  $('#modal-cuerpo').innerHTML = `
+    <h2>Escribime</h2>
+    <p>Contame si algo está mal o no anda, qué te gustaría que tenga, o mandame fotos de un lugar. Me llega directo.</p>
+    <form id="form-contacto" name="contacto" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="contacto">
+      <input type="hidden" name="contexto" value="${`Año ${anioVista}${donde ? `. ${donde}` : ''}`.replace(/[&"<>]/g, (c) => `&#${c.charCodeAt(0)};`)}">
+      <p hidden><label>No completar: <input name="bot-field"></label></p>
+      <label>Tipo<select name="tipo" required>
+        <option value="">Elegí uno…</option>
+        <option value="Reclamo">Reclamo o pedido de cambio</option>
+        <option value="Mejora">Mejora o aporte (fotos, datos de un lugar)</option>
+        <option value="Bug">Bug: algo no anda</option>
+      </select></label>
+      <label>Tu mail<input type="email" name="email" required autocomplete="email" placeholder="para poder responderte"></label>
+      <label>Link a fotos <small>(opcional: carpeta de Google Drive o OneDrive)</small><input type="url" name="fotos" inputmode="url" placeholder="https://"></label>
+      <label>Mensaje<textarea name="mensaje" rows="5" required placeholder="Qué lugar, qué ves mal o qué sugerís"></textarea></label>
+      <button type="submit" class="boton lleno">Enviar</button>
+      <p class="tenue" id="contacto-estado" aria-live="polite"></p>
+    </form>`;
+  const f = $('#form-contacto');
+  f.addEventListener('keydown', (e) => e.stopPropagation());   // que escribir no mueva la cámara ni abra el buscador
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const estado = $('#contacto-estado'), btn = f.querySelector('button[type="submit"]');
+    btn.disabled = true; estado.textContent = 'Enviando…';
+    try {
+      const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(f)).toString() });
+      if (!r.ok) throw new Error(r.status);
+      $('#modal-cuerpo').innerHTML = '<h2>¡Gracias!</h2><p>Me llegó tu mensaje. Si hace falta, te respondo al mail que dejaste.</p>';
+    } catch {
+      btn.disabled = false; estado.textContent = 'No se pudo enviar. Probá de nuevo en un rato.';
+    }
+  });
+  $('#modal').classList.remove('bienvenida');
+  $('#modal').classList.add('abierto');
+  if (mode === 'caminar' && !isTouch) document.exitPointerLock?.();
+  f.querySelector('select').focus({ preventScroll: true });
+}
+$('#modal-cuerpo').addEventListener('click', (e) => { if (e.target.closest('[data-contacto]')) showContacto(); });
 
 function showFuentes() {
   const leg = Object.values(CERTEZA).map((c) => `<li><span class="dot" style="background:${c.color}"></span>${c.etiqueta}</li>`).join('');

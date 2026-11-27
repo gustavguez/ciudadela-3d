@@ -304,3 +304,13 @@ body.con-tiempo #toast { top: calc(var(--g) + var(--st) + 120px); }
 #misiones .fin { font-weight: bold; color: var(--rojo); }
 #misiones .empezar { margin-top: 10px; width: 100%; padding: 8px; background: var(--tinta); color: var(--papel); border: 0; cursor: pointer; font: inherit; }
 @media (max-width: 600px) { #misiones { top: 70px; right: 16px; max-height: calc(100vh - 230px); } }
+
+/* Formulario de contacto (Netlify Forms) */
+#form-contacto { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; }
+#form-contacto label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-variant: small-caps; letter-spacing: .06em; }
+#form-contacto label small { font-variant: normal; letter-spacing: 0; font-style: italic; }
+#form-contacto input, #form-contacto select, #form-contacto textarea { font: inherit; font-size: 16px; font-variant: normal; letter-spacing: 0; color: var(--tinta); background: var(--papel-claro); border: 1px solid var(--tinta); border-radius: 0; padding: 8px 10px; width: 100%; box-sizing: border-box; }
+#form-contacto textarea { resize: vertical; min-height: 110px; }
+#form-contacto input:focus, #form-contacto select:focus, #form-contacto textarea:focus { outline: 2px solid var(--tinta-suave); outline-offset: 1px; }
+#form-contacto button[disabled] { opacity: .6; cursor: default; }
+#contacto-estado { margin: 0; min-height: 1.2em; }

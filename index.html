@@ -77,6 +77,7 @@
     <button id="btn-mapa" type="button" title="Minimapa (M)">Minimapa</button>
     <button id="btn-fuentes" type="button">Cómo está hecho y fuentes</button>
     <button id="btn-autor" type="button">Sobre el autor y contacto</button>
+    <button id="btn-contacto" type="button">Avisar un error o sugerir algo</button>
   </div>
 
   <!-- La línea de tiempo -->
@@ -115,6 +116,10 @@
   <aside id="info" class="panel"><button id="cerrar-info" aria-label="Cerrar">×</button><div id="info-cuerpo"></div></aside>
   <div id="modal"><div class="caja panel"><button id="cerrar-modal" aria-label="Cerrar">×</button><div id="modal-cuerpo"></div></div></div>
   <div id="pausa"><div class="caja panel"><h2>Pausa</h2><button id="pausa-seguir">Seguir caminando</button><button id="pausa-aereo">Desde arriba</button></div></div>
+  <!-- Netlify Forms detecta este formulario al publicar; el que se ve se arma en js/main.js (showContacto) con los mismos campos -->
+  <form name="contacto" data-netlify="true" netlify-honeypot="bot-field" hidden>
+    <input name="bot-field"><input name="contexto"><select name="tipo"></select><input name="email" type="email"><input name="fotos" type="url"><textarea name="mensaje"></textarea>
+  </form>
   <div id="toast"></div>
   <div id="cargando"><div class="cargando-caja"><b>Montevideo amurallado</b><span>Preparando…</span><i></i></div></div>
 
