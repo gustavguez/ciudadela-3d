@@ -32,5 +32,5 @@ Si el repositorio va a ser privado, se puede copiar el contenido del zip privado
 
 ## Antes de hacerlo público
 
-- Elegir una licencia para el código del visor (ver `LICENCIAS.md`; hoy dice «a decidir»).
+- La licencia del código ya está elegida: MIT (ver `LICENSE` y `LICENCIAS.md`).
 - Los datos de OpenStreetMap (ODbL) piden atribución: ya está en `LICENCIAS.md` y en la ficha S56.

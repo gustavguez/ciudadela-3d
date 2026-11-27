@@ -2,7 +2,7 @@
 
 ## Código de este visor
 
-Sin licencia definida todavía (a decidir al publicar el repositorio).
+Licencia MIT, © 2026 Gustavo Rodríguez (ver `LICENSE`). Cubre el código del visor y las herramientas; los datos, fotos e imágenes de terceros conservan su propia licencia, detallada abajo.
 
 ## Código de terceros incluido o adaptado
 
