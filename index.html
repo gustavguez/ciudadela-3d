@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <!-- analytics:inicio (Google Tag Manager GTM-N32H8SLD; no va en el artifact de claude.ai, que no permite scripts de terceros) -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-N32H8SLD');</script>
+  <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());</script>
+  <!-- analytics:fin -->
+  <meta name="theme-color" content="#1d1a17">
+  <title>Montevideo amurallado, c. 1810</title>
+  <meta name="description" content="Reconstrucción 3D navegable de la Ciudadela y el Montevideo colonial amurallado, c. 1810, dibujada a tinta sobre el plano, con fuentes y grado de certeza.">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+  { "imports": { "three": "./vendor/three/three.module.min.js", "three/addons/": "./vendor/three/addons/" } }
+  </script>
+</head>
+<body data-modo="aereo">
+  <!-- analytics:inicio --><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N32H8SLD" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript><!-- analytics:fin -->
+  <div id="app"></div>
+
+  <!-- La cartela: título, buscador y dónde estás -->
+  <header id="cartela" class="panel">
+    <button id="titulo" type="button" title="Qué es esto, cómo se hizo y las fuentes">
+      <strong>Montevideo amurallado</strong>
+      <span id="subtitulo">La Ciudadela y la ciudad colonial, c. 1810</span>
+    </button>
+    <div id="busca">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3.5a6.5 6.5 0 1 0 3.9 11.7l4.5 4.5 1.4-1.4-4.5-4.5A6.5 6.5 0 0 0 10 3.5zm0 2a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9z"/></svg>
+      <input id="buscar" type="search" autocomplete="off" spellcheck="false" placeholder="Buscar un lugar, una calle o «Sarandí y Ituzaingó»" aria-label="Buscar">
+      <ul id="resultados" role="listbox" hidden></ul>
+    </div>
+    <p id="donde" aria-live="polite"></p>
+  </header>
+
+  <!-- Los botones de abajo -->
+  <nav id="botones" aria-label="Herramientas">
+    <span class="grupo">
+      <button id="btn-aereo" class="panel" type="button" title="Vista desde arriba (V)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.3c.9 0 1.5 1.1 1.5 2.7v4.2l7.5 4.5v2.1l-7.5-2.5v4.3l2.3 1.7v1.6L12 19.8l-3.8 1.1v-1.6l2.3-1.7v-4.3L3 15.8v-2.1l7.5-4.5V5c0-1.6.6-2.7 1.5-2.7z"/></svg><span class="rot">Desde arriba</span></button>
+      <button id="btn-caminar" class="panel" type="button" title="Caminar por la ciudad (V)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.2" cy="4.2" r="2.1"/><path d="M11 7.9 7.3 9.8v4.4h1.9v-3.2l1.5-.7-1.8 10.5h2l1.3-6.2 2.2 2.4v3.8h1.9v-5.1l-2.1-2.6.6-3c1.1 1.4 2.7 2.2 4.5 2.2V10.5c-1.5 0-2.8-.8-3.5-2.1l-.9-1.5C14.2 6 13 5.6 12 6z"/></svg><span class="rot">Caminar</span></button>
+    </span>
+    <button id="btn-plano" class="panel" type="button" title="Acostar la ciudad sobre el plano (P)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20zm2 1.3v9.2l3-1.2V6.6zm5-1.2v9.2l4 1.7V8.3zm6 1.7v9.2l3-1.2V7.3z"/></svg><span class="rot">Ver el plano</span></button>
+    <button id="btn-hoy" class="panel" type="button" title="Las calles de hoy, en rojo (H)" aria-label="Ver lo de hoy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v5h6V2h2v5h5v2h-5v6h5v2h-5v5h-2v-5H9v5H7v-5H2v-2h5V9H2V7h5zm2 7v6h6V9z"/></svg><span class="rot">Ver lo de hoy</span></button>
+    <button id="btn-tiempo" class="panel" type="button" title="Línea de tiempo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 2a7 7 0 1 1 0 14 7 7 0 0 1 0-14zm-1 2v5.4l4.3 2.6 1-1.7-3.3-2V7z"/></svg><span class="rot">Años</span></button>
+    <button id="btn-misiones" class="panel" type="button" title="Misiones: el modo juego"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h2v18H5zm3 1h10l-2.5 4L18 12H8z"/></svg><span class="rot">Misiones</span></button>
+    <button id="btn-paseo" class="panel" type="button" title="Paseo: un vuelo por los lugares importantes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a3 3 0 0 1 3 3v10a2 2 0 0 1-1 1.7V20a1 1 0 0 1-1 1h-1.5a1 1 0 0 1-1-1v-1.5h-9V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-2.3A2 2 0 0 1 3 16V6a3 3 0 0 1 3-3zm0 2a1 1 0 0 0-1 1v5h14V6a1 1 0 0 0-1-1zm1.5 8.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm9 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></svg><span class="rot">Paseo</span></button>
+    <button id="btn-color" class="panel icono" type="button" aria-pressed="false" title="Ver en color (K)" aria-label="Ver en color"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6c3.7 4.4 6.1 7.7 6.1 11a6.1 6.1 0 0 1-12.2 0c0-3.3 2.4-6.6 6.1-11z"/></svg></button>
+    <button id="btn-mas" class="panel icono" type="button" aria-haspopup="true" aria-expanded="false" title="Más" aria-label="Más opciones"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
+  </nav>
+  <div id="mas" class="panel" hidden>
+    <select id="recorridos" aria-label="Ir a un lugar"><option value="">Ir a…</option></select>
+    <button id="btn-certeza" type="button" title="Capa de certeza (C)">Qué es dato y qué supuesto</button>
+    <button id="btn-mapa" type="button" title="Minimapa (M)">Minimapa</button>
+    <button id="btn-fuentes" type="button">Cómo está hecho y fuentes</button>
+    <button id="btn-autor" type="button">Sobre el autor y contacto</button>
+  </div>
+
+  <!-- La línea de tiempo -->
+  <div id="tiempo" class="panel">
+    <div class="fila"><span id="anio-rotulo">1810</span><input id="anio" type="range" step="1" aria-label="Año"></div>
+    <div id="tiempo-marcas"></div>
+    <div class="pie-fila"><p id="tiempo-pie"></p><button id="ver-eventos" type="button">Ver eventos</button></div>
+  </div>
+
+  <!-- Lo de hoy -->
+  <div id="leyenda-hoy" class="panel"><b>La ciudad de hoy, sobre el plano</b><span><i class="l"></i>calles actuales</span><small>Calles: Intendencia de Montevideo (vía mvdgis)</small></div>
+
+  <!-- El paseo -->
+  <aside id="paseo" class="panel" hidden aria-live="polite"></aside>
+
+  <div id="leyenda" class="panel oculto"></div>
+  <div id="minimapa" class="panel"><canvas width="240" height="176"></canvas></div>
+
+  <!-- HUD de caminata -->
+  <div id="mira"></div>
+  <div id="prompt"></div>
+  <div id="ayuda" class="solo-desktop solo-caminar">WASD mover · mouse mirar · Shift correr · Espacio saltar · <b>E</b> interactuar · V desde arriba · Esc pausa</div>
+  <p id="ayuda-aerea" class="solo-aereo solo-desktop">arrastrá para moverte · rueda para acercarte · botón derecho para girar · doble clic para caminar ahí · <b>/</b> buscar</p>
+
+  <!-- Controles táctiles -->
+  <div id="touch-capa"></div>
+  <div id="joystick"><div id="knob"></div></div>
+  <div id="acciones">
+    <button id="t-accion" class="grande"><b>✋</b><span>Acción</span></button>
+    <button id="t-saltar"><b>⤒</b><span>Saltar</span></button>
+    <button id="t-correr"><b>»</b><span>Correr</span></button>
+    <button id="t-info"><b>i</b><span>Info</span></button>
+    <button id="t-aereo"><b>⌂</b><span>Arriba</span></button>
+  </div>
+
+  <aside id="info" class="panel"><button id="cerrar-info" aria-label="Cerrar">×</button><div id="info-cuerpo"></div></aside>
+  <div id="modal"><div class="caja panel"><button id="cerrar-modal" aria-label="Cerrar">×</button><div id="modal-cuerpo"></div></div></div>
+  <div id="pausa"><div class="caja panel"><h2>Pausa</h2><button id="pausa-seguir">Seguir caminando</button><button id="pausa-aereo">Desde arriba</button></div></div>
+  <div id="toast"></div>
+  <div id="cargando"><div class="cargando-caja"><b>Montevideo amurallado</b><span>Preparando…</span><i></i></div></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

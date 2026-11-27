@@ -1,0 +1,7773 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.4 2390de5a",
+  "osm3s": {
+    "timestamp_osm_base": "2026-11-25T14:32:29Z",
+    "copyright": "The data included in this document is from [www.openstreetmap.org](https://www.openstreetmap.org). The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 917322276,
+  "lat": -34.9053462,
+  "lon": -56.1970856,
+  "tags": {
+    "button_operated": "no",
+    "crossing": "traffic_signals",
+    "highway": "traffic_signals",
+    "traffic_signals:sound": "no",
+    "traffic_signals:vibration": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 917370760,
+  "lat": -34.9063847,
+  "lon": -56.1981151,
+  "tags": {
+    "button_operated": "no",
+    "crossing": "traffic_signals",
+    "highway": "traffic_signals",
+    "traffic_signals:sound": "no",
+    "traffic_signals:vibration": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 917431554,
+  "lat": -34.9075468,
+  "lon": -56.2015752,
+  "tags": {
+    "highway": "stop"
+  }
+},
+{
+  "type": "node",
+  "id": 917511160,
+  "lat": -34.9045044,
+  "lon": -56.1983113,
+  "tags": {
+    "button_operated": "no",
+    "crossing": "traffic_signals",
+    "highway": "traffic_signals",
+    "traffic_signals:sound": "no",
+    "traffic_signals:vibration": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 917541357,
+  "lat": -34.9055016,
+  "lon": -56.1993468,
+  "tags": {
+    "button_operated": "no",
+    "crossing": "traffic_signals",
+    "highway": "traffic_signals",
+    "traffic_signals:sound": "no",
+    "traffic_signals:vibration": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 917546404,
+  "lat": -34.9065148,
+  "lon": -56.2008884,
+  "tags": {
+    "crossing": "uncontrolled",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 917586289,
+  "lat": -34.9082816,
+  "lon": -56.1979122,
+  "tags": {
+    "button_operated": "no",
+    "crossing": "traffic_signals",
+    "highway": "traffic_signals",
+    "traffic_signals:sound": "no",
+    "traffic_signals:vibration": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 917597065,
+  "lat": -34.9054263,
+  "lon": -56.1982128,
+  "tags": {
+    "button_operated": "no",
+    "crossing": "traffic_signals",
+    "highway": "traffic_signals",
+    "traffic_signals:sound": "no",
+    "traffic_signals:vibration": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 917598243,
+  "lat": -34.9070757,
+  "lon": -56.2006784,
+  "tags": {
+    "highway": "traffic_signals"
+  }
+},
+{
+  "type": "node",
+  "id": 917606900,
+  "lat": -34.9046045,
+  "lon": -56.1994274,
+  "tags": {
+    "button_operated": "no",
+    "crossing": "traffic_signals",
+    "highway": "traffic_signals",
+    "traffic_signals:sound": "no",
+    "traffic_signals:vibration": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 917609087,
+  "lat": -34.9083562,
+  "lon": -56.1990387,
+  "tags": {
+    "button_operated": "no",
+    "crossing": "traffic_signals",
+    "highway": "traffic_signals",
+    "traffic_signals:sound": "no",
+    "traffic_signals:vibration": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 917671857,
+  "lat": -34.9073606,
+  "lon": -56.1980046,
+  "tags": {
+    "button_operated": "no",
+    "crossing": "traffic_signals",
+    "highway": "traffic_signals",
+    "traffic_signals:sound": "no",
+    "traffic_signals:vibration": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 917686942,
+  "lat": -34.9063142,
+  "lon": -56.1970043,
+  "tags": {
+    "button_operated": "no",
+    "crossing": "traffic_signals",
+    "highway": "traffic_signals",
+    "traffic_signals:sound": "no",
+    "traffic_signals:vibration": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 945594974,
+  "lat": -34.9074753,
+  "lon": -56.1986295,
+  "tags": {
+    "addr:city": "Montevideo",
+    "addr:country": "UY",
+    "addr:housenumber": "822,824",
+    "addr:street": "San José",
+    "amenity": "community_centre",
+    "check_date": "2023-12-14",
+    "email": "hola@animaespacio.org",
+    "mvdgis:cod_nombre": "6300",
+    "mvdgis:padron": "5851",
+    "name": "Anima Espacio Cultural",
+    "phone": "+598 2410 8826",
+    "website": "https://www.animaespacio.org",
+    "wikidata": "Q96005947",
+    "wikimedia_commons": "Category:Ánima Espacio Cultural"
+  }
+},
+{
+  "type": "node",
+  "id": 953062203,
+  "lat": -34.9070916,
+  "lon": -56.2016946,
+  "tags": {
+    "amenity": "pub",
+    "name": "The Shannon Irish Pub"
+  }
+},
+{
+  "type": "node",
+  "id": 953062206,
+  "lat": -34.9071768,
+  "lon": -56.2016680,
+  "tags": {
+    "amenity": "pub"
+  }
+},
+{
+  "type": "node",
+  "id": 953062208,
+  "lat": -34.9069924,
+  "lon": -56.2017460,
+  "tags": {
+    "amenity": "pub",
+    "name": "El Pony Pisador"
+  }
+},
+{
+  "type": "node",
+  "id": 953062210,
+  "lat": -34.9069085,
+  "lon": -56.2017867,
+  "tags": {
+    "amenity": "pub"
+  }
+},
+{
+  "type": "node",
+  "id": 953062213,
+  "lat": -34.9070902,
+  "lon": -56.2018818,
+  "tags": {
+    "amenity": "pub",
+    "name": "El pony pisador"
+  }
+},
+{
+  "type": "node",
+  "id": 953062214,
+  "lat": -34.9072987,
+  "lon": -56.2013957,
+  "tags": {
+    "addr:city": "Montevideo",
+    "addr:country": "UY",
+    "addr:housenumber": "1306",
+    "addr:postcode": "11000",
+    "addr:street": "Bacacay",
+    "amenity": "cafe",
+    "contact:instagram": "cafe_ladiaria",
+    "indoor_seating": "yes",
+    "name": "La Diaria",
+    "opening_hours": "Mo-Tu 12:00-20:00;We-Fr 12:00-00:00;Sa-Su 16:30-00:00",
+    "outdoor_seating": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1167139189,
+  "lat": -34.9058186,
+  "lon": -56.1995694,
+  "tags": {
+    "addr:city": "Montevideo",
+    "addr:country": "UY",
+    "addr:housenumber": "759",
+    "addr:postcode": "11100",
+    "addr:street": "Plaza Independencia",
+    "brand": "Radisson",
+    "fax": "+598 2902 1628",
+    "name": "Radisson Montevideo Victoria Plaza Hotel",
+    "phone": "+598 2902 0111",
+    "tourism": "hotel",
+    "website": "https://www.radisson.com/montevideo-hotel-uy-11100/urumont",
+    "wikidata": "Q7281352",
+    "wikimedia_commons": "Category:Radisson Montevideo Victoria Plaza Hotel",
+    "wikipedia": "es:Radisson Montevideo Victoria Plaza Hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1167175489,
+  "lat": -34.9051671,
+  "lon": -56.2012263,
+  "tags": {
+    "addr:city": "Montevideo",
+    "addr:country": "UY",
+    "addr:housenumber": "1416",
+    "addr:street": "Juncal",
+    "amenity": "fast_food",
+    "cuisine": "empanada",
+    "name": "Empanadas 9 Reinas",
+    "website": "http://empanadas9reinas.uy"
+  }
+},
+{
+  "type": "node",
+  "id": 1315455459,
+  "lat": -34.9064536,
+  "lon": -56.2012689,
+  "tags": {
+    "addr:city": "Montevideo",
+    "addr:country": "UY",
+    "addr:housenumber": "689",
+    "addr:street": "Sarandí",
+    "amenity": "bank",
+    "branch": "Peatonal Sarandí",
+    "name": "BBVA",
+    "operator": "Banco Bilbao Vizcaya Argentaria Uruguay S.A.",
+    "phone": "+598 2915 8115"
+  }
+},
+{
+  "type": "node",
+  "id": 1894028842,
+  "lat": -34.9065261,
+  "lon": -56.2008106,
+  "tags": {
+    "historic": "city_gate",
+    "name": "Puerta de la Ciudadela",
+    "tourism": "attraction",
+    "wheelchair": "yes",
+    "wikidata": "Q5124182",
+    "wikimedia_commons": "Category:Puerta de la Ciudadela, Montevideo",
+    "wikipedia": "es:Puerta de la Ciudadela"
+  }
+},
+{
+  "type": "node",
+  "id": 1901780184,
+  "lat": -34.9064988,
+  "lon": -56.2007567,
+  "tags": {
+    "highway": "traffic_signals"
+  }
+},
+{
+  "type": "node",
+  "id": 1901780204,
+  "lat": -34.9069820,
+  "lon": -56.1996303,
+  "tags": {
+    "crossing": "uncontrolled",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 1901780214,
+  "lat": -34.9071065,
+  "lon": -56.1996924,
+  "tags": {
+    "crossing": "uncontrolled",
+    "highway": "crossing",
+    "kerb": "lowered"
+  }
+},
+{
+  "type": "node",
+  "id": 1911677010,
+  "lat": -34.9055656,
+  "lon": -56.1983130,
+  "tags": {
+    "addr:city": "Montevideo",
+    "addr:country": "UY",
+    "addr:housenumber": "1397",
+    "addr:street": "Andes",
+    "amenity": "pharmacy",
+    "branch": "Mayo",
+    "dispensing": "yes",
+    "name": "Pigalle",
+    "old_name": "Mayo",
+    "opening_hours": "Mo-Fr 08:00-21:00; Sa 08:00-16:00",
+    "phone": "+598 2900 6659"
+  }
+},
+{
+  "type": "node",
+  "id": 1912798200,
+  "lat": -34.9064382,
+  "lon": -56.2010223,
+  "tags": {
+    "addr:city": "Montevideo",
+    "addr:country": "UY",
+    "addr:housenumber": "699",
+    "addr:street": "Sarandí",
+    "amenity": "pharmacy",
+    "branch": "30 - Ciudad Vieja",
+    "check_date": "2025-09-11",
+    "check_date:opening_hours": "2025-09-11",
+    "dispensing": "yes",
+    "name": "San Roque",
+    "opening_hours": "Mo-Sa 08:00-20:00;Su 10:00-18:00",
+    "phone": "+598 2916 2962"
+  }
+},
+{
+  "type": "node",
+  "id": 2342853423,
+  "lat": -34.9073764,
+  "lon": -56.2004332,
+  "tags": {
+    "addr:street": "Plaza Independencia",
+    "amenity": "atm",
+    "cash_in": "yes",
+    "check_date": "2023-06-28",
+    "currency:USD": "yes",
+    "currency:UYU": "yes",
+    "drive_through": "no",
+    "indoor": "yes",
+    "name": "RedBROU Presidencia",
+    "network": "RedBROU",
+    "operator": "Banco República"
+  }
+},
+{
+  "type": "node",
+  "id": 2349463356,
+  "lat": -34.9064676,
+  "lon": -56.1987085,
+  "tags": {
+    "button_operated": "no",
+    "crossing": "traffic_signals",
+    "highway": "traffic_signals",
+    "traffic_signals:sound": "no",
+    "traffic_signals:vibration": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2375145587,
+  "lat": -34.9076343,
+  "lon": -56.2024500,
+  "tags": {
+    "highway": "stop"
+  }
+},
+{
+  "type": "node",
+  "id": 2375145591,
+  "lat": -34.9084066,
+  "lon": -56.1997674,
+  "tags": {
+    "highway": "stop"
+  }
+},
+{
+  "type": "node",
+  "id": 2375145592,
+  "lat": -34.9084300,
+  "lon": -56.2000150,
+  "tags": {
+    "highway": "give_way"
+  }
+},
+{
+  "type": "node",
+  "id": 2640796932,
+  "lat": -34.9073396,
+  "lon": -56.2015882,
+  "tags": {
+    "addr:city": "Montevideo",
+    "addr:housenumber": "1314",
+    "addr:postcode": "11000",
+    "addr:street": "Bartolomé Mitre",
+    "check_date:currency:XBT": "2024-06-10",
+    "currency:XBT": "no",
+    "email": "splendidohotel@gmail.com",
+    "guest_house": "hostel",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "Splendido Hotel",
+    "payment:lightning": "no",
+    "payment:onchain": "no",
+    "phone": "+59829164900",
+    "survey:date": "2024-06-09",
+    "tourism": "hostel",
+    "website": "https://www.splendidohotel.com.uy/",
+    "wikidata": "Q111881364"
+  }
+},
+{
+  "type": "node",
+  "id": 2749599264,
+  "lat": -34.9075109,
+  "lon": -56.2009456,
+  "tags": {
+    "addr:city": "Montevideo",
+    "addr:country": "UY",
+    "addr:housename": "Teatro Solís",
+    "addr:housenumber": "652",
+    "addr:street": "Buenos Aires",
+    "amenity": "restaurant",
+    "email": "info@raraavis.com.uy",
+    "indoor_seating": "yes",
+    "name": "Rara Avis",
+    "outdoor_seating": "no",
+    "phone": "+598 2915 0330",
+    "website": "http://www.raraavis.com.uy/"
+  }
+},
+{
+  "type": "node",
+  "id": 3000665175,
+  "lat": -34.9064641,
+  "lon": -56.2012571,
+  "tags": {
+    "addr:city": "Montevideo",
+    "addr:country": "UY",
+    "addr:housenumber": "689",
+    "addr:street": "Sarandí",
+    "amenity": "atm",
+    "check_date": "2023-07-08",
+    "network": "Banred",
+    "operator": "BBVA"
+  }
+},
+{
+  "type": "node",
+  "id": 3000665176,
+  "lat": -34.9064601,
+  "lon": -56.2013757,
+  "tags": {
+    "addr:city": "Montevideo",
+    "addr:country": "UY",
+    "addr:housenumber": "683",
+    "addr:street": "Sarandí",
+    "email": "info@torresgarcia.org.uy",
+    "museum": "art",
+    "name": "Museo Torres García",
+    "phone": "+598 2916 2663;+598 2915 2635",
+    "tourism": "museum",
+    "website": "https://www.torresgarcia.org.uy",
+    "wheelchair": "yes",
+    "wikidata": "Q1570412",
+    "wikimedia_commons": "Category:Museo Torres García",
+    "wikipedia": "es:Museo Torres García"
+  }
+},
+{
+  "type": "node",
+  "id": 3197655861,
+  "lat": -34.9063117,
+  "lon": -56.2020851,
+  "tags": {
+    "addr:city": "Montevideo",
+    "addr:country": "UY",
+    "addr:housenumber": "1364",
+    "addr:postcode": "11000",
+    "addr:street": "Bartolomé Mitre",
+    "elevator": "yes",
+    "internet_access": "wlan",
+    "internet_access:fee": "customers",
+    "name": "Hotel Palacio",
+    "opening_hours": "24/7",
+    "stars": "2",
+    "tourism": "hotel",
+    "wikidata": "Q111413558"
+  }
+},
+{
+  "type": "node",
+  "id": 3197655863,
+  "lat": -34.9066917,
+  "lon": -56.2020810,
+  "tags": {
+    "addr:city": "Montevideo",
+    "addr:country": "UY",
+    "addr:housenumber": "650",
+    "addr:street": "Sarandí",
+    "amenity": "cafe",
+    "check_date": "2023-07-08",
+    "name": "Starbucks",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3197738761,
+  "lat": -34.9070561,
+  "lon": -56.2008631,
+  "tags": {
+    "amenity": "recycling",
+    "operator": "Intendencia de Montevideo",
+    "recycling:cans": "yes",
+    "recycling:glass": "yes",
+    "recycling:glass_bottles": "yes",
+    "recycling:paper": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 3208961713,
+  "lat": -34.9081891,
+  "lon": -56.2000781,
+  "tags": {
+    "amenity": "bicycle_rental",
+    "capacity": "20",
+    "name": "Teatro Solís",
+    "network": "movete",
+    "operator": "Intendencia de Montevideo",
+    "ref": "01",
+    "website": "http://movete.montevideo.gub.uy/"
+  }
+},
+{
+  "type": "node",
+  "id": 3249348563,
+  "lat": -34.9083389,
+  "lon": -56.1997956,
+  "tags": {
+    "addr:city": "Montevideo",
+    "addr:country": "UY",
+    "addr:housenumber": "757",
+    "addr:street": "Soriano",
+    "amenity": "cafe",
+    "name": "Bilú Guidaí"
+  }
+},
+{
+  "type": "node",
+  "id": 4064020231,
+  "lat": -34.9047562,
+  "lon": -56.1992991,
+  "tags": {
+    "access": "yes",
+    "addr:city": "Montevideo",
+    "addr:country": "UY",
+    "addr:housenumber": "1440",
+    "addr:street": "Florida",
+    "amenity": "parking",
+    "capacity": "155",
+    "check_date:fee": "2025-10-10",
+    "fee": "yes",
+    "name": "Independencia",
+    "opening_hours": "24/7",
+    "park_ride": "no",
+    "parking": "multi-storey",
+    "supervised": "yes",
+    "surface": "asphalt",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4231064795,
+  "lat": -34.9083743,
+  "lon": -56.1976454,
+  "tags": {
+    "name": "Esplendor",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 4449862789,
+  "lat": -34.9061747,
+  "lon": -56.1971731,
+  "tags": {
+    "addr:city": "Montevideo",
+    "addr:country": "UY",
+    "addr:housenumber": "899",
+    "addr:postcode": "11100",
+    "addr:street": "Avenida 18 de Julio",
+    "amenity": "restaurant",
+    "check_date": "2025-10-10",
+    "cuisine": "hot_dog;pizza;fries;regional",
+    "name": "La Pasiva",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4449862889,
+  "lat": -34.9078995,
+  "lon": -56.1978809,
+  "tags": {
+    "addr:city": "Montevideo",
+    "addr:country": "UY",
+    "addr:housenumber": "1280",
+    "addr:postcode": "0053",
+    "addr:street": "Andes",
+    "amenity": "restaurant",
+    "cuisine": "peruvian",
+    "name": "El Paraiso de Eva",
+    "phone": "+598 93 814 812",
+    "website": "https://www.facebook.com/Elnuevoparaisodeeva"
+  }
+},
+{
+  "type": "node",
+  "id": 4451144279,
+  "lat": -34.9084962,
+  "lon": -56.2020929,
+  "tags": {
+    "addr:city": "Montevideo",
+    "addr:country": "UY",
+    "addr:housenumber": "1251",
+    "addr:street": "Juan Carlos Gómez",
+    "amenity": "restaurant",
+    "name": "Fenix",
+    "phone": "+598 2916 7506"
+  }
+},
+{
+  "type": "node",
+  "id": 4488995690,
+  "lat": -34.9083784,
+  "lon": -56.1977725,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Bar Americano",
+    "opening_hours": "Mo-Sa 07:00-12:00,08:00-24:00"
+  }
+},
+{
+  "type": "node",
+  "id": 4526878589,
+  "lat": -34.9056593,
+  "lon": -56.1999378,
+  "tags": {
+    "amenity": "restaurant",
+    "check_date": "2023-06-09",
+    "cuisine": "korean",
+    "internet_access": "wlan",
+    "name": "Arariyo"
+  }
+},
+{
+  "type": "node",
+  "id": 4526878590,
+  "lat": -34.9045055,
+  "lon": -56.2004478,
+  "tags": {
+    "addr:city": "Montevideo",
+    "addr:country": "UY",
+    "addr:housenumber": "1427",
+    "addr:street": "Ciudadela",
+    "fee": "no",
+    "name": "Portón de San Pedro",
+    "shop": "art",
+    "tourism": "gallery"
+  }
+},
+{
+  "type": "node",
+  "id": 4526991265,
+  "lat": -34.9062636,
+  "lon": -56.1982418,
+  "tags": {
+    "addr:city": "Montevideo",
+    "addr:country": "UY",
+    "addr:housenumber": "843",
+    "addr:street": "Avenida 18 de Julio",
+    "amenity": "bureau_de_change",
+    "name": "Aspen",
+    "opening_hours": "Mo-Fr 09:00-19:00; Sa 09:00-13:00",
+    "phone": "+598 2901 3665",
+    "website": "http://www.aspen.com.uy"
+  }
+},
+{
+  "type": "node",
+  "id": 4532949625,
+  "lat": -34.9055520,
+  "lon": -56.1985182,
+  "tags": {
+    "addr:city": "Montevideo",
+    "addr:country": "UY",
+    "addr:housenumber": "840",
+    "addr:street": "Colonia",
+    "amenity": "pharmacy",
+    "name": "Matías Gónzalez",
+    "phone": "+598 2900 0450"
+  }
+},
+{
+  "type": "node",
+  "id": 4532949626,
+  "lat": -34.9055648,
+  "lon": -56.1986046,
+  "tags": {
+    "addr:city": "Montevideo",
+    "addr:country": "UY",
+    "addr:housenumber": "836",
+    "addr:street": "Colonia",
+    "amenity": "payment_centre",
+    "name": "Abitab Agencia 19/36",
+    "opening_hours": "Mo-Fr 10:00-19:00",
+    "operator": "Abitab",
+    "operator:wikidata": "Q16488129",
+    "phone": "+598 2908 5235",
+    "shop": "lottery",
+    "website": "https://www.abitab.com.uy/"
+  }
+},
+{
+  "type": "node",
+  "id": 4534465008,
+  "lat": -34.9052839,
+  "lon": -56.1983786,
+  "tags": {
+    "addr:city": "Montevideo",
+    "addr:country": "UY",
+    "addr:housenumber": "1403",
+    "addr:street": "Andes",
+    "amenity": "restaurant",
+    "name": "Bar Madison",
+    "opening_hours": "08:00-01:00",
+    "phone": "+598 2900 4074"
+  }
+},
+{
+  "type": "node",
+  "id": 4534493999,
+  "lat": -34.9053393,
+  "lon": -56.1986405,
+  "tags": {
+    "addr:city": "Montevideo",
+    "addr:country": "UY",
+    "addr:housenumber": "835",
+    "addr:street": "Colonia",
+    "amenity": "restaurant",
+    "name": "Danubio Azul",
+    "opening_hours": "11:00-23:00",
+    "phone": "+598 2901 0354"
+  }
+},
+{
+  "type": "node",
+  "id": 4534494004,
+  "lat": -34.9053462,
+  "lon": -56.1992549,
+  "tags": {
+    "addr:city": "Montevideo",
+    "addr:country": "UY",
+    "addr:housenumber": "1406",
+    "addr:street": "Florida",
+    "amenity": "fast_food",
+    "brand": "Subway",
+    "brand:wikidata": "Q244457",
+    "cuisine": "sandwich",
+    "delivery": "yes",
+    "internet_access": "wlan",
+    "name": "Subway",
+    "opening_hours": "Mo-Fr 09:00-22:00, Sa 10:30-22:00; Su 12:00-22:00",
+    "phone": "+598 2901 0099",
+    "takeaway": "yes",
+    "website": "https://www.subway.com"
+  }
+},
+{
+  "type": "node",
+  "id": 4534494005,
+  "lat": -34.9053812,
+  "lon": -56.1996016,
+  "tags": {
+    "amenity": "casino",
+    "source": "Reconocimiento cartográfico de campo 2016 por KG."
+  }
+},
+{
+  "type": "node",
+  "id": 4534539894,
+  "lat": -34.9077873,
+  "lon": -56.2024700,
+  "tags": {
+    "amenity": "cafe",
+    "name": "UN BREAK",
+    "source": "Reconocimiento cartográfico de campo 2016 por KG."
+  }
+},
+{
+  "type": "node",
+  "id": 4534552179,
+  "lat": -34.9056294,
+  "lon": -56.1995686,
+  "tags": {
+    "amenity": "casino",
+    "source": "Reconocimiento cartográfico de campo 2016 por KG."
+  }
+},
+{
+  "type": "node",
+  "id": 4534573431,
+  "lat": -34.9060842,
+  "lon": -56.1982616,
+  "tags": {
+    "addr:city": "Montevideo",
+    "addr:country": "UY",
+    "addr:housenumber": "1363",
+    "addr:street": "Andes",
+    "amenity": "car_rental",
+    "name": "Snappy",
+    "phone": "+598 2900 7728",
+    "website": "https://www.snappy.com.uy/"
+  }
+},
+{
+  "type": "node",
+  "id": 4534573434,
+  "lat": -34.9056903,
+  "lon": -56.1983776,
+  "tags": {
+    "addr:city": "Montevideo",
+    "addr:country": "UY",
+    "addr:housenumber": "1387",
+    "addr:street": "Andes",
+    "amenity": "payment_centre",
+    "check_date:opening_hours": "2024-02-09",
+    "name": "Abitab Agencia Mautone",
+    "opening_hours": "Mo-Fr 08:30-21:30; Sa 08:30-19:30",
+    "operator": "Abitab",
+    "operator:wikidata": "Q16488129",
+    "phone": "+598 2901 0240",
+    "website": "https://www.abitab.com.uy/"
+  }
+},
+{
+  "type": "node",
+  "id": 4563667150,
+  "lat": -34.9074082,
+  "lon": -56.1974658,
+  "tags": {
+    "addr:city": "Montevideo",
+    "addr:housenumber": "872",
+    "addr:street": "San José",
+    "amenity": "stripclub",
+    "check_date": "2024-11-04",
+    "internet_access": "wlan",
+    "name": "Baires Show",
+    "opening_hours": "21:00-05:00",
+    "phone": "+59829003304"
+  }
+},
+{
+  "type": "node",
+  "id": 4605922619,
+  "lat": -34.9054981,
+  "lon": -56.2013186,
+  "tags": {
+    "addr:city": "Montevideo",
+    "addr:country": "UY",
+    "addr:housenumber": "700",
+    "addr:street": "Rincón",
+    "amenity": "pharmacy",
+    "branch": "Cielmar",
+    "name": "Pigalle",
+    "old_name": "Cielmar",
+    "opening_hours": "Mo-Fr 08:00-20:00",
+    "phone": "+598 2916 9667"
+  }
+},
+{
+  "type": "node",
+  "id": 4616820890,
+  "lat": -34.9079012,
+  "lon": -56.2016297,
+  "tags": {
+    "addr:city": "Montevideo",
+    "addr:country": "UY",
+    "addr:housenumber": "1275",
+    "addr:street": "Bartolomé Mitre",
+    "amenity": "courthouse",
+    "name": "Juzgados Penal de Turno",
+    "opening_hours": "Mo-Fr 13:00-18:00"
+  }
+},
+{
+  "type": "node",
+  "id": 4744964355,
+  "lat": -34.9063634,
+  "lon": -56.2001066,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 4744964356,
+  "lat": -34.9066567,
+  "lon": -56.2005145,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 4744964357,
+  "lat": -34.9066537,
+  "lon": -56.2004036,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 4744964358,
+  "lat": -34.9066469,
+  "lon": -56.2002874,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 4744964359,
+  "lat": -34.9064619,
+  "lon": -56.2005268,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 4744964360,
+  "lat": -34.9063948,
+  "lon": -56.2006125,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 4744964361,
+  "lat": -34.9067353,
+  "lon": -56.1999992,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 4744964362,
+  "lat": -34.9066276,
+  "lon": -56.1993688,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 4744964363,
+  "lat": -34.9065648,
+  "lon": -56.1991866,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 4744964364,
+  "lat": -34.9065600,
+  "lon": -56.1990879,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 4744964366,
+  "lat": -34.9062043,
+  "lon": -56.1995192,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 4744964367,
+  "lat": -34.9062893,
+  "lon": -56.1994586,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 4744964368,
+  "lat": -34.9063587,
+  "lon": -56.1993168,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 4744964369,
+  "lat": -34.9063517,
+  "lon": -56.1992185,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 4744964370,
+  "lat": -34.9063473,
+  "lon": -56.1991117,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 4744964371,
+  "lat": -34.9063368,
+  "lon": -56.1990249,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 4744964372,
+  "lat": -34.9061662,
+  "lon": -56.1989966,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 4744964373,
+  "lat": -34.9062391,
+  "lon": -56.1989893,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 4744964374,
+  "lat": -34.9061650,
+  "lon": -56.1994062,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 4744964375,
+  "lat": -34.9067518,
+  "lon": -56.1994683,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 4744964376,
+  "lat": -34.9066099,
+  "lon": -56.1989158,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 4744964377,
+  "lat": -34.9076007,
+  "lon": -56.2013329,
+  "tags": {
+    "amenity": "atm",
+    "check_date": "2025-09-21",
+    "network": "RedBROU",
+    "operator": "RedBROU"
+  }
+},
+{
+  "type": "node",
+  "id": 4811231001,
+  "lat": -34.9053681,
+  "lon": -56.1994072,
+  "tags": {
+    "amenity": "taxi",
+    "name": "Victoria",
+    "operator": "Cootelpa"
+  }
+},
+{
+  "type": "node",
+  "id": 5037681637,
+  "lat": -34.9051398,
+  "lon": -56.2001129,
+  "tags": {
+    "addr:city": "Montevideo",
+    "addr:country": "UY",
+    "addr:housenumber": "1397",
+    "addr:street": "Ciudadela",
+    "amenity": "cafe",
+    "name": "ChesterHouse",
+    "website": "https://chesterhouse.com.uy/locations-1/"
+  }
+},
+{
+  "type": "node",
+  "id": 5295794624,
+  "lat": -34.9063261,
+  "lon": -56.2006195,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 5295794626,
+  "lat": -34.9062619,
+  "lon": -56.2000150,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 5635363624,
+  "lat": -34.9071051,
+  "lon": -56.1994475,
+  "tags": {
+    "addr:city": "Montevideo",
+    "addr:country": "UY",
+    "addr:housename": "Edificio José Artigas",
+    "addr:housenumber": "776",
+    "addr:street": "Plaza Independencia",
+    "fee": "no",
+    "name": "Museo de la Casa de Gobierno",
+    "name:en": "Government House Museum",
+    "opening_hours": "Mo-Fr 10:00-17:00",
+    "phone": "+598 150 5902; +598 150 5903",
+    "tourism": "museum",
+    "website": "http://museo.presidencia.gub.uy",
+    "wheelchair": "no",
+    "wikidata": "Q111539466",
+    "wikipedia": "es:Museo de la Casa de Gobierno"
+  }
+},
+{
+  "type": "node",
+  "id": 5708700693,
+  "lat": -34.9062489,
+  "lon": -56.1979471,
+  "tags": {
+    "addr:city": "Montevideo",
+    "addr:country": "UY",
+    "addr:housenumber": "853,855",
+    "addr:postcode": "11100",
+    "addr:street": "Avenida 18 de Julio",
+    "amenity": "bureau_de_change",
+    "check_date": "2023-07-08",
+    "contact:email": "montevideo@bacacaysf.com",
+    "contact:fax": "+598 2902 1243",
+    "contact:phone": "+598 2901 2400;+598 2902 4044;+598 2908 7940",
+    "contact:website": "http://www.bacacaysf.com/",
+    "currency:ARS": "yes",
+    "currency:AUD": "yes",
+    "currency:BRL": "yes",
+    "currency:CAD": "yes",
+    "currency:CHF": "yes",
+    "currency:CLP": "yes",
+    "currency:EUR": "yes",
+    "currency:GBP": "yes",
+    "currency:JPY": "yes",
+    "currency:USD": "yes",
+    "currency:UYU": "yes",
+    "name": "Bacacay",
+    "opening_hours": "Mo-Fr 08:30-18:30; Sa 08:30-12:30",
+    "operator": "MULTI DIVISA S.A."
+  }
+},
+{
+  "type": "node",
+  "id": 5709877225,
+  "lat": -34.9064363,
+  "lon": -56.1971303,
+  "tags": {
+    "addr:city": "Montevideo",
+    "addr:country": "UY",
+    "addr:housenumber": "900",
+    "addr:postcode": "11100",
+    "addr:street": "Avenida 18 de Julio",
+    "amenity": "pharmacy",
+    "branch": "09 - Convención",
+    "check_date": "2025-09-11",
+    "check_date:opening_hours": "2025-09-11",
+    "contact:phone": "+598 29042566",
+    "dispensing": "yes",
+    "drive_through": "no",
+    "healthcare": "pharmacy",
+    "name": "San Roque",
+    "opening_hours": "Mo-Sa 08:00-20:00; Su 10:00-18:00"
+  }
+},
+{
+  "type": "node",
+  "id": 5718807658,
+  "lat": -34.9051727,
+  "lon": -56.2008927,
+  "tags": {
+    "amenity": "payment_centre",
+    "name": "Abitab",
+    "operator": "Abitab",
+    "operator:wikidata": "Q16488129",
+    "website": "https://www.abitab.com.uy/"
+  }
+},
+{
+  "type": "node",
+  "id": 5718815108,
+  "lat": -34.9052413,
+  "lon": -56.2000292,
+  "tags": {
+    "addr:city": "Montevideo",
+    "addr:country": "UY",
+    "addr:street": "Ciudadela",
+    "amenity": "restaurant",
+    "name": "Minzhine",
+    "opening_hours": "Mo, Tu, Th-Su 11:00-14:00, 18:00-22:00"
+  }
+},
+{
+  "type": "node",
+  "id": 5721428130,
+  "lat": -34.9045746,
+  "lon": -56.1984017,
+  "tags": {
+    "addr:country": "UY",
+    "addr:housenumber": "1449",
+    "addr:postcode": "11100",
+    "addr:street": "Andes",
+    "contact:email": "info@orpheohotel.com",
+    "contact:phone": "+598 29050000",
+    "contact:website": "http://www.orpheohotel.com",
+    "name": "Orpheo",
+    "opening_hours": "06:00-00:00",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 5732714939,
+  "lat": -34.9059664,
+  "lon": -56.2021197,
+  "tags": {
+    "addr:city": "Montevideo",
+    "addr:country": "UY",
+    "addr:housenumber": "1386",
+    "addr:postcode": "11000",
+    "addr:street": "Bartolomé Mitre",
+    "amenity": "restaurant",
+    "name": "Dueto",
+    "outdoor_seating": "no",
+    "smoking": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 5735063621,
+  "lat": -34.9061980,
+  "lon": -56.2020924,
+  "tags": {
+    "addr:city": "Montevideo",
+    "addr:country": "UY",
+    "addr:housenumber": "1368",
+    "addr:postcode": "11000",
+    "addr:street": "Bartolomé Mitre",
+    "fee": "no",
+    "name": "Al Sur",
+    "tourism": "gallery"
+  }
+},
+{
+  "type": "node",
+  "id": 5735065561,
+  "lat": -34.9046157,
+  "lon": -56.1988238,
+  "tags": {
+    "addr:city": "Montevideo",
+    "addr:country": "UY",
+    "addr:housenumber": "830",
+    "addr:postcode": "11100",
+    "addr:street": "Mercedes",
+    "amenity": "school",
+    "contact:website": "http://aldey.edu.uy",
+    "name": "Aldey",
+    "operator:type": "private"
+  }
+},
+{
+  "type": "node",
+  "id": 5735066117,
+  "lat": -34.9046097,
+  "lon": -56.1987553,
+  "tags": {
+    "addr:city": "Montevideo",
+    "addr:country": "UY",
+    "addr:housenumber": "832",
+    "addr:postcode": "11100",
+    "addr:street": "Mercedes",
+    "amenity": "school",
+    "contact:website": "http://iade.edu.uy",
+    "name": "IADE",
+    "operator:type": "private"
+  }
+},
+{
+  "type": "node",
+  "id": 5759044621,
+  "lat": -34.9077821,
+  "lon": -56.2022333,
+  "tags": {
+    "addr:housenumber": "614",
+    "addr:street": "Buenos Aires",
+    "amenity": "cafe",
+    "internet_access": "wlan",
+    "name": "Tropical Smoothie",
+    "website": "https://tropicalsmoothies.com.uy/"
+  }
+},
+{
+  "type": "node",
+  "id": 5893511172,
+  "lat": -34.9052475,
+  "lon": -56.1972412,
+  "tags": {
+    "addr:housenumber": "887",
+    "addr:street": "Colonia",
+    "amenity": "cafe",
+    "check_date": "2025-03-03",
+    "name": "Oro del Rhin"
+  }
+},
+{
+  "type": "node",
+  "id": 5893779589,
+  "lat": -34.9061948,
+  "lon": -56.1985345,
+  "tags": {
+    "amenity": "cafe",
+    "name": "Praga"
+  }
+},
+{
+  "type": "node",
+  "id": 6008599712,
+  "lat": -34.9073797,
+  "lon": -56.1970162,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Ramona"
+  }
+},
+{
+  "type": "node",
+  "id": 6173219808,
+  "lat": -34.9068327,
+  "lon": -56.1985244,
+  "tags": {
+    "amenity": "cafe",
+    "name": "Café Salvo"
+  }
+},
+{
+  "type": "node",
+  "id": 6364959701,
+  "lat": -34.9065523,
+  "lon": -56.2015658,
+  "tags": {
+    "name": "Peatonal Sarandí",
+    "name:pt": "Calçadão Sarandi",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "node",
+  "id": 6562887685,
+  "lat": -34.9071951,
+  "lon": -56.2014970,
+  "tags": {
+    "addr:housenumber": "1309",
+    "addr:street": "Bacacay",
+    "amenity": "cafe",
+    "indoor_seating": "yes",
+    "name": "Palacio del Café",
+    "outdoor_seating": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 6974180586,
+  "lat": -34.9074168,
+  "lon": -56.2014223,
+  "tags": {
+    "amenity": "bar",
+    "name": "Patagonia"
+  }
+},
+{
+  "type": "node",
+  "id": 7288599884,
+  "lat": -34.9067821,
+  "lon": -56.1994338,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 7288633685,
+  "lat": -34.9066865,
+  "lon": -56.1989091,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 7288633686,
+  "lat": -34.9065538,
+  "lon": -56.1989971,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 7288633687,
+  "lat": -34.9067701,
+  "lon": -56.1993762,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 7288633688,
+  "lat": -34.9065819,
+  "lon": -56.1992897,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 7288633689,
+  "lat": -34.9066806,
+  "lon": -56.1994033,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 7288633691,
+  "lat": -34.9062389,
+  "lon": -56.2002826,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 7288633692,
+  "lat": -34.9063333,
+  "lon": -56.2001856,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 7288633695,
+  "lat": -34.9066917,
+  "lon": -56.2000690,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 7288633696,
+  "lat": -34.9067812,
+  "lon": -56.1999674,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 7288633697,
+  "lat": -34.9068169,
+  "lon": -56.2000539,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 7288633698,
+  "lat": -34.9068459,
+  "lon": -56.2002450,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 7288633699,
+  "lat": -34.9067929,
+  "lon": -56.2005808,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 7288633700,
+  "lat": -34.9067404,
+  "lon": -56.2005823,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 7288633701,
+  "lat": -34.9068142,
+  "lon": -56.2003924,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 7288633702,
+  "lat": -34.9064490,
+  "lon": -56.2004236,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 7288633703,
+  "lat": -34.9064437,
+  "lon": -56.2003149,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 7288633704,
+  "lat": -34.9062803,
+  "lon": -56.2000919,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 8357065057,
+  "lat": -34.9060747,
+  "lon": -56.2017714,
+  "tags": {
+    "historic": "memorial",
+    "inscription": "HONRAR LA DIVERSIDAD ES HONRAR LA VIDA Montevideo or el respeto a todo genero, identidad y orientacion sexual AÑO 2005",
+    "lgbtq": "primary",
+    "material": "concrete",
+    "memorial": "plaque"
+  }
+},
+{
+  "type": "node",
+  "id": 9552424117,
+  "lat": -34.9069150,
+  "lon": -56.1970334,
+  "tags": {
+    "addr:housenumber": "1317",
+    "addr:street": "Convención",
+    "name": "Hispanico hotel",
+    "name:en": "Hotel Hispano",
+    "tourism": "hotel",
+    "wikidata": "Q111881358"
+  }
+},
+{
+  "type": "node",
+  "id": 11051006612,
+  "lat": -34.9065123,
+  "lon": -56.2007934,
+  "tags": {
+    "barrier": "kerb",
+    "kerb": "lowered"
+  }
+},
+{
+  "type": "node",
+  "id": 11051006613,
+  "lat": -34.9065138,
+  "lon": -56.2008476,
+  "tags": {
+    "barrier": "kerb",
+    "kerb": "lowered"
+  }
+},
+{
+  "type": "node",
+  "id": 11051006949,
+  "lat": -34.9072000,
+  "lon": -56.2005729,
+  "tags": {
+    "barrier": "kerb",
+    "kerb": "lowered"
+  }
+},
+{
+  "type": "node",
+  "id": 11093641788,
+  "lat": -34.9065040,
+  "lon": -56.1997421,
+  "tags": {
+    "artist_name": "Angelo Zanelli",
+    "historic": "memorial",
+    "material": "metal",
+    "memorial": "statue",
+    "start_date": "1923",
+    "wikidata": "Q6022961",
+    "wikimedia_commons": "Category:Monumento a Artigas",
+    "wikipedia": "es:Monumento a Artigas"
+  }
+},
+{
+  "type": "node",
+  "id": 11100821027,
+  "lat": -34.9062090,
+  "lon": -56.1973729,
+  "tags": {
+    "name": "Centro de Fotografía de Montevideo",
+    "tourism": "museum",
+    "website": "https://cdf.montevideo.gub.uy/",
+    "wikidata": "Q5761789",
+    "wikimedia_commons": "Category:Centro de Fotografía de Montevideo",
+    "wikipedia": "es:Centro de Fotografía de Montevideo"
+  }
+},
+{
+  "type": "node",
+  "id": 11194631400,
+  "lat": -34.9065111,
+  "lon": -56.2007555,
+  "tags": {
+    "crossing": "uncontrolled",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 11218197919,
+  "lat": -34.9071120,
+  "lon": -56.1997497,
+  "tags": {
+    "barrier": "kerb",
+    "kerb": "lowered"
+  }
+},
+{
+  "type": "node",
+  "id": 11218197921,
+  "lat": -34.9072238,
+  "lon": -56.2006270,
+  "tags": {
+    "crossing": "marked",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 11218197922,
+  "lat": -34.9072642,
+  "lon": -56.2007285,
+  "tags": {
+    "barrier": "kerb",
+    "kerb": "lowered"
+  }
+},
+{
+  "type": "node",
+  "id": 11218197924,
+  "lat": -34.9072919,
+  "lon": -56.2008985,
+  "tags": {
+    "barrier": "kerb",
+    "kerb": "lowered"
+  }
+},
+{
+  "type": "node",
+  "id": 11218197925,
+  "lat": -34.9072366,
+  "lon": -56.2009236,
+  "tags": {
+    "crossing": "marked",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 11218197927,
+  "lat": -34.9070255,
+  "lon": -56.2006985,
+  "tags": {
+    "crossing": "marked",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 11218336830,
+  "lat": -34.9073719,
+  "lon": -56.1996754,
+  "tags": {
+    "crossing": "marked",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 11218344136,
+  "lat": -34.9059055,
+  "lon": -56.1997727,
+  "tags": {
+    "crossing:signals": "no",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 11218346838,
+  "lat": -34.9060162,
+  "lon": -56.1997007,
+  "tags": {
+    "crossing": "uncontrolled",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 11300918966,
+  "lat": -34.9084649,
+  "lon": -56.1977653,
+  "tags": {
+    "addr:housenumber": "1240",
+    "addr:street": "Andes",
+    "internet_access": "yes",
+    "name": "Smart Hotel Montevideo",
+    "phone": "+59895081617",
+    "tourism": "hotel",
+    "wikidata": "Q111413565"
+  }
+},
+{
+  "type": "node",
+  "id": 11623538569,
+  "lat": -34.9067301,
+  "lon": -56.1985284,
+  "tags": {
+    "amenity": "cafe",
+    "name": "Café Social Club"
+  }
+},
+{
+  "type": "node",
+  "id": 12033873825,
+  "lat": -34.9064200,
+  "lon": -56.2021917,
+  "tags": {
+    "addr:city": "Montevideo",
+    "addr:country": "UY",
+    "addr:housenumber": "1361",
+    "addr:postcode": "11000",
+    "addr:street": "Bartolomé Mitre",
+    "description": "Habitaciones privadas y dormitorios.",
+    "email": "montevideo@viajerohostels.com",
+    "internet_access": "wlan",
+    "name": "Viajero Montevideo Hostel",
+    "phone": "+598 9976 7363",
+    "reservation": "recommended",
+    "tourism": "hostel",
+    "website": "https://viajerohostels.com"
+  }
+},
+{
+  "type": "node",
+  "id": 12222708302,
+  "lat": -34.9062807,
+  "lon": -56.1986325,
+  "tags": {
+    "check_date:circumference": "2024-09-01",
+    "check_date:height": "2024-09-01",
+    "circumference": "0.05",
+    "denotation": "avenue",
+    "height": "3.0",
+    "natural": "tree",
+    "ref:UY:mvdgis:cod_arbol": "184.0",
+    "species": "Platanus occidentalis"
+  }
+},
+{
+  "type": "node",
+  "id": 12222708303,
+  "lat": -34.9063371,
+  "lon": -56.1983306,
+  "tags": {
+    "check_date:circumference": "2024-09-01",
+    "check_date:height": "2024-09-01",
+    "circumference": "0.05",
+    "denotation": "avenue",
+    "height": "3.0",
+    "natural": "tree",
+    "ref:UY:mvdgis:cod_arbol": "4780.0",
+    "species": "Platanus occidentalis"
+  }
+},
+{
+  "type": "node",
+  "id": 12222708304,
+  "lat": -34.9065817,
+  "lon": -56.1986280,
+  "tags": {
+    "check_date:circumference": "2024-09-01",
+    "check_date:height": "2024-09-01",
+    "circumference": "0.09",
+    "denotation": "avenue",
+    "height": "3.0",
+    "natural": "tree",
+    "ref:UY:mvdgis:cod_arbol": "186.0",
+    "species": "Platanus occidentalis"
+  }
+},
+{
+  "type": "node",
+  "id": 12222708305,
+  "lat": -34.9064716,
+  "lon": -56.1983115,
+  "tags": {
+    "check_date:circumference": "2024-09-01",
+    "check_date:height": "2024-09-01",
+    "circumference": "0.09",
+    "denotation": "avenue",
+    "height": "3.0",
+    "natural": "tree",
+    "ref:UY:mvdgis:cod_arbol": "4784.0",
+    "species": "Platanus occidentalis"
+  }
+},
+{
+  "type": "node",
+  "id": 12222708399,
+  "lat": -34.9063960,
+  "lon": -56.1972034,
+  "tags": {
+    "check_date:circumference": "2024-09-01",
+    "check_date:height": "2024-09-01",
+    "circumference": "0.09",
+    "denotation": "avenue",
+    "height": "3.5",
+    "natural": "tree",
+    "ref:UY:mvdgis:cod_arbol": "4794.0",
+    "species": "Platanus occidentalis"
+  }
+},
+{
+  "type": "node",
+  "id": 12222708400,
+  "lat": -34.9064029,
+  "lon": -56.1973759,
+  "tags": {
+    "check_date:circumference": "2024-09-01",
+    "check_date:height": "2024-09-01",
+    "circumference": "0.05",
+    "denotation": "avenue",
+    "height": "3.0",
+    "natural": "tree",
+    "ref:UY:mvdgis:cod_arbol": "4793.0",
+    "species": "Platanus occidentalis"
+  }
+},
+{
+  "type": "node",
+  "id": 12222708401,
+  "lat": -34.9064274,
+  "lon": -56.1976789,
+  "tags": {
+    "check_date:circumference": "2024-09-01",
+    "check_date:height": "2024-09-01",
+    "circumference": "0.07",
+    "denotation": "avenue",
+    "height": "4.0",
+    "natural": "tree",
+    "ref:UY:mvdgis:cod_arbol": "4792.0",
+    "species": "Platanus occidentalis"
+  }
+},
+{
+  "type": "node",
+  "id": 12222708402,
+  "lat": -34.9064396,
+  "lon": -56.1978596,
+  "tags": {
+    "check_date:circumference": "2024-09-01",
+    "check_date:height": "2024-09-01",
+    "circumference": "0.11",
+    "denotation": "avenue",
+    "height": "4.0",
+    "natural": "tree",
+    "ref:UY:mvdgis:cod_arbol": "4790.0",
+    "species": "Platanus occidentalis"
+  }
+},
+{
+  "type": "node",
+  "id": 12222708403,
+  "lat": -34.9062594,
+  "lon": -56.1972397,
+  "tags": {
+    "check_date:circumference": "2024-09-01",
+    "check_date:height": "2024-09-01",
+    "circumference": "0.11",
+    "denotation": "avenue",
+    "height": "4.0",
+    "natural": "tree",
+    "ref:UY:mvdgis:cod_arbol": "4789.0",
+    "species": "Platanus occidentalis"
+  }
+},
+{
+  "type": "node",
+  "id": 12222708404,
+  "lat": -34.9062718,
+  "lon": -56.1973766,
+  "tags": {
+    "check_date:circumference": "2024-09-01",
+    "check_date:height": "2024-09-01",
+    "circumference": "0.09",
+    "denotation": "avenue",
+    "height": "4.5",
+    "natural": "tree",
+    "ref:UY:mvdgis:cod_arbol": "4788.0",
+    "species": "Platanus occidentalis"
+  }
+},
+{
+  "type": "node",
+  "id": 12222708405,
+  "lat": -34.9062818,
+  "lon": -56.1975490,
+  "tags": {
+    "check_date:circumference": "2024-09-01",
+    "check_date:height": "2024-09-01",
+    "circumference": "0.05",
+    "denotation": "avenue",
+    "height": "4.0",
+    "natural": "tree",
+    "ref:UY:mvdgis:cod_arbol": "4787.0",
+    "species": "Platanus occidentalis"
+  }
+},
+{
+  "type": "node",
+  "id": 12222708406,
+  "lat": -34.9062934,
+  "lon": -56.1977183,
+  "tags": {
+    "check_date:circumference": "2024-09-01",
+    "check_date:height": "2024-09-01",
+    "circumference": "0.09",
+    "denotation": "avenue",
+    "height": "4.5",
+    "natural": "tree",
+    "ref:UY:mvdgis:cod_arbol": "4786.0",
+    "species": "Platanus occidentalis"
+  }
+},
+{
+  "type": "node",
+  "id": 12222708407,
+  "lat": -34.9063048,
+  "lon": -56.1978641,
+  "tags": {
+    "check_date:circumference": "2024-09-01",
+    "check_date:height": "2024-09-01",
+    "circumference": "0.05",
+    "denotation": "avenue",
+    "height": "3.5",
+    "natural": "tree",
+    "ref:UY:mvdgis:cod_arbol": "4785.0",
+    "species": "Platanus occidentalis"
+  }
+},
+{
+  "type": "node",
+  "id": 12222708408,
+  "lat": -34.9064807,
+  "lon": -56.1984739,
+  "tags": {
+    "check_date:circumference": "2024-09-01",
+    "check_date:height": "2024-09-01",
+    "circumference": "0.09",
+    "denotation": "avenue",
+    "height": "3.0",
+    "natural": "tree",
+    "ref:UY:mvdgis:cod_arbol": "187.0",
+    "species": "Platanus occidentalis"
+  }
+},
+{
+  "type": "node",
+  "id": 12222708409,
+  "lat": -34.9063502,
+  "lon": -56.1984877,
+  "tags": {
+    "check_date:circumference": "2024-09-01",
+    "check_date:height": "2024-09-01",
+    "circumference": "0.05",
+    "denotation": "avenue",
+    "height": "3.0",
+    "natural": "tree",
+    "ref:UY:mvdgis:cod_arbol": "185.0",
+    "species": "Platanus occidentalis"
+  }
+},
+{
+  "type": "node",
+  "id": 12634222018,
+  "lat": -34.9054729,
+  "lon": -56.1972963,
+  "tags": {
+    "addr:floor": "PB",
+    "addr:housenumber": "890,894",
+    "addr:street": "Colonia",
+    "amenity": "cafe",
+    "check_date": "2025-03-03",
+    "internet_access": "wlan",
+    "internet_access:fee": "customers",
+    "level": "0",
+    "name": "Cafelino",
+    "outdoor_seating": "no",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "website": "https://cafelino.uy",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 12638604584,
+  "lat": -34.9058447,
+  "lon": -56.1993127,
+  "tags": {
+    "direction": "forward",
+    "highway": "stop"
+  }
+},
+{
+  "type": "node",
+  "id": 12780085801,
+  "lat": -34.9053686,
+  "lon": -56.1971060,
+  "tags": {
+    "amenity": "ice_cream",
+    "name": "Grøt"
+  }
+},
+{
+  "type": "node",
+  "id": 12965557019,
+  "lat": -34.9065497,
+  "lon": -56.1983044,
+  "tags": {
+    "addr:city": "Montevideo",
+    "addr:country": "UY",
+    "addr:housenumber": "850",
+    "addr:street": "Avenida 18 de Julio",
+    "amenity": "pharmacy",
+    "branch": "130 Palacio Salvo",
+    "name": "Farmashop",
+    "opening_hours": "24/7"
+  }
+},
+{
+  "type": "node",
+  "id": 13131824201,
+  "lat": -34.9076137,
+  "lon": -56.1995721,
+  "tags": {
+    "addr:city": "Montevideo",
+    "addr:housenumber": "1300",
+    "addr:street": "Ciudadela",
+    "amenity": "restaurant",
+    "cuisine": "pizza",
+    "name": "Bar Tasende",
+    "opening_hours": "Mo-Sa 10:00-00:00",
+    "phone": "+598 2900 2970",
+    "website": "https://www.instagram.com/bartasende/"
+  }
+},
+{
+  "type": "node",
+  "id": 13160687202,
+  "lat": -34.9076425,
+  "lon": -56.2013773,
+  "tags": {
+    "amenity": "cafe",
+    "name": "Allegro café"
+  }
+},
+{
+  "type": "node",
+  "id": 13165014101,
+  "lat": -34.9074982,
+  "lon": -56.2013760,
+  "tags": {
+    "amenity": "bicycle_parking",
+    "bicycle_parking": "stands",
+    "capacity": "8",
+    "covered": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 14014991273,
+  "lat": -34.9053946,
+  "lon": -56.2023847,
+  "tags": {
+    "amenity": "childcare",
+    "name": "La Hormiguita Viajera",
+    "source": "Guia de Recursos MIDES – INAU"
+  }
+},
+{
+  "type": "way",
+  "id": 35971762,
+  "bounds": {
+    "minlat": -34.9083523,
+    "minlon": -56.2002582,
+    "maxlat": -34.9078811,
+    "maxlon": -56.1997877
+  },
+  "nodes": [
+    2152104879,
+    2152105074,
+    420452144,
+    420452145,
+    2152105072,
+    2152105054,
+    2152104960,
+    2152104909
+  ],
+  "geometry": [
+    { "lat": -34.9078811, "lon": -56.1997877 },
+    { "lat": -34.9083470, "lon": -56.1999382 },
+    { "lat": -34.9083523, "lon": -56.1999450 },
+    { "lat": -34.9083488, "lon": -56.2000675 },
+    { "lat": -34.9083433, "lon": -56.2000862 },
+    { "lat": -34.9083285, "lon": -56.2000932 },
+    { "lat": -34.9081804, "lon": -56.2001446 },
+    { "lat": -34.9079183, "lon": -56.2002582 }
+  ],
+  "tags": {
+    "barrier": "kerb",
+    "source": "mvdgis"
+  }
+},
+{
+  "type": "way",
+  "id": 36001728,
+  "bounds": {
+    "minlat": -34.9069755,
+    "minlon": -56.2007259,
+    "maxlat": -34.9060399,
+    "maxlon": -56.1987767
+  },
+  "nodes": [
+    420813778,
+    6191434664,
+    420813780,
+    1901780200,
+    7288633694,
+    1901780197,
+    1901780195,
+    1901780193,
+    7012207373,
+    6191434665,
+    420813754,
+    420813756,
+    2152104492,
+    7288633693,
+    1901780180,
+    420813758,
+    420813761,
+    6191434666,
+    420813762,
+    2152104436,
+    420813764,
+    2152104460,
+    420813766,
+    2152104479,
+    420813768,
+    2152104490,
+    6191434663,
+    2152104712,
+    420813770,
+    1901780190,
+    2152104767,
+    420813772,
+    2152104786,
+    420813774,
+    420813776,
+    420813778
+  ],
+  "geometry": [
+    { "lat": -34.9068729, "lon": -56.1990249 },
+    { "lat": -34.9069120, "lon": -56.1996343 },
+    { "lat": -34.9069755, "lon": -56.2004975 },
+    { "lat": -34.9069749, "lon": -56.2005606 },
+    { "lat": -34.9069659, "lon": -56.2005985 },
+    { "lat": -34.9069526, "lon": -56.2006282 },
+    { "lat": -34.9069162, "lon": -56.2006697 },
+    { "lat": -34.9068802, "lon": -56.2006781 },
+    { "lat": -34.9066231, "lon": -56.2007001 },
+    { "lat": -34.9065098, "lon": -56.2007116 },
+    { "lat": -34.9063067, "lon": -56.2007259 },
+    { "lat": -34.9062628, "lon": -56.2007224 },
+    { "lat": -34.9062254, "lon": -56.2007059 },
+    { "lat": -34.9062016, "lon": -56.2006828 },
+    { "lat": -34.9061767, "lon": -56.2006516 },
+    { "lat": -34.9061573, "lon": -56.2006172 },
+    { "lat": -34.9061425, "lon": -56.2005617 },
+    { "lat": -34.9060806, "lon": -56.1996943 },
+    { "lat": -34.9060433, "lon": -56.1990925 },
+    { "lat": -34.9060399, "lon": -56.1990421 },
+    { "lat": -34.9060458, "lon": -56.1989816 },
+    { "lat": -34.9060649, "lon": -56.1989206 },
+    { "lat": -34.9060925, "lon": -56.1988816 },
+    { "lat": -34.9061263, "lon": -56.1988544 },
+    { "lat": -34.9061587, "lon": -56.1988428 },
+    { "lat": -34.9062060, "lon": -56.1988274 },
+    { "lat": -34.9064412, "lon": -56.1988055 },
+    { "lat": -34.9066795, "lon": -56.1987767 },
+    { "lat": -34.9067173, "lon": -56.1987768 },
+    { "lat": -34.9067509, "lon": -56.1987839 },
+    { "lat": -34.9067762, "lon": -56.1987995 },
+    { "lat": -34.9068021, "lon": -56.1988240 },
+    { "lat": -34.9068266, "lon": -56.1988518 },
+    { "lat": -34.9068500, "lon": -56.1988864 },
+    { "lat": -34.9068687, "lon": -56.1989490 },
+    { "lat": -34.9068729, "lon": -56.1990249 }
+  ],
+  "tags": {
+    "landuse": "recreation_ground",
+    "mvdgis:cod_nom_es": "2904",
+    "mvdgis:nom_tipo_e": "PLAZA",
+    "mvdgis:nro_espaci": "1405",
+    "mvdgis:source": "v_mdg_espacios_libres",
+    "name": "Plaza Independencia",
+    "place": "square",
+    "source": "mvdgis",
+    "wikidata": "Q2099121",
+    "wikimedia_commons": "Category:Plaza Independencia, Montevideo",
+    "wikipedia": "es:Plaza Independencia (Montevideo)"
+  }
+},
+{
+  "type": "way",
+  "id": 78098791,
+  "bounds": {
+    "minlat": -34.9088662,
+    "minlon": -56.2029368,
+    "maxlat": -34.9078694,
+    "maxlon": -56.2023360
+  },
+  "nodes": [
+    917498662,
+    917325682,
+    917353634
+  ],
+  "geometry": [
+    { "lat": -34.9088662, "lon": -56.2029368 },
+    { "lat": -34.9085543, "lon": -56.2027480 },
+    { "lat": -34.9078694, "lon": -56.2023360 }
+  ],
+  "tags": {
+    "cycleway": "shared_lane",
+    "highway": "residential",
+    "lit": "yes",
+    "maxspeed": "30",
+    "mvdgis:cod_nombre": "1113",
+    "name": "Brecha",
+    "oneway": "yes",
+    "sidewalk": "both",
+    "sidewalk:both:surface": "paving_stones",
+    "smoothness": "good",
+    "source": "http://intgis.montevideo.gub.uy",
+    "source:maxspeed": "http://monolitos.montevideo.gub.uy/resoluci.nsf/WEB/Numero/954-13",
+    "surface": "asphalt",
+    "width": "10"
+  }
+},
+{
+  "type": "way",
+  "id": 78098933,
+  "bounds": {
+    "minlat": -34.9070757,
+    "minlon": -56.2006784,
+    "maxlat": -34.9064287,
+    "maxlon": -56.1986866
+  },
+  "nodes": [
+    917598243,
+    917538104,
+    1901780204,
+    917376571,
+    917528555,
+    917665997,
+    917625124,
+    917553794,
+    917720072,
+    917496242,
+    917552661,
+    2349463356,
+    1893973276
+  ],
+  "geometry": [
+    { "lat": -34.9070757, "lon": -56.2006784 },
+    { "lat": -34.9069865, "lon": -56.1997028 },
+    { "lat": -34.9069820, "lon": -56.1996303 },
+    { "lat": -34.9069529, "lon": -56.1991926 },
+    { "lat": -34.9069411, "lon": -56.1989815 },
+    { "lat": -34.9069269, "lon": -56.1988729 },
+    { "lat": -34.9069084, "lon": -56.1988074 },
+    { "lat": -34.9068720, "lon": -56.1987598 },
+    { "lat": -34.9068358, "lon": -56.1987287 },
+    { "lat": -34.9067815, "lon": -56.1986978 },
+    { "lat": -34.9067318, "lon": -56.1986866 },
+    { "lat": -34.9064676, "lon": -56.1987085 },
+    { "lat": -34.9064287, "lon": -56.1987137 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "30",
+    "mvdgis:cod_nombre": "3492",
+    "name": "Plaza Independencia",
+    "oneway": "yes",
+    "sidewalk:both:surface": "paving_stones",
+    "sidewalk:left": "separate",
+    "sidewalk:right": "yes",
+    "smoothness": "good",
+    "source": "http://intgis.montevideo.gub.uy",
+    "source:maxspeed": "sign",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 78099799,
+  "bounds": {
+    "minlat": -34.9065513,
+    "minlon": -56.2021922,
+    "maxlat": -34.9059910,
+    "maxlon": -56.2017823
+  },
+  "nodes": [
+    917384993,
+    917596729,
+    917535011
+  ],
+  "geometry": [
+    { "lat": -34.9060352, "lon": -56.2021922 },
+    { "lat": -34.9059910, "lon": -56.2019064 },
+    { "lat": -34.9065513, "lon": -56.2017823 }
+  ],
+  "tags": {
+    "highway": "pedestrian",
+    "lit": "yes",
+    "mvdgis:cod_nombre": "7278",
+    "name": "Policía Vieja",
+    "smoothness": "good",
+    "source": "http://intgis.montevideo.gub.uy",
+    "surface": "paving_stones"
+  }
+},
+{
+  "type": "way",
+  "id": 78102540,
+  "bounds": {
+    "minlat": -34.9059820,
+    "minlon": -56.1997889,
+    "maxlat": -34.9010762,
+    "maxlon": -56.1992991
+  },
+  "nodes": [
+    917742415,
+    917420701,
+    1894788796,
+    1894788802,
+    1894788810,
+    3086508799,
+    917397727,
+    917606900,
+    917541357,
+    12638604584,
+    917492921
+  ],
+  "geometry": [
+    { "lat": -34.9010762, "lon": -56.1997889 },
+    { "lat": -34.9020225, "lon": -56.1997086 },
+    { "lat": -34.9025908, "lon": -56.1996449 },
+    { "lat": -34.9027520, "lon": -56.1996259 },
+    { "lat": -34.9029562, "lon": -56.1996079 },
+    { "lat": -34.9034302, "lon": -56.1995670 },
+    { "lat": -34.9036334, "lon": -56.1995401 },
+    { "lat": -34.9046045, "lon": -56.1994274 },
+    { "lat": -34.9055016, "lon": -56.1993468 },
+    { "lat": -34.9058447, "lon": -56.1993127 },
+    { "lat": -34.9059820, "lon": -56.1992991 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "residential",
+    "lane_markings": "no",
+    "lit": "yes",
+    "maxspeed": "45",
+    "mvdgis:cod_nombre": "2760",
+    "name": "Florida",
+    "name:etymology:wikidata": "Q16593",
+    "oneway": "yes",
+    "sidewalk": "both",
+    "sidewalk:both:surface": "paving_stones",
+    "smoothness": "excellent",
+    "source": "http://intgis.montevideo.gub.uy",
+    "source:maxspeed": "http://monolitos.montevideo.gub.uy/resoluci.nsf/WEB/Numero/954-13",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 78102591,
+  "bounds": {
+    "minlat": -34.9074127,
+    "minlon": -56.2014941,
+    "maxlat": -34.9065415,
+    "maxlon": -56.2014439
+  },
+  "nodes": [
+    917489383,
+    917535778
+  ],
+  "geometry": [
+    { "lat": -34.9065415, "lon": -56.2014941 },
+    { "lat": -34.9074127, "lon": -56.2014439 }
+  ],
+  "tags": {
+    "highway": "pedestrian",
+    "lit": "yes",
+    "mvdgis:cod_nombre": "726",
+    "name": "Bacacay",
+    "smoothness": "good",
+    "source": "http://intgis.montevideo.gub.uy",
+    "surface": "paving_stones"
+  }
+},
+{
+  "type": "way",
+  "id": 78103734,
+  "bounds": {
+    "minlat": -34.9070069,
+    "minlon": -56.2008533,
+    "maxlat": -34.9061151,
+    "maxlon": -56.2007059
+  },
+  "nodes": [
+    917352504,
+    8394648488,
+    917312221,
+    1901780184,
+    11194631400,
+    4532966466,
+    4532966465
+  ],
+  "geometry": [
+    { "lat": -34.9061151, "lon": -56.2008533 },
+    { "lat": -34.9061862, "lon": -56.2008061 },
+    { "lat": -34.9062561, "lon": -56.2007813 },
+    { "lat": -34.9064988, "lon": -56.2007567 },
+    { "lat": -34.9065111, "lon": -56.2007555 },
+    { "lat": -34.9067873, "lon": -56.2007298 },
+    { "lat": -34.9070069, "lon": -56.2007059 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "tertiary",
+    "lane_markings": "no",
+    "lit": "yes",
+    "maxspeed": "30",
+    "mvdgis:cod_nombre": "3633",
+    "name": "Juncal",
+    "oneway": "yes",
+    "sidewalk:both": "separate",
+    "sidewalk:both:surface": "paving_stones",
+    "smoothness": "good",
+    "source": "http://intgis.montevideo.gub.uy",
+    "source:maxspeed": "sign",
+    "surface": "asphalt",
+    "width": "8"
+  }
+},
+{
+  "type": "way",
+  "id": 78103755,
+  "bounds": {
+    "minlat": -34.9065645,
+    "minlon": -56.2020397,
+    "maxlat": -34.9065148,
+    "maxlon": -56.2008884
+  },
+  "nodes": [
+    917546404,
+    917489383,
+    917535011,
+    917585360
+  ],
+  "geometry": [
+    { "lat": -34.9065148, "lon": -56.2008884 },
+    { "lat": -34.9065415, "lon": -56.2014941 },
+    { "lat": -34.9065513, "lon": -56.2017823 },
+    { "lat": -34.9065645, "lon": -56.2020397 }
+  ],
+  "tags": {
+    "highway": "pedestrian",
+    "lit": "yes",
+    "mvdgis:cod_nombre": "6411",
+    "name": "Sarandí",
+    "smoothness": "good",
+    "source": "http://intgis.montevideo.gub.uy",
+    "surface": "paving_stones",
+    "width": "14.2"
+  }
+},
+{
+  "type": "way",
+  "id": 78104667,
+  "bounds": {
+    "minlat": -34.9083212,
+    "minlon": -56.2006784,
+    "maxlat": -34.9070757,
+    "maxlon": -56.2001640
+  },
+  "nodes": [
+    917598243,
+    917545992,
+    11218197921,
+    2375145586,
+    917418489,
+    2375145588,
+    3767480017,
+    917567639
+  ],
+  "geometry": [
+    { "lat": -34.9070757, "lon": -56.2006784 },
+    { "lat": -34.9071589, "lon": -56.2006568 },
+    { "lat": -34.9072238, "lon": -56.2006270 },
+    { "lat": -34.9074190, "lon": -56.2005374 },
+    { "lat": -34.9075272, "lon": -56.2004848 },
+    { "lat": -34.9080107, "lon": -56.2002764 },
+    { "lat": -34.9081503, "lon": -56.2002219 },
+    { "lat": -34.9083212, "lon": -56.2001640 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "45",
+    "mvdgis:cod_nombre": "3954",
+    "name": "Liniers",
+    "oneway": "yes",
+    "sidewalk": "both",
+    "sidewalk:both:surface": "paving_stones",
+    "smoothness": "excellent",
+    "source": "http://intgis.montevideo.gub.uy",
+    "source:maxspeed": "http://monolitos.montevideo.gub.uy/resoluci.nsf/WEB/Numero/954-13",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 78105349,
+  "bounds": {
+    "minlat": -34.9092119,
+    "minlon": -56.1981151,
+    "maxlat": -34.9063847,
+    "maxlon": -56.1978151
+  },
+  "nodes": [
+    917673013,
+    917586289,
+    917671857,
+    917370760
+  ],
+  "geometry": [
+    { "lat": -34.9092119, "lon": -56.1978151 },
+    { "lat": -34.9082816, "lon": -56.1979122 },
+    { "lat": -34.9073606, "lon": -56.1980046 },
+    { "lat": -34.9063847, "lon": -56.1981151 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "residential",
+    "lane_markings": "no",
+    "lit": "yes",
+    "maxspeed": "45",
+    "mvdgis:cod_nombre": "6352",
+    "name": "José Germán Araújo",
+    "name:etymology:wikidata": "Q5495003",
+    "old_name": "Andes",
+    "oneway": "yes",
+    "sidewalk": "both",
+    "sidewalk:both:surface": "paving_stones",
+    "smoothness": "good",
+    "source": "http://intgis.montevideo.gub.uy",
+    "source:maxspeed": "http://monolitos.montevideo.gub.uy/resoluci.nsf/WEB/Numero/954-13",
+    "surface": "asphalt",
+    "width": "10.5"
+  }
+},
+{
+  "type": "way",
+  "id": 78105985,
+  "bounds": {
+    "minlat": -34.9060192,
+    "minlon": -56.2009319,
+    "maxlat": -34.9033372,
+    "maxlon": -56.1997649
+  },
+  "nodes": [
+    917480568,
+    11218344136,
+    917364415,
+    11093569873,
+    917580146,
+    917440503,
+    917327124,
+    917710059,
+    11093569890,
+    11093569893,
+    917311283
+  ],
+  "geometry": [
+    { "lat": -34.9060192, "lon": -56.1997649 },
+    { "lat": -34.9059055, "lon": -56.1997727 },
+    { "lat": -34.9055334, "lon": -56.1997995 },
+    { "lat": -34.9054584, "lon": -56.1998139 },
+    { "lat": -34.9054150, "lon": -56.1998277 },
+    { "lat": -34.9050037, "lon": -56.2000474 },
+    { "lat": -34.9045594, "lon": -56.2002830 },
+    { "lat": -34.9040385, "lon": -56.2005576 },
+    { "lat": -34.9034686, "lon": -56.2008645 },
+    { "lat": -34.9034435, "lon": -56.2008753 },
+    { "lat": -34.9033372, "lon": -56.2009319 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "45",
+    "mvdgis:cod_nombre": "1986",
+    "name": "Ciudadela",
+    "oneway": "yes",
+    "sidewalk": "both",
+    "sidewalk:both:surface": "paving_stones",
+    "smoothness": "good",
+    "source": "http://intgis.montevideo.gub.uy",
+    "source:maxspeed": "http://monolitos.montevideo.gub.uy/resoluci.nsf/WEB/Numero/954-13",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 78106247,
+  "bounds": {
+    "minlat": -34.9063142,
+    "minlon": -56.1975781,
+    "maxlat": -34.9007054,
+    "maxlon": -56.1970043
+  },
+  "nodes": [
+    917690086,
+    917502656,
+    1897577713,
+    917448117,
+    917473596,
+    917322276,
+    917686942
+  ],
+  "geometry": [
+    { "lat": -34.9007054, "lon": -56.1975781 },
+    { "lat": -34.9016427, "lon": -56.1974843 },
+    { "lat": -34.9025368, "lon": -56.1973948 },
+    { "lat": -34.9034811, "lon": -56.1972889 },
+    { "lat": -34.9044284, "lon": -56.1971864 },
+    { "lat": -34.9053462, "lon": -56.1970856 },
+    { "lat": -34.9063142, "lon": -56.1970043 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "residential",
+    "lane_markings": "no",
+    "lit": "yes",
+    "maxspeed": "45",
+    "mvdgis:cod_nombre": "3852",
+    "name": "Convención",
+    "oneway": "yes",
+    "sidewalk": "both",
+    "sidewalk:both:surface": "paving_stones",
+    "smoothness": "good",
+    "source": "http://intgis.montevideo.gub.uy",
+    "source:maxspeed": "http://monolitos.montevideo.gub.uy/resoluci.nsf/WEB/Numero/954-13",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 78107836,
+  "bounds": {
+    "minlat": -34.9065148,
+    "minlon": -56.2009230,
+    "maxlat": -34.9061151,
+    "maxlon": -56.2008533
+  },
+  "nodes": [
+    917352504,
+    8394648491,
+    8394648492,
+    917341159,
+    917546404
+  ],
+  "geometry": [
+    { "lat": -34.9061151, "lon": -56.2008533 },
+    { "lat": -34.9061541, "lon": -56.2008913 },
+    { "lat": -34.9061956, "lon": -56.2009138 },
+    { "lat": -34.9062370, "lon": -56.2009230 },
+    { "lat": -34.9065148, "lon": -56.2008884 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "tertiary",
+    "lane_markings": "no",
+    "lit": "yes",
+    "maxspeed": "30",
+    "mvdgis:cod_nombre": "3633",
+    "name": "Juncal",
+    "oneway": "yes",
+    "sidewalk:both:surface": "paving_stones",
+    "sidewalk:left": "separate",
+    "sidewalk:right": "yes",
+    "smoothness": "good",
+    "source": "http://intgis.montevideo.gub.uy",
+    "source:maxspeed": "sign",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 78107984,
+  "bounds": {
+    "minlat": -34.9106604,
+    "minlon": -56.1991422,
+    "maxlat": -34.9074353,
+    "maxlon": -56.1987883
+  },
+  "nodes": [
+    917534105,
+    917609087,
+    917513085,
+    917588394,
+    917502263
+  ],
+  "geometry": [
+    { "lat": -34.9074353, "lon": -56.1991422 },
+    { "lat": -34.9083562, "lon": -56.1990387 },
+    { "lat": -34.9092856, "lon": -56.1989262 },
+    { "lat": -34.9102113, "lon": -56.1988363 },
+    { "lat": -34.9106604, "lon": -56.1987883 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "residential",
+    "lane_markings": "no",
+    "lit": "yes",
+    "maxspeed": "45",
+    "mvdgis:cod_nombre": "2760",
+    "name": "Florida",
+    "name:etymology:wikidata": "Q16593",
+    "oneway": "yes",
+    "sidewalk": "both",
+    "sidewalk:both:surface": "paving_stones",
+    "smoothness": "good",
+    "source": "http://intgis.montevideo.gub.uy",
+    "source:maxspeed": "http://monolitos.montevideo.gub.uy/resoluci.nsf/WEB/Numero/954-13",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 78109287,
+  "bounds": {
+    "minlat": -34.9046045,
+    "minlon": -56.1994274,
+    "maxlat": -34.9036850,
+    "maxlon": -56.1870701
+  },
+  "nodes": [
+    917606900,
+    11093569874,
+    917511160,
+    917473596,
+    917664545,
+    917490607,
+    917612679,
+    13903041960,
+    917414594,
+    13903041912,
+    917536880,
+    917429080,
+    917422676,
+    917438736,
+    917495305,
+    917567133
+  ],
+  "geometry": [
+    { "lat": -34.9046045, "lon": -56.1994274 },
+    { "lat": -34.9045810, "lon": -56.1993518 },
+    { "lat": -34.9045044, "lon": -56.1983113 },
+    { "lat": -34.9044284, "lon": -56.1971864 },
+    { "lat": -34.9043396, "lon": -56.1960607 },
+    { "lat": -34.9042675, "lon": -56.1949423 },
+    { "lat": -34.9041836, "lon": -56.1937948 },
+    { "lat": -34.9041803, "lon": -56.1937322 },
+    { "lat": -34.9041721, "lon": -56.1935770 },
+    { "lat": -34.9041558, "lon": -56.1933810 },
+    { "lat": -34.9040997, "lon": -56.1927072 },
+    { "lat": -34.9040157, "lon": -56.1916028 },
+    { "lat": -34.9039256, "lon": -56.1904424 },
+    { "lat": -34.9038522, "lon": -56.1893169 },
+    { "lat": -34.9037718, "lon": -56.1882057 },
+    { "lat": -34.9036850, "lon": -56.1870701 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "residential",
+    "lane_markings": "yes",
+    "lanes": "3",
+    "lit": "yes",
+    "maxspeed": "45",
+    "mvdgis:cod_nombre": "4404",
+    "name": "Mercedes",
+    "oneway": "yes",
+    "sidewalk:both": "separate",
+    "sidewalk:both:surface": "paving_stones",
+    "smoothness": "excellent",
+    "source": "http://intgis.montevideo.gub.uy",
+    "source:maxspeed": "http://monolitos.montevideo.gub.uy/resoluci.nsf/WEB/Numero/954-13",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 78110597,
+  "bounds": {
+    "minlat": -34.9084545,
+    "minlon": -56.2001087,
+    "maxlat": -34.9084127,
+    "maxlon": -56.1999003
+  },
+  "nodes": [
+    917736946,
+    2375145592,
+    6644605602
+  ],
+  "geometry": [
+    { "lat": -34.9084127, "lon": -56.1999003 },
+    { "lat": -34.9084300, "lon": -56.2000150 },
+    { "lat": -34.9084545, "lon": -56.2001087 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "residential",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "45",
+    "mvdgis:cod_nombre": "6627",
+    "name": "Soriano",
+    "oneway": "yes",
+    "parking:both": "no",
+    "sidewalk": "both",
+    "sidewalk:both:surface": "paving_stones",
+    "smoothness": "excellent",
+    "source": "http://intgis.montevideo.gub.uy",
+    "source:maxspeed": "http://monolitos.montevideo.gub.uy/resoluci.nsf/WEB/Numero/954-13",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 78110849,
+  "bounds": {
+    "minlat": -34.9088662,
+    "minlon": -56.2029368,
+    "maxlat": -34.9083536,
+    "maxlon": -56.2012033
+  },
+  "nodes": [
+    917498662,
+    917601245,
+    917686303,
+    917563952
+  ],
+  "geometry": [
+    { "lat": -34.9088662, "lon": -56.2029368 },
+    { "lat": -34.9085693, "lon": -56.2019618 },
+    { "lat": -34.9083690, "lon": -56.2012866 },
+    { "lat": -34.9083536, "lon": -56.2012033 }
+  ],
+  "tags": {
+    "cycleway:left": "track",
+    "highway": "residential",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "45",
+    "mvdgis:cod_nombre": "5886",
+    "name": "Reconquista",
+    "oneway": "yes",
+    "oneway:bicycle": "no",
+    "sidewalk": "both",
+    "sidewalk:both:surface": "paving_stones",
+    "smoothness": "good",
+    "source": "http://intgis.montevideo.gub.uy",
+    "source:maxspeed": "http://monolitos.montevideo.gub.uy/resoluci.nsf/WEB/Numero/954-13",
+    "surface": "asphalt",
+    "width": "8.0"
+  }
+},
+{
+  "type": "way",
+  "id": 78113547,
+  "bounds": {
+    "minlat": -34.9047090,
+    "minlon": -56.1996102,
+    "maxlat": -34.9046045,
+    "maxlon": -56.1994274
+  },
+  "nodes": [
+    917686505,
+    917606900
+  ],
+  "geometry": [
+    { "lat": -34.9047090, "lon": -56.1996102 },
+    { "lat": -34.9046045, "lon": -56.1994274 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lane_markings": "yes",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "45",
+    "mvdgis:cod_nombre": "4404",
+    "name": "Mercedes",
+    "oneway": "yes",
+    "sidewalk": "both",
+    "sidewalk:both:surface": "paving_stones",
+    "smoothness": "excellent",
+    "source": "http://intgis.montevideo.gub.uy",
+    "source:maxspeed": "http://monolitos.montevideo.gub.uy/resoluci.nsf/WEB/Numero/954-13",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 78113900,
+  "bounds": {
+    "minlat": -34.9083536,
+    "minlon": -56.2039555,
+    "maxlat": -34.9027132,
+    "maxlon": -56.2012033
+  },
+  "nodes": [
+    917563952,
+    917473330,
+    917594448,
+    917435346,
+    917727831,
+    917431554,
+    917417100,
+    917607960,
+    917585360,
+    917682505,
+    917384993,
+    917485463,
+    917590216,
+    917520726,
+    917729109,
+    917568053,
+    917546033,
+    917603213
+  ],
+  "geometry": [
+    { "lat": -34.9083536, "lon": -56.2012033 },
+    { "lat": -34.9082675, "lon": -56.2012422 },
+    { "lat": -34.9082344, "lon": -56.2012880 },
+    { "lat": -34.9076852, "lon": -56.2015385 },
+    { "lat": -34.9076028, "lon": -56.2015487 },
+    { "lat": -34.9075468, "lon": -56.2015752 },
+    { "lat": -34.9074769, "lon": -56.2016088 },
+    { "lat": -34.9066049, "lon": -56.2020188 },
+    { "lat": -34.9065645, "lon": -56.2020397 },
+    { "lat": -34.9063381, "lon": -56.2021236 },
+    { "lat": -34.9060352, "lon": -56.2021922 },
+    { "lat": -34.9057124, "lon": -56.2022596 },
+    { "lat": -34.9052692, "lon": -56.2025209 },
+    { "lat": -34.9049063, "lon": -56.2027531 },
+    { "lat": -34.9041513, "lon": -56.2032514 },
+    { "lat": -34.9041121, "lon": -56.2032688 },
+    { "lat": -34.9032751, "lon": -56.2036833 },
+    { "lat": -34.9027132, "lon": -56.2039555 }
+  ],
+  "tags": {
+    "cycleway": "shared_lane",
+    "highway": "residential",
+    "lanes": "1",
+    "lit": "yes",
+    "maxspeed": "30",
+    "mvdgis:cod_nombre": "4509",
+    "name": "Bartolomé Mitre",
+    "oneway": "yes",
+    "sidewalk": "both",
+    "sidewalk:both:surface": "paving_stones",
+    "smoothness": "good",
+    "source": "http://intgis.montevideo.gub.uy",
+    "source:maxspeed": "http://monolitos.montevideo.gub.uy/resoluci.nsf/WEB/Numero/954-13",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 78115320,
+  "bounds": {
+    "minlat": -34.9084127,
+    "minlon": -56.1999003,
+    "maxlat": -34.9069865,
+    "maxlon": -56.1996662
+  },
+  "nodes": [
+    917736946,
+    5140209196,
+    917444137,
+    11218336830,
+    1901780214,
+    917538104
+  ],
+  "geometry": [
+    { "lat": -34.9084127, "lon": -56.1999003 },
+    { "lat": -34.9075584, "lon": -56.1996662 },
+    { "lat": -34.9074712, "lon": -56.1996709 },
+    { "lat": -34.9073719, "lon": -56.1996754 },
+    { "lat": -34.9071065, "lon": -56.1996924 },
+    { "lat": -34.9069865, "lon": -56.1997028 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "tertiary",
+    "lanes": "1",
+    "lit": "yes",
+    "maxspeed": "45",
+    "mvdgis:cod_nombre": "1986",
+    "name": "Ciudadela",
+    "oneway": "yes",
+    "sidewalk": "both",
+    "sidewalk:both:surface": "paving_stones",
+    "smoothness": "excellent",
+    "source": "http://intgis.montevideo.gub.uy",
+    "source:maxspeed": "http://monolitos.montevideo.gub.uy/resoluci.nsf/WEB/Numero/954-13",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 78116311,
+  "bounds": {
+    "minlat": -34.9094746,
+    "minlon": -56.2023360,
+    "maxlat": -34.9078694,
+    "maxlon": -56.2014913
+  },
+  "nodes": [
+    917537134,
+    917673072,
+    917734567,
+    917601245,
+    917353634
+  ],
+  "geometry": [
+    { "lat": -34.9094746, "lon": -56.2014913 },
+    { "lat": -34.9088234, "lon": -56.2018335 },
+    { "lat": -34.9086347, "lon": -56.2019307 },
+    { "lat": -34.9085693, "lon": -56.2019618 },
+    { "lat": -34.9078694, "lon": -56.2023360 }
+  ],
+  "tags": {
+    "cycleway": "shared_lane",
+    "highway": "residential",
+    "lanes": "1",
+    "lit": "yes",
+    "maxspeed": "30",
+    "mvdgis:cod_nombre": "3069",
+    "name": "Juan Carlos Gómez",
+    "oneway": "yes",
+    "sidewalk": "both",
+    "sidewalk:both:surface": "paving_stones",
+    "smoothness": "good",
+    "source": "http://intgis.montevideo.gub.uy",
+    "source:maxspeed": "http://monolitos.montevideo.gub.uy/resoluci.nsf/WEB/Numero/954-13",
+    "surface": "asphalt",
+    "width": "6.9"
+  }
+},
+{
+  "type": "way",
+  "id": 78116605,
+  "bounds": {
+    "minlat": -34.9093781,
+    "minlon": -56.2001293,
+    "maxlat": -34.9084127,
+    "maxlon": -56.1999003
+  },
+  "nodes": [
+    917545826,
+    917736946
+  ],
+  "geometry": [
+    { "lat": -34.9093781, "lon": -56.2001293 },
+    { "lat": -34.9084127, "lon": -56.1999003 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "tertiary",
+    "lanes": "1",
+    "lit": "yes",
+    "maxspeed": "45",
+    "mvdgis:cod_nombre": "1986",
+    "name": "Ciudadela",
+    "oneway": "yes",
+    "sidewalk": "right",
+    "sidewalk:right:surface": "paving_stones",
+    "smoothness": "good",
+    "source": "http://intgis.montevideo.gub.uy",
+    "source:maxspeed": "http://monolitos.montevideo.gub.uy/resoluci.nsf/WEB/Numero/954-13",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 78117942,
+  "bounds": {
+    "minlat": -34.9050037,
+    "minlon": -56.2000474,
+    "maxlat": -34.9047090,
+    "maxlon": -56.1996102
+  },
+  "nodes": [
+    917440503,
+    917686505
+  ],
+  "geometry": [
+    { "lat": -34.9050037, "lon": -56.2000474 },
+    { "lat": -34.9047090, "lon": -56.1996102 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lane_markings": "no",
+    "lit": "yes",
+    "maxspeed": "45",
+    "mvdgis:cod_nombre": "4404",
+    "name": "Mercedes",
+    "oneway": "yes",
+    "sidewalk": "both",
+    "sidewalk:both:surface": "paving_stones",
+    "smoothness": "excellent",
+    "source": "http://intgis.montevideo.gub.uy",
+    "source:maxspeed": "http://monolitos.montevideo.gub.uy/resoluci.nsf/WEB/Numero/954-13",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 78119113,
+  "bounds": {
+    "minlat": -34.9070069,
+    "minlon": -56.2008884,
+    "maxlat": -34.9065148,
+    "maxlon": -56.2007059
+  },
+  "nodes": [
+    917546404,
+    4532966464,
+    8394648495,
+    8394648496,
+    8394648497,
+    8394648487,
+    4532966465
+  ],
+  "geometry": [
+    { "lat": -34.9065148, "lon": -56.2008884 },
+    { "lat": -34.9066922, "lon": -56.2008662 },
+    { "lat": -34.9067667, "lon": -56.2008443 },
+    { "lat": -34.9068266, "lon": -56.2008220 },
+    { "lat": -34.9068960, "lon": -56.2007908 },
+    { "lat": -34.9069426, "lon": -56.2007580 },
+    { "lat": -34.9070069, "lon": -56.2007059 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "fixme": "Relevar via",
+    "highway": "tertiary",
+    "lane_markings": "no",
+    "lit": "yes",
+    "maxspeed": "30",
+    "mvdgis:cod_nombre": "3633",
+    "name": "Juncal",
+    "oneway": "yes",
+    "sidewalk:both:surface": "paving_stones",
+    "sidewalk:left": "separate",
+    "sidewalk:right": "yes",
+    "smoothness": "good",
+    "source": "http://intgis.montevideo.gub.uy",
+    "source:maxspeed": "sign",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 78119462,
+  "bounds": {
+    "minlat": -34.9075272,
+    "minlon": -56.2004848,
+    "maxlat": -34.9075026,
+    "maxlon": -56.2001273
+  },
+  "nodes": [
+    917418489,
+    9216753409
+  ],
+  "geometry": [
+    { "lat": -34.9075272, "lon": -56.2004848 },
+    { "lat": -34.9075026, "lon": -56.2001273 }
+  ],
+  "tags": {
+    "busway:right": "lane",
+    "cycleway:both": "no",
+    "highway": "residential",
+    "lanes": "3",
+    "lit": "yes",
+    "maxspeed": "45",
+    "maxspeed:type": "sign",
+    "mvdgis:cod_nombre": "6300",
+    "name": "San José",
+    "name:etymology:wikidata": "Q16579",
+    "oneway": "yes",
+    "parking:lane:both": "no_parking",
+    "sidewalk": "both",
+    "sidewalk:both:surface": "paving_stones",
+    "smoothness": "excellent",
+    "source": "http://intgis.montevideo.gub.uy",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 78119509,
+  "bounds": {
+    "minlat": -34.9049601,
+    "minlon": -56.2014241,
+    "maxlat": -34.9045594,
+    "maxlon": -56.2002830
+  },
+  "nodes": [
+    917327124,
+    917607056
+  ],
+  "geometry": [
+    { "lat": -34.9045594, "lon": -56.2002830 },
+    { "lat": -34.9049601, "lon": -56.2014241 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lit": "yes",
+    "maxspeed": "30",
+    "mvdgis:cod_nombre": "5124",
+    "name": "Paraná",
+    "oneway": "yes",
+    "sidewalk": "both",
+    "sidewalk:both:surface": "paving_stones",
+    "smoothness": "good",
+    "source": "http://intgis.montevideo.gub.uy",
+    "source:maxspeed": "http://monolitos.montevideo.gub.uy/resoluci.nsf/WEB/Numero/954-13",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 78119529,
+  "bounds": {
+    "minlat": -34.9047090,
+    "minlon": -56.1999737,
+    "maxlat": -34.9041704,
+    "maxlon": -56.1996102
+  },
+  "nodes": [
+    917334432,
+    917413347,
+    917686505
+  ],
+  "geometry": [
+    { "lat": -34.9041704, "lon": -56.1999737 },
+    { "lat": -34.9045928, "lon": -56.1997643 },
+    { "lat": -34.9047090, "lon": -56.1996102 }
+  ],
+  "tags": {
+    "highway": "footway",
+    "mvdgis:cod_nombre": "5559",
+    "name": "Pasaje Peatonal",
+    "source": "http://intgis.montevideo.gub.uy",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 179061638,
+  "bounds": {
+    "minlat": -34.9063847,
+    "minlon": -56.1986977,
+    "maxlat": -34.9008030,
+    "maxlon": -56.1981151
+  },
+  "nodes": [
+    917370760,
+    917597065,
+    917511160,
+    917511546,
+    1897577714,
+    917436055,
+    917493910
+  ],
+  "geometry": [
+    { "lat": -34.9063847, "lon": -56.1981151 },
+    { "lat": -34.9054263, "lon": -56.1982128 },
+    { "lat": -34.9045044, "lon": -56.1983113 },
+    { "lat": -34.9035611, "lon": -56.1984069 },
+    { "lat": -34.9026109, "lon": -56.1985071 },
+    { "lat": -34.9017312, "lon": -56.1986134 },
+    { "lat": -34.9008030, "lon": -56.1986977 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "residential",
+    "lane_markings": "no",
+    "lit": "yes",
+    "maxspeed": "45",
+    "mvdgis:cod_nombre": "354",
+    "name": "Andes",
+    "oneway": "yes",
+    "sidewalk": "both",
+    "sidewalk:both:surface": "paving_stones",
+    "smoothness": "good",
+    "source": "http://intgis.montevideo.gub.uy",
+    "source:maxspeed": "http://monolitos.montevideo.gub.uy/resoluci.nsf/WEB/Numero/954-13",
+    "surface": "asphalt",
+    "width": "10.5"
+  }
+},
+{
+  "type": "way",
+  "id": 179061655,
+  "bounds": {
+    "minlat": -34.9064287,
+    "minlon": -56.1987137,
+    "maxlat": -34.9063847,
+    "maxlon": -56.1981151
+  },
+  "nodes": [
+    1893973276,
+    917370760
+  ],
+  "geometry": [
+    { "lat": -34.9064287, "lon": -56.1987137 },
+    { "lat": -34.9063847, "lon": -56.1981151 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "secondary",
+    "lanes": "4",
+    "lit": "yes",
+    "maxspeed": "45",
+    "mvdgis:cod_nombre": "7572",
+    "name": "Avenida 18 de Julio",
+    "sidewalk": "both",
+    "sidewalk:both:surface": "paving_stones",
+    "smoothness": "excellent",
+    "source": "http://intgis.montevideo.gub.uy",
+    "source:maxspeed": "http://monolitos.montevideo.gub.uy/resoluci.nsf/WEB/Numero/954-13",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 179061657,
+  "bounds": {
+    "minlat": -34.9063142,
+    "minlon": -56.1970043,
+    "maxlat": -34.9062303,
+    "maxlon": -56.1958589
+  },
+  "nodes": [
+    917686942,
+    11104911656,
+    917533316
+  ],
+  "geometry": [
+    { "lat": -34.9063142, "lon": -56.1970043 },
+    { "lat": -34.9062829, "lon": -56.1965978 },
+    { "lat": -34.9062303, "lon": -56.1958589 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "secondary",
+    "lanes": "4",
+    "lit": "yes",
+    "maxspeed": "45",
+    "mvdgis:cod_nombre": "7572",
+    "name": "Avenida 18 de Julio",
+    "sidewalk": "both",
+    "sidewalk:both:surface": "paving_stones",
+    "smoothness": "excellent",
+    "source": "http://intgis.montevideo.gub.uy",
+    "source:maxspeed": "http://monolitos.montevideo.gub.uy/resoluci.nsf/WEB/Numero/954-13",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 179061661,
+  "bounds": {
+    "minlat": -34.9063847,
+    "minlon": -56.1981151,
+    "maxlat": -34.9063142,
+    "maxlon": -56.1970043
+  },
+  "nodes": [
+    917370760,
+    917686942
+  ],
+  "geometry": [
+    { "lat": -34.9063847, "lon": -56.1981151 },
+    { "lat": -34.9063142, "lon": -56.1970043 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "secondary",
+    "lanes": "4",
+    "lit": "yes",
+    "maxspeed": "45",
+    "mvdgis:cod_nombre": "7572",
+    "name": "Avenida 18 de Julio",
+    "sidewalk": "both",
+    "sidewalk:both:surface": "paving_stones",
+    "smoothness": "good",
+    "source": "http://intgis.montevideo.gub.uy",
+    "source:maxspeed": "http://monolitos.montevideo.gub.uy/resoluci.nsf/WEB/Numero/954-13",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 179061716,
+  "bounds": {
+    "minlat": -34.9117123,
+    "minlon": -56.1970043,
+    "maxlat": -34.9063142,
+    "maxlon": -56.1964113
+  },
+  "nodes": [
+    917686942,
+    11104911654,
+    917366828,
+    917541521,
+    4384636176,
+    4384636177,
+    917541835,
+    917597952,
+    917698003,
+    10961757561,
+    6672588048,
+    917586085
+  ],
+  "geometry": [
+    { "lat": -34.9063142, "lon": -56.1970043 },
+    { "lat": -34.9068498, "lon": -56.1969401 },
+    { "lat": -34.9072783, "lon": -56.1968887 },
+    { "lat": -34.9081991, "lon": -56.1967847 },
+    { "lat": -34.9089912, "lon": -56.1966993 },
+    { "lat": -34.9090418, "lon": -56.1966940 },
+    { "lat": -34.9091294, "lon": -56.1966833 },
+    { "lat": -34.9100520, "lon": -56.1965881 },
+    { "lat": -34.9109817, "lon": -56.1964932 },
+    { "lat": -34.9110390, "lon": -56.1964866 },
+    { "lat": -34.9116118, "lon": -56.1964210 },
+    { "lat": -34.9117123, "lon": -56.1964113 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "residential",
+    "lane_markings": "no",
+    "lit": "yes",
+    "maxspeed": "45",
+    "mvdgis:cod_nombre": "3852",
+    "name": "Convención",
+    "oneway": "yes",
+    "sidewalk": "both",
+    "sidewalk:both:surface": "paving_stones",
+    "smoothness": "good",
+    "source": "http://intgis.montevideo.gub.uy",
+    "source:maxspeed": "http://monolitos.montevideo.gub.uy/resoluci.nsf/WEB/Numero/954-13",
+    "surface": "asphalt",
+    "width": "10.1"
+  }
+},
+{
+  "type": "way",
+  "id": 179739483,
+  "bounds": {
+    "minlat": -34.9093903,
+    "minlon": -56.2002169,
+    "maxlat": -34.9084545,
+    "maxlon": -56.2000849
+  },
+  "nodes": [
+    6644605602,
+    10961912899,
+    917604526,
+    917554318,
+    917498305,
+    10961912893,
+    917619467
+  ],
+  "geometry": [
+    { "lat": -34.9084545, "lon": -56.2001087 },
+    { "lat": -34.9085239, "lon": -56.2000985 },
+    { "lat": -34.9085941, "lon": -56.2000881 },
+    { "lat": -34.9087158, "lon": -56.2000849 },
+    { "lat": -34.9088427, "lon": -56.2000875 },
+    { "lat": -34.9088815, "lon": -56.2000967 },
+    { "lat": -34.9093903, "lon": -56.2002169 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "45",
+    "mvdgis:cod_nombre": "1986",
+    "name": "Ciudadela",
+    "oneway": "yes",
+    "sidewalk": "right",
+    "sidewalk:right:surface": "paving_stones",
+    "smoothness": "good",
+    "source": "http://intgis.montevideo.gub.uy",
+    "source:maxspeed": "http://monolitos.montevideo.gub.uy/resoluci.nsf/WEB/Numero/954-13",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 179739485,
+  "bounds": {
+    "minlat": -34.9061151,
+    "minlon": -56.2016099,
+    "maxlat": -34.9044977,
+    "maxlon": -56.2008533
+  },
+  "nodes": [
+    917352504,
+    8394648489,
+    5709906838,
+    8394648490,
+    917555914,
+    917501055,
+    917607056,
+    917715893
+  ],
+  "geometry": [
+    { "lat": -34.9061151, "lon": -56.2008533 },
+    { "lat": -34.9060679, "lon": -56.2008944 },
+    { "lat": -34.9060174, "lon": -56.2009427 },
+    { "lat": -34.9059597, "lon": -56.2009884 },
+    { "lat": -34.9058861, "lon": -56.2010352 },
+    { "lat": -34.9053893, "lon": -56.2012451 },
+    { "lat": -34.9049601, "lon": -56.2014241 },
+    { "lat": -34.9044977, "lon": -56.2016099 }
+  ],
+  "tags": {
+    "cycleway": "shared_lane",
+    "highway": "residential",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "30",
+    "mvdgis:cod_nombre": "3633",
+    "name": "Juncal",
+    "oneway": "yes",
+    "sidewalk": "both",
+    "sidewalk:both:surface": "paving_stones",
+    "smoothness": "good",
+    "source": "http://intgis.montevideo.gub.uy",
+    "source:maxspeed": "http://monolitos.montevideo.gub.uy/resoluci.nsf/WEB/Numero/954-13",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 179739486,
+  "bounds": {
+    "minlat": -34.9066549,
+    "minlon": -56.1999768,
+    "maxlat": -34.9063746,
+    "maxlon": -56.1996070
+  },
+  "nodes": [
+    1901780181,
+    1901780182,
+    1901780187,
+    1901780185,
+    1901780181
+  ],
+  "geometry": [
+    { "lat": -34.9063746, "lon": -56.1996313 },
+    { "lat": -34.9063965, "lon": -56.1999768 },
+    { "lat": -34.9066549, "lon": -56.1999524 },
+    { "lat": -34.9066330, "lon": -56.1996070 },
+    { "lat": -34.9063746, "lon": -56.1996313 }
+  ],
+  "tags": {
+    "historic": "monument",
+    "name": "Mausoleo a José Gervasio Artigas",
+    "wheelchair": "no",
+    "wikidata": "Q4801118",
+    "wikimedia_commons": "Category:Mausoleum of General José Gervasio Artigas",
+    "wikipedia": "es:Mausoleo de José Gervasio Artigas"
+  }
+},
+{
+  "type": "way",
+  "id": 190682782,
+  "bounds": {
+    "minlat": -34.9074353,
+    "minlon": -56.1991422,
+    "maxlat": -34.9067057,
+    "maxlon": -56.1890152
+  },
+  "nodes": [
+    917534105,
+    11417576969,
+    917671857,
+    917366828,
+    917389528,
+    917440741,
+    11439225858,
+    917626193,
+    917336870,
+    917601156,
+    917507232,
+    917419492
+  ],
+  "geometry": [
+    { "lat": -34.9074353, "lon": -56.1991422 },
+    { "lat": -34.9073952, "lon": -56.1985310 },
+    { "lat": -34.9073606, "lon": -56.1980046 },
+    { "lat": -34.9072783, "lon": -56.1968887 },
+    { "lat": -34.9071973, "lon": -56.1957730 },
+    { "lat": -34.9071155, "lon": -56.1946407 },
+    { "lat": -34.9070954, "lon": -56.1943482 },
+    { "lat": -34.9070384, "lon": -56.1935178 },
+    { "lat": -34.9069626, "lon": -56.1923968 },
+    { "lat": -34.9068787, "lon": -56.1912672 },
+    { "lat": -34.9067853, "lon": -56.1901364 },
+    { "lat": -34.9067057, "lon": -56.1890152 }
+  ],
+  "tags": {
+    "busway:right": "lane",
+    "cycleway:left": "track",
+    "cycleway:left:oneway": "no",
+    "cycleway:oneway": "no",
+    "cycleway:right": "no",
+    "highway": "residential",
+    "lanes": "3",
+    "lit": "yes",
+    "maxspeed": "45",
+    "mvdgis:cod_nombre": "6300",
+    "name": "San José",
+    "name:etymology:wikidata": "Q16579",
+    "oneway": "yes",
+    "oneway:bicycle": "no",
+    "parking:lane:left": "parallel",
+    "parking:lane:right": "no_parking",
+    "sidewalk": "both",
+    "sidewalk:both:surface": "paving_stones",
+    "smoothness": "good",
+    "source": "http://intgis.montevideo.gub.uy",
+    "source:maxspeed": "http://monolitos.montevideo.gub.uy/resoluci.nsf/WEB/Numero/954-13",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 205235329,
+  "bounds": {
+    "minlat": -34.9085290,
+    "minlon": -56.2000634,
+    "maxlat": -34.9084804,
+    "maxlon": -56.1999687
+  },
+  "nodes": [
+    2152105408,
+    2152105401,
+    2152105399,
+    2152105396,
+    2152105393,
+    2152105365,
+    2152105334,
+    2152105322,
+    2152105313,
+    2152105294,
+    2152105284,
+    2152105281,
+    2152105282,
+    2152105299,
+    2152105311,
+    2152105320,
+    2152105332,
+    2152105362,
+    2152105392,
+    2152105395,
+    2152105398,
+    2152105407
+  ],
+  "geometry": [
+    { "lat": -34.9085290, "lon": -56.2000634 },
+    { "lat": -34.9085233, "lon": -56.2000630 },
+    { "lat": -34.9085179, "lon": -56.2000621 },
+    { "lat": -34.9085119, "lon": -56.2000601 },
+    { "lat": -34.9085055, "lon": -56.2000580 },
+    { "lat": -34.9084995, "lon": -56.2000547 },
+    { "lat": -34.9084941, "lon": -56.2000502 },
+    { "lat": -34.9084894, "lon": -56.2000446 },
+    { "lat": -34.9084856, "lon": -56.2000381 },
+    { "lat": -34.9084828, "lon": -56.2000309 },
+    { "lat": -34.9084810, "lon": -56.2000232 },
+    { "lat": -34.9084804, "lon": -56.2000152 },
+    { "lat": -34.9084807, "lon": -56.2000093 },
+    { "lat": -34.9084834, "lon": -56.1999968 },
+    { "lat": -34.9084853, "lon": -56.1999922 },
+    { "lat": -34.9084890, "lon": -56.1999857 },
+    { "lat": -34.9084936, "lon": -56.1999800 },
+    { "lat": -34.9084990, "lon": -56.1999753 },
+    { "lat": -34.9085049, "lon": -56.1999719 },
+    { "lat": -34.9085113, "lon": -56.1999698 },
+    { "lat": -34.9085178, "lon": -56.1999690 },
+    { "lat": -34.9085284, "lon": -56.1999687 }
+  ],
+  "tags": {
+    "barrier": "kerb",
+    "source": "mvdgis"
+  }
+},
+{
+  "type": "way",
+  "id": 217050242,
+  "bounds": {
+    "minlat": -34.9055101,
+    "minlon": -56.1994584,
+    "maxlat": -34.9027863,
+    "maxlon": -56.1810577
+  },
+  "nodes": [
+    917688263,
+    917447703,
+    917328538,
+    917506789,
+    917436133,
+    917742901,
+    917421831,
+    917326679,
+    917529768,
+    1896395907,
+    917734489,
+    917545752,
+    917681291,
+    917494347,
+    13903041921,
+    1893973257,
+    7319711238,
+    917543644,
+    917580765,
+    917490297,
+    917322276,
+    917597065,
+    917541357,
+    9216784129
+  ],
+  "geometry": [
+    { "lat": -34.9027863, "lon": -56.1810577 },
+    { "lat": -34.9031490, "lon": -56.1820077 },
+    { "lat": -34.9035114, "lon": -56.1829215 },
+    { "lat": -34.9039145, "lon": -56.1838650 },
+    { "lat": -34.9044315, "lon": -56.1849962 },
+    { "lat": -34.9044966, "lon": -56.1852890 },
+    { "lat": -34.9045538, "lon": -56.1861088 },
+    { "lat": -34.9046154, "lon": -56.1869811 },
+    { "lat": -34.9046942, "lon": -56.1881049 },
+    { "lat": -34.9047437, "lon": -56.1888089 },
+    { "lat": -34.9047728, "lon": -56.1892238 },
+    { "lat": -34.9048520, "lon": -56.1903523 },
+    { "lat": -34.9049337, "lon": -56.1914952 },
+    { "lat": -34.9050106, "lon": -56.1926112 },
+    { "lat": -34.9050989, "lon": -56.1936401 },
+    { "lat": -34.9051057, "lon": -56.1937194 },
+    { "lat": -34.9051181, "lon": -56.1938722 },
+    { "lat": -34.9051372, "lon": -56.1941117 },
+    { "lat": -34.9051845, "lon": -56.1948422 },
+    { "lat": -34.9052725, "lon": -56.1959633 },
+    { "lat": -34.9053462, "lon": -56.1970856 },
+    { "lat": -34.9054263, "lon": -56.1982128 },
+    { "lat": -34.9055016, "lon": -56.1993468 },
+    { "lat": -34.9055101, "lon": -56.1994584 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "residential",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "45",
+    "mvdgis:cod_nombre": "2061",
+    "name": "Colonia",
+    "name:etymology:wikidata": "Q16580",
+    "oneway": "yes",
+    "sidewalk:both": "separate",
+    "sidewalk:both:surface": "paving_stones",
+    "smoothness": "good",
+    "source": "http://intgis.montevideo.gub.uy",
+    "source:maxspeed": "http://monolitos.montevideo.gub.uy/resoluci.nsf/WEB/Numero/954-13",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 217381874,
+  "bounds": {
+    "minlat": -34.9078694,
+    "minlon": -56.2023619,
+    "maxlat": -34.9076719,
+    "maxlon": -56.2022519
+  },
+  "nodes": [
+    917353634,
+    2266549661,
+    2266549660,
+    11105692246,
+    2266549659,
+    2266549658,
+    917398138
+  ],
+  "geometry": [
+    { "lat": -34.9078694, "lon": -56.2023360 },
+    { "lat": -34.9078259, "lon": -56.2023566 },
+    { "lat": -34.9077911, "lon": -56.2023619 },
+    { "lat": -34.9077650, "lon": -56.2023519 },
+    { "lat": -34.9077416, "lon": -56.2023277 },
+    { "lat": -34.9077135, "lon": -56.2022898 },
+    { "lat": -34.9076719, "lon": -56.2022519 }
+  ],
+  "tags": {
+    "cycleway": "shared_lane",
+    "highway": "residential",
+    "lanes": "1",
+    "lit": "yes",
+    "maxspeed": "30",
+    "mvdgis:cod_nombre": "3069",
+    "name": "Juan Carlos Gómez",
+    "oneway": "yes",
+    "sidewalk": "right",
+    "sidewalk:right:surface": "paving_stones",
+    "smoothness": "good",
+    "source:maxspeed": "http://monolitos.montevideo.gub.uy/resoluci.nsf/WEB/Numero/954-13",
+    "surface": "asphalt",
+    "width": "6.9"
+  }
+},
+{
+  "type": "way",
+  "id": 228852085,
+  "bounds": {
+    "minlat": -34.9080150,
+    "minlon": -56.2006737,
+    "maxlat": -34.9074190,
+    "maxlon": -56.2002764
+  },
+  "nodes": [
+    2375145586,
+    917442967,
+    2375145589,
+    6966753592,
+    2375145588
+  ],
+  "geometry": [
+    { "lat": -34.9074190, "lon": -56.2005374 },
+    { "lat": -34.9075252, "lon": -56.2006737 },
+    { "lat": -34.9080083, "lon": -56.2004495 },
+    { "lat": -34.9080150, "lon": -56.2003751 },
+    { "lat": -34.9080107, "lon": -56.2002764 }
+  ],
+  "tags": {
+    "highway": "service",
+    "lit": "yes",
+    "mvdgis:cod_nombre": "3633",
+    "name": "Juncal",
+    "oneway": "yes",
+    "smoothness": "good",
+    "source": "http://intgis.montevideo.gub.uy",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 318090112,
+  "bounds": {
+    "minlat": -34.9062884,
+    "minlon": -56.1996943,
+    "maxlat": -34.9060806,
+    "maxlon": -56.1996699
+  },
+  "nodes": [
+    6191434666,
+    11218346839
+  ],
+  "geometry": [
+    { "lat": -34.9060806, "lon": -56.1996943 },
+    { "lat": -34.9062884, "lon": -56.1996699 }
+  ],
+  "tags": {
+    "highway": "footway",
+    "lit": "yes",
+    "smoothness": "excellent",
+    "surface": "paving_stones"
+  }
+},
+{
+  "type": "way",
+  "id": 318090114,
+  "bounds": {
+    "minlat": -34.9069820,
+    "minlon": -56.1996343,
+    "maxlat": -34.9069120,
+    "maxlon": -56.1996303
+  },
+  "nodes": [
+    1901780204,
+    6191434664
+  ],
+  "geometry": [
+    { "lat": -34.9069820, "lon": -56.1996303 },
+    { "lat": -34.9069120, "lon": -56.1996343 }
+  ],
+  "tags": {
+    "footway": "crossing",
+    "highway": "footway",
+    "lit": "yes",
+    "smoothness": "excellent",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 373237306,
+  "bounds": {
+    "minlat": -34.9076719,
+    "minlon": -56.2022519,
+    "maxlat": -34.9070757,
+    "maxlon": -56.2006784
+  },
+  "nodes": [
+    917398138,
+    3767480016,
+    917417100,
+    917535778,
+    11218197925,
+    917613432,
+    917598243
+  ],
+  "geometry": [
+    { "lat": -34.9076719, "lon": -56.2022519 },
+    { "lat": -34.9075609, "lon": -56.2018739 },
+    { "lat": -34.9074769, "lon": -56.2016088 },
+    { "lat": -34.9074127, "lon": -56.2014439 },
+    { "lat": -34.9072366, "lon": -56.2009236 },
+    { "lat": -34.9072003, "lon": -56.2008121 },
+    { "lat": -34.9070757, "lon": -56.2006784 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lane_markings": "no",
+    "lit": "yes",
+    "maxspeed": "45",
+    "mvdgis:cod_nombre": "1161",
+    "name": "Buenos Aires",
+    "name:etymology:wikidata": "Q1486",
+    "oneway": "yes",
+    "sidewalk": "both",
+    "sidewalk:both:surface": "paving_stones",
+    "smoothness": "good",
+    "source": "http://intgis.montevideo.gub.uy",
+    "source:maxspeed": "http://monolitos.montevideo.gub.uy/resoluci.nsf/WEB/Numero/954-13",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 380627284,
+  "bounds": {
+    "minlat": -34.9084127,
+    "minlon": -56.1999003,
+    "maxlat": -34.9068860,
+    "maxlon": -56.1785585
+  },
+  "nodes": [
+    917559543,
+    917355058,
+    917323995,
+    3839425275,
+    917537117,
+    917526218,
+    917555646,
+    3839425276,
+    917324400,
+    917531133,
+    917463797,
+    3839425277,
+    917426019,
+    917395545,
+    917357642,
+    3839425278,
+    917697237,
+    917572664,
+    917482509,
+    917494705,
+    3839425279,
+    917374956,
+    917541521,
+    917586289,
+    3839425280,
+    917609087,
+    2375145591,
+    917736946
+  ],
+  "geometry": [
+    { "lat": -34.9068860, "lon": -56.1785585 },
+    { "lat": -34.9069618, "lon": -56.1796452 },
+    { "lat": -34.9070127, "lon": -56.1803538 },
+    { "lat": -34.9070570, "lon": -56.1809787 },
+    { "lat": -34.9070699, "lon": -56.1811601 },
+    { "lat": -34.9071397, "lon": -56.1821749 },
+    { "lat": -34.9072126, "lon": -56.1831489 },
+    { "lat": -34.9072928, "lon": -56.1842465 },
+    { "lat": -34.9073030, "lon": -56.1844353 },
+    { "lat": -34.9073694, "lon": -56.1853110 },
+    { "lat": -34.9074593, "lon": -56.1866553 },
+    { "lat": -34.9075276, "lon": -56.1876196 },
+    { "lat": -34.9075399, "lon": -56.1877939 },
+    { "lat": -34.9076314, "lon": -56.1889211 },
+    { "lat": -34.9077124, "lon": -56.1900401 },
+    { "lat": -34.9077745, "lon": -56.1909349 },
+    { "lat": -34.9077909, "lon": -56.1911709 },
+    { "lat": -34.9078694, "lon": -56.1923024 },
+    { "lat": -34.9079465, "lon": -56.1934134 },
+    { "lat": -34.9080328, "lon": -56.1945490 },
+    { "lat": -34.9081064, "lon": -56.1954809 },
+    { "lat": -34.9081238, "lon": -56.1956586 },
+    { "lat": -34.9081991, "lon": -56.1967847 },
+    { "lat": -34.9082816, "lon": -56.1979122 },
+    { "lat": -34.9083327, "lon": -56.1986765 },
+    { "lat": -34.9083562, "lon": -56.1990387 },
+    { "lat": -34.9084066, "lon": -56.1997674 },
+    { "lat": -34.9084127, "lon": -56.1999003 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "residential",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "45",
+    "mvdgis:cod_nombre": "6627",
+    "name": "Soriano",
+    "name:etymology:wikidata": "Q16584",
+    "oneway": "yes",
+    "parking:lane:both": "parallel",
+    "sidewalk": "both",
+    "sidewalk:both:surface": "paving_stones",
+    "smoothness": "good",
+    "source": "http://intgis.montevideo.gub.uy",
+    "source:maxspeed": "http://monolitos.montevideo.gub.uy/resoluci.nsf/WEB/Numero/954-13",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 453993814,
+  "bounds": {
+    "minlat": -34.9080186,
+    "minlon": -56.2034549,
+    "maxlat": -34.9076688,
+    "maxlon": -56.2022519
+  },
+  "nodes": [
+    917402516,
+    917607218,
+    917515416,
+    917398138
+  ],
+  "geometry": [
+    { "lat": -34.9080186, "lon": -56.2034549 },
+    { "lat": -34.9076926, "lon": -56.2024201 },
+    { "lat": -34.9076688, "lon": -56.2023266 },
+    { "lat": -34.9076719, "lon": -56.2022519 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "45",
+    "mvdgis:cod_nombre": "1161",
+    "name": "Buenos Aires",
+    "name:etymology:wikidata": "Q1486",
+    "oneway": "yes",
+    "sidewalk": "both",
+    "sidewalk:both:surface": "paving_stones",
+    "smoothness": "good",
+    "source": "http://intgis.montevideo.gub.uy",
+    "source:maxspeed": "http://monolitos.montevideo.gub.uy/resoluci.nsf/WEB/Numero/954-13",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 454415691,
+  "bounds": {
+    "minlat": -34.9071570,
+    "minlon": -56.2095800,
+    "maxlat": -34.9044977,
+    "maxlon": -56.2016099
+  },
+  "nodes": [
+    917715893,
+    917520726,
+    917604118,
+    917736625,
+    917381146,
+    917472952,
+    917603616,
+    917602637,
+    917433405,
+    917394853
+  ],
+  "geometry": [
+    { "lat": -34.9044977, "lon": -56.2016099 },
+    { "lat": -34.9049063, "lon": -56.2027531 },
+    { "lat": -34.9052159, "lon": -56.2036745 },
+    { "lat": -34.9055457, "lon": -56.2046474 },
+    { "lat": -34.9058801, "lon": -56.2056595 },
+    { "lat": -34.9062259, "lon": -56.2066738 },
+    { "lat": -34.9065321, "lon": -56.2076258 },
+    { "lat": -34.9066563, "lon": -56.2080007 },
+    { "lat": -34.9068549, "lon": -56.2086264 },
+    { "lat": -34.9071570, "lon": -56.2095800 }
+  ],
+  "tags": {
+    "cycleway": "shared_lane",
+    "highway": "residential",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "30",
+    "mvdgis:cod_nombre": "7620",
+    "name": "25 de Mayo",
+    "oneway": "yes",
+    "sidewalk": "both",
+    "sidewalk:both:surface": "paving_stones",
+    "smoothness": "good",
+    "source": "http://intgis.montevideo.gub.uy",
+    "source:maxspeed": "http://monolitos.montevideo.gub.uy/resoluci.nsf/WEB/Numero/954-13",
+    "surface": "asphalt",
+    "width": "6.7"
+  }
+},
+{
+  "type": "way",
+  "id": 457278135,
+  "bounds": {
+    "minlat": -34.9054014,
+    "minlon": -56.1989783,
+    "maxlat": -34.9052435,
+    "maxlon": -56.1987829
+  },
+  "nodes": [
+    4534494000,
+    4534494001,
+    4534494002,
+    4534494003,
+    4534494000
+  ],
+  "geometry": [
+    { "lat": -34.9054014, "lon": -56.1989640 },
+    { "lat": -34.9052554, "lon": -56.1989783 },
+    { "lat": -34.9052435, "lon": -56.1987972 },
+    { "lat": -34.9053895, "lon": -56.1987829 },
+    { "lat": -34.9054014, "lon": -56.1989640 }
+  ],
+  "tags": {
+    "addr:city": "Montevideo",
+    "addr:country": "UY",
+    "addr:housenumber": "823",
+    "addr:street": "Colonia",
+    "building": "hotel",
+    "building:levels": "9",
+    "name": "Holiday Inn",
+    "phone": "+598 2902 0001",
+    "tourism": "hotel",
+    "wikidata": "Q111413555"
+  }
+},
+{
+  "type": "way",
+  "id": 457948876,
+  "bounds": {
+    "minlat": -34.9083623,
+    "minlon": -56.2012033,
+    "maxlat": -34.9083212,
+    "maxlon": -56.2001640
+  },
+  "nodes": [
+    917563952,
+    11050220650,
+    917534881,
+    917567639
+  ],
+  "geometry": [
+    { "lat": -34.9083536, "lon": -56.2012033 },
+    { "lat": -34.9083539, "lon": -56.2011188 },
+    { "lat": -34.9083623, "lon": -56.2005480 },
+    { "lat": -34.9083212, "lon": -56.2001640 }
+  ],
+  "tags": {
+    "check_date": "2018-04-26",
+    "highway": "residential",
+    "lanes": "1",
+    "lit": "yes",
+    "maxspeed": "45",
+    "mvdgis:cod_nombre": "5886",
+    "name": "Reconquista",
+    "oneway": "yes",
+    "oneway:bicycle": "no",
+    "sidewalk": "both",
+    "sidewalk:both:surface": "paving_stones",
+    "smoothness": "good",
+    "source": "http://intgis.montevideo.gub.uy",
+    "source:maxspeed": "http://monolitos.montevideo.gub.uy/resoluci.nsf/WEB/Numero/954-13",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 457952663,
+  "bounds": {
+    "minlat": -34.9076926,
+    "minlon": -56.2028635,
+    "maxlat": -34.9068359,
+    "maxlon": -56.2024201
+  },
+  "nodes": [
+    917544338,
+    2375145587,
+    917607218
+  ],
+  "geometry": [
+    { "lat": -34.9068359, "lon": -56.2028635 },
+    { "lat": -34.9076343, "lon": -56.2024500 },
+    { "lat": -34.9076926, "lon": -56.2024201 }
+  ],
+  "tags": {
+    "cycleway": "shared_lane",
+    "highway": "residential",
+    "lanes": "1",
+    "lit": "yes",
+    "maxspeed": "30",
+    "mvdgis:cod_nombre": "3069",
+    "name": "Juan Carlos Gómez",
+    "oneway": "yes",
+    "sidewalk": "both",
+    "sidewalk:both:surface": "paving_stones",
+    "smoothness": "good",
+    "source": "http://intgis.montevideo.gub.uy",
+    "source:maxspeed": "http://monolitos.montevideo.gub.uy/resoluci.nsf/WEB/Numero/954-13",
+    "surface": "asphalt",
+    "width": "6.5"
+  }
+},
+{
+  "type": "way",
+  "id": 457952675,
+  "bounds": {
+    "minlat": -34.9060325,
+    "minlon": -56.2032643,
+    "maxlat": -34.9053893,
+    "maxlon": -56.2012451
+  },
+  "nodes": [
+    917464996,
+    917485463,
+    917501055
+  ],
+  "geometry": [
+    { "lat": -34.9060325, "lon": -56.2032643 },
+    { "lat": -34.9057124, "lon": -56.2022596 },
+    { "lat": -34.9053893, "lon": -56.2012451 }
+  ],
+  "tags": {
+    "cycleway": "shared_lane",
+    "goods": "yes",
+    "highway": "pedestrian",
+    "lanes": "1",
+    "lit": "yes",
+    "maxspeed": "30",
+    "motorcar": "yes",
+    "mvdgis:cod_nombre": "5997",
+    "name": "Rincón",
+    "oneway": "yes",
+    "oneway:bicycle": "yes",
+    "sidewalk": "both",
+    "sidewalk:both:surface": "paving_stones",
+    "smoothness": "good",
+    "source": "http://intgis.montevideo.gub.uy",
+    "source:maxspeed": "http://monolitos.montevideo.gub.uy/resoluci.nsf/WEB/Numero/954-13",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 457952681,
+  "bounds": {
+    "minlat": -34.9078259,
+    "minlon": -56.2024201,
+    "maxlat": -34.9076926,
+    "maxlon": -56.2023566
+  },
+  "nodes": [
+    917607218,
+    2266549661
+  ],
+  "geometry": [
+    { "lat": -34.9076926, "lon": -56.2024201 },
+    { "lat": -34.9078259, "lon": -56.2023566 }
+  ],
+  "tags": {
+    "highway": "footway",
+    "lit": "yes",
+    "mvdgis:cod_nombre": "3069",
+    "name": "Juan Carlos Gómez",
+    "smoothness": "good",
+    "source": "http://intgis.montevideo.gub.uy",
+    "surface": "paving_stones"
+  }
+},
+{
+  "type": "way",
+  "id": 463297039,
+  "bounds": {
+    "minlat": -34.9070064,
+    "minlon": -56.1985705,
+    "maxlat": -34.9065255,
+    "maxlon": -56.1981440
+  },
+  "nodes": [
+    4585774386,
+    4585774387,
+    6997398027,
+    4585774388,
+    4585774790,
+    4585774789,
+    4585774792,
+    4585774386
+  ],
+  "geometry": [
+    { "lat": -34.9065255, "lon": -56.1981832 },
+    { "lat": -34.9069841, "lon": -56.1981440 },
+    { "lat": -34.9069902, "lon": -56.1982496 },
+    { "lat": -34.9070064, "lon": -56.1985313 },
+    { "lat": -34.9066964, "lon": -56.1985578 },
+    { "lat": -34.9065478, "lon": -56.1985705 },
+    { "lat": -34.9065381, "lon": -56.1984020 },
+    { "lat": -34.9065255, "lon": -56.1981832 }
+  ],
+  "tags": {
+    "addr:city": "Montevideo",
+    "addr:street": "Plaza Independencia",
+    "building": "yes",
+    "building:levels": "10",
+    "building:roof:colour": "#0058AB",
+    "building:roof:shape": "mansard",
+    "name": "Palacio Salvo",
+    "roof:shape": "many",
+    "tourism": "attraction",
+    "wikidata": "Q1519373",
+    "wikimedia_commons": "Category:Palacio Salvo",
+    "wikipedia": "es:Palacio Salvo"
+  }
+},
+{
+  "type": "way",
+  "id": 482763317,
+  "bounds": {
+    "minlat": -34.9064814,
+    "minlon": -56.2006527,
+    "maxlat": -34.9062026,
+    "maxlon": -56.1999569
+  },
+  "nodes": [
+    4755584587,
+    4755584588,
+    4755584597,
+    4755584591,
+    6191434661,
+    4755584594,
+    4755584595,
+    4755584587
+  ],
+  "geometry": [
+    { "lat": -34.9064341, "lon": -56.2006385 },
+    { "lat": -34.9062926, "lon": -56.2006527 },
+    { "lat": -34.9062476, "lon": -56.2005954 },
+    { "lat": -34.9062026, "lon": -56.1999753 },
+    { "lat": -34.9062537, "lon": -56.1999569 },
+    { "lat": -34.9064546, "lon": -56.2001611 },
+    { "lat": -34.9064814, "lon": -56.2005699 },
+    { "lat": -34.9064341, "lon": -56.2006385 }
+  ],
+  "tags": {
+    "landuse": "grass"
+  }
+},
+{
+  "type": "way",
+  "id": 482763318,
+  "bounds": {
+    "minlat": -34.9068859,
+    "minlon": -56.2006120,
+    "maxlat": -34.9066192,
+    "maxlon": -56.1999230
+  },
+  "nodes": [
+    4755584599,
+    4755584600,
+    4755584601,
+    4755584602,
+    4755584603,
+    4755584605,
+    6191434662,
+    4755584606,
+    4755584608,
+    4755584609,
+    4755584599
+  ],
+  "geometry": [
+    { "lat": -34.9066969, "lon": -56.2006120 },
+    { "lat": -34.9068533, "lon": -56.2005970 },
+    { "lat": -34.9068511, "lon": -56.2005753 },
+    { "lat": -34.9068691, "lon": -56.2005502 },
+    { "lat": -34.9068859, "lon": -56.2005475 },
+    { "lat": -34.9068398, "lon": -56.1999283 },
+    { "lat": -34.9067980, "lon": -56.1999230 },
+    { "lat": -34.9066535, "lon": -56.2000831 },
+    { "lat": -34.9066192, "lon": -56.2001409 },
+    { "lat": -34.9066505, "lon": -56.2005586 },
+    { "lat": -34.9066969, "lon": -56.2006120 }
+  ],
+  "tags": {
+    "landuse": "grass"
+  }
+},
+{
+  "type": "way",
+  "id": 482763319,
+  "bounds": {
+    "minlat": -34.9068084,
+    "minlon": -56.1995296,
+    "maxlat": -34.9065316,
+    "maxlon": -56.1988826
+  },
+  "nodes": [
+    4755584611,
+    4755584612,
+    4755584616,
+    4755584617,
+    6191434659,
+    7288633690,
+    4755584618,
+    4755584921,
+    4755584611
+  ],
+  "geometry": [
+    { "lat": -34.9065775, "lon": -56.1988949 },
+    { "lat": -34.9067194, "lon": -56.1988826 },
+    { "lat": -34.9067648, "lon": -56.1989345 },
+    { "lat": -34.9068084, "lon": -56.1995135 },
+    { "lat": -34.9067669, "lon": -56.1995296 },
+    { "lat": -34.9067300, "lon": -56.1994778 },
+    { "lat": -34.9065624, "lon": -56.1993346 },
+    { "lat": -34.9065316, "lon": -56.1989695 },
+    { "lat": -34.9065775, "lon": -56.1988949 }
+  ],
+  "tags": {
+    "landuse": "grass"
+  }
+},
+{
+  "type": "way",
+  "id": 482763320,
+  "bounds": {
+    "minlat": -34.9063912,
+    "minlon": -56.1995862,
+    "maxlat": -34.9061323,
+    "maxlon": -56.1989233
+  },
+  "nodes": [
+    4755584923,
+    4755584924,
+    4755584927,
+    4755584929,
+    6191434660,
+    4755584931,
+    4755584934,
+    4755584923
+  ],
+  "geometry": [
+    { "lat": -34.9063191, "lon": -56.1989233 },
+    { "lat": -34.9061751, "lon": -56.1989396 },
+    { "lat": -34.9061323, "lon": -56.1989992 },
+    { "lat": -34.9061731, "lon": -56.1995774 },
+    { "lat": -34.9062220, "lon": -56.1995862 },
+    { "lat": -34.9063912, "lon": -56.1993466 },
+    { "lat": -34.9063579, "lon": -56.1989584 },
+    { "lat": -34.9063191, "lon": -56.1989233 }
+  ],
+  "tags": {
+    "landuse": "grass"
+  }
+},
+{
+  "type": "way",
+  "id": 482763325,
+  "bounds": {
+    "minlat": -34.9065784,
+    "minlon": -56.2002104,
+    "maxlat": -34.9065028,
+    "maxlon": -56.2001230
+  },
+  "nodes": [
+    4755584999,
+    4755585000,
+    4755585001,
+    4755585002,
+    4755584999
+  ],
+  "geometry": [
+    { "lat": -34.9065028, "lon": -56.2001307 },
+    { "lat": -34.9065725, "lon": -56.2001230 },
+    { "lat": -34.9065784, "lon": -56.2002027 },
+    { "lat": -34.9065087, "lon": -56.2002104 },
+    { "lat": -34.9065028, "lon": -56.2001307 }
+  ],
+  "tags": {
+    "historic": "memorial",
+    "memorial": "obelisk"
+  }
+},
+{
+  "type": "way",
+  "id": 528800869,
+  "bounds": {
+    "minlat": -34.9074712,
+    "minlon": -56.1996709,
+    "maxlat": -34.9074353,
+    "maxlon": -56.1991422
+  },
+  "nodes": [
+    917444137,
+    917534105
+  ],
+  "geometry": [
+    { "lat": -34.9074712, "lon": -56.1996709 },
+    { "lat": -34.9074353, "lon": -56.1991422 }
+  ],
+  "tags": {
+    "busway:right": "lane",
+    "cycleway:both": "no",
+    "highway": "residential",
+    "lanes": "3",
+    "lit": "yes",
+    "maxspeed": "45",
+    "mvdgis:cod_nombre": "6300",
+    "name": "San José",
+    "name:etymology:wikidata": "Q16579",
+    "oneway": "yes",
+    "parking:lane:both": "no_parking",
+    "sidewalk": "both",
+    "sidewalk:both:surface": "paving_stones",
+    "smoothness": "good",
+    "source": "http://intgis.montevideo.gub.uy",
+    "source:maxspeed": "http://monolitos.montevideo.gub.uy/resoluci.nsf/WEB/Numero/954-13",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 661339669,
+  "bounds": {
+    "minlat": -34.9065148,
+    "minlon": -56.2008884,
+    "maxlat": -34.9065098,
+    "maxlon": -56.2007116
+  },
+  "nodes": [
+    917546404,
+    11051006613,
+    11051006612,
+    11194631400,
+    6191434665
+  ],
+  "geometry": [
+    { "lat": -34.9065148, "lon": -56.2008884 },
+    { "lat": -34.9065138, "lon": -56.2008476 },
+    { "lat": -34.9065123, "lon": -56.2007934 },
+    { "lat": -34.9065111, "lon": -56.2007555 },
+    { "lat": -34.9065098, "lon": -56.2007116 }
+  ],
+  "tags": {
+    "footway": "crossing",
+    "highway": "footway",
+    "lit": "yes",
+    "smoothness": "good",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 691953176,
+  "bounds": {
+    "minlat": -34.9064676,
+    "minlon": -56.1988055,
+    "maxlat": -34.9064412,
+    "maxlon": -56.1987085
+  },
+  "nodes": [
+    2349463356,
+    6191434663
+  ],
+  "geometry": [
+    { "lat": -34.9064676, "lon": -56.1987085 },
+    { "lat": -34.9064412, "lon": -56.1988055 }
+  ],
+  "tags": {
+    "highway": "footway",
+    "lit": "yes",
+    "smoothness": "excellent",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 749891208,
+  "bounds": {
+    "minlat": -34.9064800,
+    "minlon": -56.1994427,
+    "maxlat": -34.9064412,
+    "maxlon": -56.1988055
+  },
+  "nodes": [
+    7012207368,
+    6191434663
+  ],
+  "geometry": [
+    { "lat": -34.9064800, "lon": -56.1994427 },
+    { "lat": -34.9064412, "lon": -56.1988055 }
+  ],
+  "tags": {
+    "highway": "footway",
+    "lit": "yes",
+    "smoothness": "excellent",
+    "surface": "paving_stones"
+  }
+},
+{
+  "type": "way",
+  "id": 749891209,
+  "bounds": {
+    "minlat": -34.9065823,
+    "minlon": -56.2000514,
+    "maxlat": -34.9062837,
+    "maxlon": -56.1994427
+  },
+  "nodes": [
+    7012207374,
+    7012207372,
+    7012207371,
+    7012207370,
+    7012207367,
+    11218346839,
+    7012207369,
+    7288599882,
+    7012207368
+  ],
+  "geometry": [
+    { "lat": -34.9065823, "lon": -56.2000375 },
+    { "lat": -34.9064732, "lon": -56.2000514 },
+    { "lat": -34.9063626, "lon": -56.2000107 },
+    { "lat": -34.9063073, "lon": -56.1999448 },
+    { "lat": -34.9062935, "lon": -56.1997439 },
+    { "lat": -34.9062884, "lon": -56.1996699 },
+    { "lat": -34.9062837, "lon": -56.1996019 },
+    { "lat": -34.9063580, "lon": -56.1995237 },
+    { "lat": -34.9064800, "lon": -56.1994427 }
+  ],
+  "tags": {
+    "highway": "footway",
+    "lit": "yes",
+    "smoothness": "excellent",
+    "surface": "paving_stones"
+  }
+},
+{
+  "type": "way",
+  "id": 749891210,
+  "bounds": {
+    "minlat": -34.9065098,
+    "minlon": -56.2007116,
+    "maxlat": -34.9064732,
+    "maxlon": -56.2000514
+  },
+  "nodes": [
+    6191434665,
+    7012207372
+  ],
+  "geometry": [
+    { "lat": -34.9065098, "lon": -56.2007116 },
+    { "lat": -34.9064732, "lon": -56.2000514 }
+  ],
+  "tags": {
+    "highway": "footway",
+    "lit": "yes",
+    "smoothness": "excellent",
+    "surface": "paving_stones"
+  }
+},
+{
+  "type": "way",
+  "id": 749891211,
+  "bounds": {
+    "minlat": -34.9067465,
+    "minlon": -56.2007001,
+    "maxlat": -34.9065823,
+    "maxlon": -56.1996522
+  },
+  "nodes": [
+    7012207376,
+    7012207375,
+    7288630084,
+    7012207374,
+    7012207373
+  ],
+  "geometry": [
+    { "lat": -34.9067283, "lon": -56.1996522 },
+    { "lat": -34.9067465, "lon": -56.1998858 },
+    { "lat": -34.9066558, "lon": -56.2000071 },
+    { "lat": -34.9065823, "lon": -56.2000375 },
+    { "lat": -34.9066231, "lon": -56.2007001 }
+  ],
+  "tags": {
+    "highway": "footway",
+    "lit": "yes",
+    "smoothness": "excellent",
+    "surface": "paving_stones"
+  }
+},
+{
+  "type": "way",
+  "id": 749891212,
+  "bounds": {
+    "minlat": -34.9069120,
+    "minlon": -56.1996522,
+    "maxlat": -34.9064800,
+    "maxlon": -56.1994427
+  },
+  "nodes": [
+    6191434664,
+    7012207376,
+    7288599883,
+    7012207368
+  ],
+  "geometry": [
+    { "lat": -34.9069120, "lon": -56.1996343 },
+    { "lat": -34.9067283, "lon": -56.1996522 },
+    { "lat": -34.9066695, "lon": -56.1994973 },
+    { "lat": -34.9064800, "lon": -56.1994427 }
+  ],
+  "tags": {
+    "highway": "footway",
+    "lit": "yes",
+    "smoothness": "excellent",
+    "surface": "paving_stones"
+  }
+},
+{
+  "type": "way",
+  "id": 753391605,
+  "bounds": {
+    "minlat": -34.9076248,
+    "minlon": -56.2024493,
+    "maxlat": -34.9075039,
+    "maxlon": -56.2021483
+  },
+  "nodes": [
+    7039282349,
+    4863969259,
+    4863969260,
+    7039282347
+  ],
+  "geometry": [
+    { "lat": -34.9075610, "lon": -56.2021483 },
+    { "lat": -34.9076248, "lon": -56.2023570 },
+    { "lat": -34.9076095, "lon": -56.2023927 },
+    { "lat": -34.9075039, "lon": -56.2024493 }
+  ],
+  "tags": {
+    "barrier": "wall"
+  }
+},
+{
+  "type": "way",
+  "id": 780538134,
+  "bounds": {
+    "minlat": -34.9065859,
+    "minlon": -56.2003891,
+    "maxlat": -34.9065150,
+    "maxlon": -56.2002965
+  },
+  "nodes": [
+    7288633708,
+    7288633707,
+    7288633706,
+    7288633705,
+    7288633708
+  ],
+  "geometry": [
+    { "lat": -34.9065197, "lon": -56.2003891 },
+    { "lat": -34.9065859, "lon": -56.2003839 },
+    { "lat": -34.9065812, "lon": -56.2002965 },
+    { "lat": -34.9065150, "lon": -56.2003017 },
+    { "lat": -34.9065197, "lon": -56.2003891 }
+  ],
+  "tags": {
+    "landuse": "grass"
+  }
+},
+{
+  "type": "way",
+  "id": 780538135,
+  "bounds": {
+    "minlat": -34.9065975,
+    "minlon": -56.2005714,
+    "maxlat": -34.9065267,
+    "maxlon": -56.2004788
+  },
+  "nodes": [
+    7288633712,
+    7288633711,
+    7288633710,
+    7288633709,
+    7288633712
+  ],
+  "geometry": [
+    { "lat": -34.9065313, "lon": -56.2005714 },
+    { "lat": -34.9065975, "lon": -56.2005662 },
+    { "lat": -34.9065929, "lon": -56.2004788 },
+    { "lat": -34.9065267, "lon": -56.2004840 },
+    { "lat": -34.9065313, "lon": -56.2005714 }
+  ],
+  "tags": {
+    "landuse": "grass"
+  }
+},
+{
+  "type": "way",
+  "id": 780546484,
+  "bounds": {
+    "minlat": -34.9052992,
+    "minlon": -56.2008160,
+    "maxlat": -34.9052592,
+    "maxlon": -56.2006915
+  },
+  "nodes": [
+    7288727601,
+    7288727598
+  ],
+  "geometry": [
+    { "lat": -34.9052992, "lon": -56.2008160 },
+    { "lat": -34.9052592, "lon": -56.2006915 }
+  ],
+  "tags": {
+    "barrier": "wall"
+  }
+},
+{
+  "type": "way",
+  "id": 903875870,
+  "bounds": {
+    "minlat": -34.9061151,
+    "minlon": -56.2008533,
+    "maxlat": -34.9059820,
+    "maxlon": -56.1992991
+  },
+  "nodes": [
+    917492921,
+    11218346838,
+    917480568,
+    8394648493,
+    7039282315,
+    8394648494,
+    917352504
+  ],
+  "geometry": [
+    { "lat": -34.9059820, "lon": -56.1992991 },
+    { "lat": -34.9060162, "lon": -56.1997007 },
+    { "lat": -34.9060192, "lon": -56.1997649 },
+    { "lat": -34.9060636, "lon": -56.2006934 },
+    { "lat": -34.9060703, "lon": -56.2007569 },
+    { "lat": -34.9060893, "lon": -56.2008116 },
+    { "lat": -34.9061151, "lon": -56.2008533 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "30",
+    "mvdgis:cod_nombre": "3492",
+    "name": "Plaza Independencia",
+    "oneway": "yes",
+    "sidewalk:both:surface": "paving_stones",
+    "sidewalk:left": "separate",
+    "sidewalk:right": "yes",
+    "smoothness": "excellent",
+    "source": "http://intgis.montevideo.gub.uy",
+    "source:maxspeed": "sign",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 903875871,
+  "bounds": {
+    "minlat": -34.9064287,
+    "minlon": -56.1992991,
+    "maxlat": -34.9059671,
+    "maxlon": -56.1987137
+  },
+  "nodes": [
+    1893973276,
+    917699335,
+    917540695,
+    917445455,
+    917532154,
+    917736299,
+    917442450,
+    917508221,
+    917492921
+  ],
+  "geometry": [
+    { "lat": -34.9064287, "lon": -56.1987137 },
+    { "lat": -34.9061402, "lon": -56.1987451 },
+    { "lat": -34.9060930, "lon": -56.1987688 },
+    { "lat": -34.9060572, "lon": -56.1987970 },
+    { "lat": -34.9060190, "lon": -56.1988408 },
+    { "lat": -34.9059921, "lon": -56.1988959 },
+    { "lat": -34.9059725, "lon": -56.1989743 },
+    { "lat": -34.9059671, "lon": -56.1990458 },
+    { "lat": -34.9059820, "lon": -56.1992991 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "30",
+    "mvdgis:cod_nombre": "3492",
+    "name": "Plaza Independencia",
+    "oneway": "yes",
+    "sidewalk:both:surface": "paving_stones",
+    "sidewalk:left": "separate",
+    "sidewalk:right": "yes",
+    "smoothness": "excellent",
+    "source": "http://intgis.montevideo.gub.uy",
+    "source:maxspeed": "sign",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 903879373,
+  "bounds": {
+    "minlat": -34.9062925,
+    "minlon": -56.1992227,
+    "maxlat": -34.9062305,
+    "maxlon": -56.1990936
+  },
+  "nodes": [
+    8394627396,
+    8394627395,
+    8394627394,
+    8394627393,
+    8394627392,
+    8394627391,
+    8394627390,
+    8394627389,
+    8394627388,
+    8394627387,
+    8394627386,
+    8394627385,
+    8394627384,
+    8394627383,
+    8394627382,
+    8394627381,
+    8394627380,
+    8394627379,
+    8394627378,
+    8394627377,
+    8394627376,
+    8394627375,
+    8394627374,
+    8394627373,
+    8394627372,
+    8394627371,
+    8394627370,
+    8394627369,
+    8394627368,
+    8394627367,
+    8394627396
+  ],
+  "geometry": [
+    { "lat": -34.9062379, "lon": -56.1991339 },
+    { "lat": -34.9062364, "lon": -56.1991106 },
+    { "lat": -34.9062449, "lon": -56.1991098 },
+    { "lat": -34.9062470, "lon": -56.1991004 },
+    { "lat": -34.9062535, "lon": -56.1990941 },
+    { "lat": -34.9062617, "lon": -56.1990936 },
+    { "lat": -34.9062687, "lon": -56.1990991 },
+    { "lat": -34.9062711, "lon": -56.1991071 },
+    { "lat": -34.9062802, "lon": -56.1991062 },
+    { "lat": -34.9062818, "lon": -56.1991295 },
+    { "lat": -34.9062830, "lon": -56.1991305 },
+    { "lat": -34.9062895, "lon": -56.1991412 },
+    { "lat": -34.9062925, "lon": -56.1991539 },
+    { "lat": -34.9062919, "lon": -56.1991671 },
+    { "lat": -34.9062875, "lon": -56.1991792 },
+    { "lat": -34.9062853, "lon": -56.1991820 },
+    { "lat": -34.9062870, "lon": -56.1992073 },
+    { "lat": -34.9062778, "lon": -56.1992083 },
+    { "lat": -34.9062761, "lon": -56.1992159 },
+    { "lat": -34.9062697, "lon": -56.1992222 },
+    { "lat": -34.9062614, "lon": -56.1992227 },
+    { "lat": -34.9062545, "lon": -56.1992172 },
+    { "lat": -34.9062525, "lon": -56.1992108 },
+    { "lat": -34.9062432, "lon": -56.1992118 },
+    { "lat": -34.9062415, "lon": -56.1991870 },
+    { "lat": -34.9062400, "lon": -56.1991857 },
+    { "lat": -34.9062335, "lon": -56.1991751 },
+    { "lat": -34.9062305, "lon": -56.1991624 },
+    { "lat": -34.9062311, "lon": -56.1991492 },
+    { "lat": -34.9062355, "lon": -56.1991371 },
+    { "lat": -34.9062379, "lon": -56.1991339 }
+  ],
+  "tags": {
+    "amenity": "fountain",
+    "natural": "water"
+  }
+},
+{
+  "type": "way",
+  "id": 903879374,
+  "bounds": {
+    "minlat": -34.9066938,
+    "minlon": -56.1991800,
+    "maxlat": -34.9066318,
+    "maxlon": -56.1990509
+  },
+  "nodes": [
+    8394648426,
+    8394648425,
+    8394648424,
+    8394648423,
+    8394648422,
+    8394648421,
+    8394648420,
+    8394648419,
+    8394648418,
+    8394648417,
+    8394627416,
+    8394627415,
+    8394627414,
+    8394627413,
+    8394627412,
+    8394627411,
+    8394627410,
+    8394627409,
+    8394627408,
+    8394627407,
+    8394627406,
+    8394627405,
+    8394627404,
+    8394627403,
+    8394627402,
+    8394627401,
+    8394627400,
+    8394627399,
+    8394627398,
+    8394627397,
+    8394648426
+  ],
+  "geometry": [
+    { "lat": -34.9066392, "lon": -56.1990912 },
+    { "lat": -34.9066376, "lon": -56.1990679 },
+    { "lat": -34.9066462, "lon": -56.1990670 },
+    { "lat": -34.9066483, "lon": -56.1990577 },
+    { "lat": -34.9066548, "lon": -56.1990513 },
+    { "lat": -34.9066630, "lon": -56.1990509 },
+    { "lat": -34.9066700, "lon": -56.1990564 },
+    { "lat": -34.9066724, "lon": -56.1990644 },
+    { "lat": -34.9066815, "lon": -56.1990635 },
+    { "lat": -34.9066831, "lon": -56.1990868 },
+    { "lat": -34.9066843, "lon": -56.1990878 },
+    { "lat": -34.9066908, "lon": -56.1990985 },
+    { "lat": -34.9066938, "lon": -56.1991112 },
+    { "lat": -34.9066932, "lon": -56.1991244 },
+    { "lat": -34.9066888, "lon": -56.1991365 },
+    { "lat": -34.9066866, "lon": -56.1991393 },
+    { "lat": -34.9066883, "lon": -56.1991646 },
+    { "lat": -34.9066791, "lon": -56.1991656 },
+    { "lat": -34.9066774, "lon": -56.1991732 },
+    { "lat": -34.9066710, "lon": -56.1991795 },
+    { "lat": -34.9066627, "lon": -56.1991800 },
+    { "lat": -34.9066558, "lon": -56.1991745 },
+    { "lat": -34.9066538, "lon": -56.1991681 },
+    { "lat": -34.9066445, "lon": -56.1991690 },
+    { "lat": -34.9066428, "lon": -56.1991443 },
+    { "lat": -34.9066413, "lon": -56.1991430 },
+    { "lat": -34.9066348, "lon": -56.1991324 },
+    { "lat": -34.9066318, "lon": -56.1991197 },
+    { "lat": -34.9066324, "lon": -56.1991065 },
+    { "lat": -34.9066368, "lon": -56.1990944 },
+    { "lat": -34.9066392, "lon": -56.1990912 }
+  ],
+  "tags": {
+    "amenity": "fountain",
+    "natural": "water"
+  }
+},
+{
+  "type": "way",
+  "id": 903879375,
+  "bounds": {
+    "minlat": -34.9063799,
+    "minlon": -56.2004431,
+    "maxlat": -34.9063179,
+    "maxlon": -56.2003139
+  },
+  "nodes": [
+    8394648456,
+    8394648455,
+    8394648454,
+    8394648453,
+    8394648452,
+    8394648451,
+    8394648450,
+    8394648449,
+    8394648448,
+    8394648447,
+    8394648446,
+    8394648445,
+    8394648444,
+    8394648443,
+    8394648442,
+    8394648441,
+    8394648440,
+    8394648439,
+    8394648438,
+    8394648437,
+    8394648436,
+    8394648435,
+    8394648434,
+    8394648433,
+    8394648432,
+    8394648431,
+    8394648430,
+    8394648429,
+    8394648428,
+    8394648427,
+    8394648456
+  ],
+  "geometry": [
+    { "lat": -34.9063253, "lon": -56.2003543 },
+    { "lat": -34.9063238, "lon": -56.2003310 },
+    { "lat": -34.9063323, "lon": -56.2003301 },
+    { "lat": -34.9063344, "lon": -56.2003207 },
+    { "lat": -34.9063409, "lon": -56.2003144 },
+    { "lat": -34.9063491, "lon": -56.2003139 },
+    { "lat": -34.9063561, "lon": -56.2003195 },
+    { "lat": -34.9063585, "lon": -56.2003275 },
+    { "lat": -34.9063676, "lon": -56.2003266 },
+    { "lat": -34.9063692, "lon": -56.2003499 },
+    { "lat": -34.9063704, "lon": -56.2003509 },
+    { "lat": -34.9063769, "lon": -56.2003616 },
+    { "lat": -34.9063799, "lon": -56.2003742 },
+    { "lat": -34.9063793, "lon": -56.2003874 },
+    { "lat": -34.9063749, "lon": -56.2003996 },
+    { "lat": -34.9063727, "lon": -56.2004024 },
+    { "lat": -34.9063744, "lon": -56.2004277 },
+    { "lat": -34.9063652, "lon": -56.2004286 },
+    { "lat": -34.9063635, "lon": -56.2004363 },
+    { "lat": -34.9063571, "lon": -56.2004426 },
+    { "lat": -34.9063488, "lon": -56.2004431 },
+    { "lat": -34.9063419, "lon": -56.2004375 },
+    { "lat": -34.9063399, "lon": -56.2004312 },
+    { "lat": -34.9063306, "lon": -56.2004321 },
+    { "lat": -34.9063289, "lon": -56.2004074 },
+    { "lat": -34.9063274, "lon": -56.2004061 },
+    { "lat": -34.9063209, "lon": -56.2003955 },
+    { "lat": -34.9063179, "lon": -56.2003828 },
+    { "lat": -34.9063185, "lon": -56.2003696 },
+    { "lat": -34.9063229, "lon": -56.2003574 },
+    { "lat": -34.9063253, "lon": -56.2003543 }
+  ],
+  "tags": {
+    "amenity": "fountain",
+    "natural": "water"
+  }
+},
+{
+  "type": "way",
+  "id": 903879376,
+  "bounds": {
+    "minlat": -34.9067812,
+    "minlon": -56.2004004,
+    "maxlat": -34.9067192,
+    "maxlon": -56.2002712
+  },
+  "nodes": [
+    8394648462,
+    8394648485,
+    8394648463,
+    8394648465,
+    8394648466,
+    8394648467,
+    8394648468,
+    8394648464,
+    8394648484,
+    8394648460,
+    8394648479,
+    8394648480,
+    8394648482,
+    8394648473,
+    8394648474,
+    8394648459,
+    8394648483,
+    8394648457,
+    8394648469,
+    8394648470,
+    8394648471,
+    8394648472,
+    8394648458,
+    8394648486,
+    8394648461,
+    8394648475,
+    8394648476,
+    8394648481,
+    8394648477,
+    8394648478,
+    8394648462
+  ],
+  "geometry": [
+    { "lat": -34.9067266, "lon": -56.2003116 },
+    { "lat": -34.9067250, "lon": -56.2002883 },
+    { "lat": -34.9067336, "lon": -56.2002874 },
+    { "lat": -34.9067357, "lon": -56.2002780 },
+    { "lat": -34.9067422, "lon": -56.2002717 },
+    { "lat": -34.9067504, "lon": -56.2002712 },
+    { "lat": -34.9067574, "lon": -56.2002768 },
+    { "lat": -34.9067598, "lon": -56.2002848 },
+    { "lat": -34.9067689, "lon": -56.2002839 },
+    { "lat": -34.9067705, "lon": -56.2003072 },
+    { "lat": -34.9067717, "lon": -56.2003082 },
+    { "lat": -34.9067782, "lon": -56.2003188 },
+    { "lat": -34.9067812, "lon": -56.2003315 },
+    { "lat": -34.9067806, "lon": -56.2003447 },
+    { "lat": -34.9067762, "lon": -56.2003569 },
+    { "lat": -34.9067740, "lon": -56.2003597 },
+    { "lat": -34.9067757, "lon": -56.2003850 },
+    { "lat": -34.9067665, "lon": -56.2003859 },
+    { "lat": -34.9067648, "lon": -56.2003936 },
+    { "lat": -34.9067584, "lon": -56.2003999 },
+    { "lat": -34.9067501, "lon": -56.2004004 },
+    { "lat": -34.9067432, "lon": -56.2003948 },
+    { "lat": -34.9067412, "lon": -56.2003885 },
+    { "lat": -34.9067319, "lon": -56.2003894 },
+    { "lat": -34.9067302, "lon": -56.2003646 },
+    { "lat": -34.9067287, "lon": -56.2003634 },
+    { "lat": -34.9067222, "lon": -56.2003527 },
+    { "lat": -34.9067192, "lon": -56.2003401 },
+    { "lat": -34.9067198, "lon": -56.2003269 },
+    { "lat": -34.9067242, "lon": -56.2003147 },
+    { "lat": -34.9067266, "lon": -56.2003116 }
+  ],
+  "tags": {
+    "amenity": "fountain",
+    "natural": "water"
+  }
+},
+{
+  "type": "way",
+  "id": 998211441,
+  "bounds": {
+    "minlat": -34.9074995,
+    "minlon": -56.2000821,
+    "maxlat": -34.9074712,
+    "maxlon": -56.1996709
+  },
+  "nodes": [
+    9216753408,
+    917444137
+  ],
+  "geometry": [
+    { "lat": -34.9074995, "lon": -56.2000821 },
+    { "lat": -34.9074712, "lon": -56.1996709 }
+  ],
+  "tags": {
+    "busway:right": "lane",
+    "cycleway:both": "no",
+    "highway": "residential",
+    "lanes": "3",
+    "lit": "yes",
+    "maxspeed": "45",
+    "maxspeed:type": "sign",
+    "mvdgis:cod_nombre": "6300",
+    "name": "San José",
+    "name:etymology:wikidata": "Q16579",
+    "oneway": "yes",
+    "parking:lane:both": "no_parking",
+    "sidewalk": "both",
+    "sidewalk:both:surface": "paving_stones",
+    "smoothness": "good",
+    "source": "http://intgis.montevideo.gub.uy",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 998211442,
+  "bounds": {
+    "minlat": -34.9075026,
+    "minlon": -56.2001273,
+    "maxlat": -34.9074995,
+    "maxlon": -56.2000821
+  },
+  "nodes": [
+    9216753409,
+    9216753408
+  ],
+  "geometry": [
+    { "lat": -34.9075026, "lon": -56.2001273 },
+    { "lat": -34.9074995, "lon": -56.2000821 }
+  ],
+  "tags": {
+    "busway:right": "lane",
+    "covered": "yes",
+    "cycleway:both": "no",
+    "highway": "residential",
+    "lanes": "3",
+    "lit": "yes",
+    "maxheight": "default",
+    "maxspeed": "45",
+    "maxspeed:type": "sign",
+    "mvdgis:cod_nombre": "6300",
+    "name": "San José",
+    "name:etymology:wikidata": "Q16579",
+    "oneway": "yes",
+    "parking:lane:both": "no_parking",
+    "sidewalk": "both",
+    "sidewalk:both:surface": "paving_stones",
+    "smoothness": "excellent",
+    "source": "http://intgis.montevideo.gub.uy",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 998211837,
+  "bounds": {
+    "minlat": -34.9055334,
+    "minlon": -56.1997995,
+    "maxlat": -34.9055259,
+    "maxlon": -56.1996886
+  },
+  "nodes": [
+    9216784130,
+    917364415
+  ],
+  "geometry": [
+    { "lat": -34.9055259, "lon": -56.1996886 },
+    { "lat": -34.9055334, "lon": -56.1997995 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "45",
+    "mvdgis:cod_nombre": "2061",
+    "name": "Colonia",
+    "oneway": "yes",
+    "sidewalk": "both",
+    "sidewalk:both:surface": "paving_stones",
+    "smoothness": "good",
+    "source": "http://intgis.montevideo.gub.uy",
+    "source:maxspeed": "http://monolitos.montevideo.gub.uy/resoluci.nsf/WEB/Numero/954-13",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 998211838,
+  "bounds": {
+    "minlat": -34.9055259,
+    "minlon": -56.1996886,
+    "maxlat": -34.9055101,
+    "maxlon": -56.1994584
+  },
+  "nodes": [
+    9216784129,
+    9216784130
+  ],
+  "geometry": [
+    { "lat": -34.9055101, "lon": -56.1994584 },
+    { "lat": -34.9055259, "lon": -56.1996886 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "highway": "residential",
+    "lanes": "2",
+    "lit": "yes",
+    "maxheight": "below_default",
+    "maxspeed": "45",
+    "mvdgis:cod_nombre": "2061",
+    "name": "Colonia",
+    "oneway": "yes",
+    "sidewalk": "both",
+    "source": "http://intgis.montevideo.gub.uy",
+    "source:maxspeed": "http://monolitos.montevideo.gub.uy/resoluci.nsf/WEB/Numero/954-13",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1044580299,
+  "bounds": {
+    "minlat": -34.9070757,
+    "minlon": -56.2007059,
+    "maxlat": -34.9070069,
+    "maxlon": -56.2006784
+  },
+  "nodes": [
+    4532966465,
+    11218197927,
+    917598243
+  ],
+  "geometry": [
+    { "lat": -34.9070069, "lon": -56.2007059 },
+    { "lat": -34.9070255, "lon": -56.2006985 },
+    { "lat": -34.9070757, "lon": -56.2006784 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lane_markings": "no",
+    "lit": "yes",
+    "maxspeed": "45",
+    "mvdgis:cod_nombre": "3633",
+    "name": "Juncal",
+    "oneway": "yes",
+    "sidewalk:both:surface": "paving_stones",
+    "sidewalk:left": "separate",
+    "sidewalk:right": "yes",
+    "source": "http://intgis.montevideo.gub.uy",
+    "source:maxspeed": "http://monolitos.montevideo.gub.uy/resoluci.nsf/WEB/Numero/954-13",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1050454451,
+  "bounds": {
+    "minlat": -34.9084545,
+    "minlon": -56.2001640,
+    "maxlat": -34.9083212,
+    "maxlon": -56.2001087
+  },
+  "nodes": [
+    917567639,
+    6644605602
+  ],
+  "geometry": [
+    { "lat": -34.9083212, "lon": -56.2001640 },
+    { "lat": -34.9084545, "lon": -56.2001087 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "45",
+    "mvdgis:cod_nombre": "1986",
+    "name": "Ciudadela",
+    "oneway": "yes",
+    "sidewalk": "right",
+    "sidewalk:right:surface": "paving_stones",
+    "smoothness": "excellent",
+    "source": "http://intgis.montevideo.gub.uy",
+    "source:maxspeed": "http://monolitos.montevideo.gub.uy/resoluci.nsf/WEB/Numero/954-13",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1078520940,
+  "bounds": {
+    "minlat": -34.9069500,
+    "minlon": -56.2014346,
+    "maxlat": -34.9067141,
+    "maxlon": -56.2010703
+  },
+  "nodes": [
+    9887487054,
+    9887487052,
+    9887487051,
+    9887487050,
+    9887487049,
+    9887487048,
+    9887487047,
+    9887487053,
+    9887487054
+  ],
+  "geometry": [
+    { "lat": -34.9067307, "lon": -56.2014346 },
+    { "lat": -34.9069500, "lon": -56.2014194 },
+    { "lat": -34.9069477, "lon": -56.2013701 },
+    { "lat": -34.9069077, "lon": -56.2013728 },
+    { "lat": -34.9068962, "lon": -56.2011229 },
+    { "lat": -34.9068110, "lon": -56.2011288 },
+    { "lat": -34.9068083, "lon": -56.2010703 },
+    { "lat": -34.9067141, "lon": -56.2010768 },
+    { "lat": -34.9067307, "lon": -56.2014346 }
+  ],
+  "tags": {
+    "addr:city": "Montevideo",
+    "addr:housenumber": "1338",
+    "addr:postcode": "11100",
+    "addr:street": "Bacacay",
+    "amenity": "cafe",
+    "building": "cafe",
+    "check_date:currency:XBT": "2025-01-28",
+    "currency:XBT": "no",
+    "name": "Nectarena. Smoothies & Café Tradicional",
+    "payment:lightning": "no",
+    "payment:onchain": "no",
+    "phone": "+59891975920",
+    "survey:date": "2024-06-19",
+    "website": "https://www.instagram.com/nectarena.uy/"
+  }
+},
+{
+  "type": "way",
+  "id": 1101635808,
+  "bounds": {
+    "minlat": -34.9077292,
+    "minlon": -56.2018336,
+    "maxlat": -34.9076319,
+    "maxlon": -56.2016678
+  },
+  "nodes": [
+    10081227414,
+    11105692221,
+    11105692220,
+    11105692219,
+    10081227415,
+    10081227416,
+    11105692217,
+    11105692218,
+    10081231917,
+    10081227414
+  ],
+  "geometry": [
+    { "lat": -34.9076565, "lon": -56.2018336 },
+    { "lat": -34.9076330, "lon": -56.2017548 },
+    { "lat": -34.9076319, "lon": -56.2017326 },
+    { "lat": -34.9076358, "lon": -56.2017182 },
+    { "lat": -34.9076456, "lon": -56.2017045 },
+    { "lat": -34.9077250, "lon": -56.2016678 },
+    { "lat": -34.9077292, "lon": -56.2016830 },
+    { "lat": -34.9077180, "lon": -56.2016887 },
+    { "lat": -34.9076707, "lon": -56.2018279 },
+    { "lat": -34.9076565, "lon": -56.2018336 }
+  ],
+  "tags": {
+    "landuse": "grass"
+  }
+},
+{
+  "type": "way",
+  "id": 1190072984,
+  "bounds": {
+    "minlat": -34.9083380,
+    "minlon": -56.2015311,
+    "maxlat": -34.9072591,
+    "maxlon": -56.2002403
+  },
+  "nodes": [
+    11050220623,
+    11050220622,
+    11050220621,
+    11050220620,
+    11218197924,
+    11050220619,
+    11050220618,
+    11218197922,
+    11050220617,
+    11050220616,
+    11050220615,
+    11050220614,
+    11050220613,
+    11050220612,
+    11050220611,
+    11050220610,
+    11050220609,
+    11050220608,
+    11050220607,
+    11050220606,
+    11050220605,
+    11050207304,
+    11050207303,
+    11050207302,
+    11050207301,
+    11050207300,
+    11050220623
+  ],
+  "geometry": [
+    { "lat": -34.9075362, "lon": -56.2015305 },
+    { "lat": -34.9075142, "lon": -56.2015311 },
+    { "lat": -34.9074895, "lon": -56.2015110 },
+    { "lat": -34.9074752, "lon": -56.2014829 },
+    { "lat": -34.9072919, "lon": -56.2008985 },
+    { "lat": -34.9072607, "lon": -56.2007996 },
+    { "lat": -34.9072591, "lon": -56.2007533 },
+    { "lat": -34.9072642, "lon": -56.2007285 },
+    { "lat": -34.9072673, "lon": -56.2007131 },
+    { "lat": -34.9072805, "lon": -56.2006862 },
+    { "lat": -34.9073069, "lon": -56.2006594 },
+    { "lat": -34.9074367, "lon": -56.2006051 },
+    { "lat": -34.9074449, "lon": -56.2006085 },
+    { "lat": -34.9075005, "lon": -56.2007748 },
+    { "lat": -34.9080740, "lon": -56.2005173 },
+    { "lat": -34.9080306, "lon": -56.2003691 },
+    { "lat": -34.9080339, "lon": -56.2003476 },
+    { "lat": -34.9080427, "lon": -56.2003382 },
+    { "lat": -34.9082599, "lon": -56.2002403 },
+    { "lat": -34.9082885, "lon": -56.2002437 },
+    { "lat": -34.9083033, "lon": -56.2002578 },
+    { "lat": -34.9083138, "lon": -56.2002792 },
+    { "lat": -34.9083380, "lon": -56.2006018 },
+    { "lat": -34.9083193, "lon": -56.2011509 },
+    { "lat": -34.9082978, "lon": -56.2011778 },
+    { "lat": -34.9082835, "lon": -56.2011898 },
+    { "lat": -34.9075362, "lon": -56.2015305 }
+  ],
+  "tags": {
+    "barrier": "kerb"
+  }
+},
+{
+  "type": "way",
+  "id": 1190072985,
+  "bounds": {
+    "minlat": -34.9079183,
+    "minlon": -56.2004013,
+    "maxlat": -34.9075208,
+    "maxlon": -56.1997183
+  },
+  "nodes": [
+    2152104909,
+    11050220632,
+    11050220631,
+    11050220630,
+    11050220629,
+    11050220628,
+    11050220625,
+    11050220627,
+    11050220624,
+    11050220626,
+    2152104879
+  ],
+  "geometry": [
+    { "lat": -34.9079183, "lon": -56.2002582 },
+    { "lat": -34.9075940, "lon": -56.2003979 },
+    { "lat": -34.9075808, "lon": -56.2004013 },
+    { "lat": -34.9075720, "lon": -56.2003972 },
+    { "lat": -34.9075659, "lon": -56.2003858 },
+    { "lat": -34.9075208, "lon": -56.1997414 },
+    { "lat": -34.9075221, "lon": -56.1997299 },
+    { "lat": -34.9075287, "lon": -56.1997203 },
+    { "lat": -34.9075386, "lon": -56.1997183 },
+    { "lat": -34.9075500, "lon": -56.1997193 },
+    { "lat": -34.9078811, "lon": -56.1997877 }
+  ],
+  "tags": {
+    "barrier": "kerb"
+  }
+},
+{
+  "type": "way",
+  "id": 1190072987,
+  "bounds": {
+    "minlat": -34.9082899,
+    "minlon": -56.2001173,
+    "maxlat": -34.9081100,
+    "maxlon": -56.1999386
+  },
+  "nodes": [
+    11050220636,
+    11050220635,
+    11050220634,
+    11050220633,
+    11050220636
+  ],
+  "geometry": [
+    { "lat": -34.9081100, "lon": -56.2001173 },
+    { "lat": -34.9082899, "lon": -56.2000395 },
+    { "lat": -34.9082896, "lon": -56.1999580 },
+    { "lat": -34.9081870, "lon": -56.1999386 },
+    { "lat": -34.9081100, "lon": -56.2001173 }
+  ],
+  "tags": {
+    "landuse": "grass"
+  }
+},
+{
+  "type": "way",
+  "id": 1190072988,
+  "bounds": {
+    "minlat": -34.9081433,
+    "minlon": -56.2001947,
+    "maxlat": -34.9079069,
+    "maxlon": -56.1998615
+  },
+  "nodes": [
+    11050220640,
+    11050220639,
+    11050220638,
+    11050220637,
+    11050220640
+  ],
+  "geometry": [
+    { "lat": -34.9079305, "lon": -56.2001947 },
+    { "lat": -34.9079069, "lon": -56.1998615 },
+    { "lat": -34.9081433, "lon": -56.1999322 },
+    { "lat": -34.9080523, "lon": -56.2001485 },
+    { "lat": -34.9079305, "lon": -56.2001947 }
+  ],
+  "tags": {
+    "landuse": "grass"
+  }
+},
+{
+  "type": "way",
+  "id": 1190072990,
+  "bounds": {
+    "minlat": -34.9093358,
+    "minlon": -56.2012033,
+    "maxlat": -34.9083536,
+    "maxlon": -56.2008876
+  },
+  "nodes": [
+    917339999,
+    917594616,
+    917600680,
+    917472894,
+    917563952
+  ],
+  "geometry": [
+    { "lat": -34.9093358, "lon": -56.2008876 },
+    { "lat": -34.9092409, "lon": -56.2009120 },
+    { "lat": -34.9091405, "lon": -56.2009220 },
+    { "lat": -34.9089301, "lon": -56.2009548 },
+    { "lat": -34.9083536, "lon": -56.2012033 }
+  ],
+  "tags": {
+    "cycleway": "shared_lane",
+    "highway": "pedestrian",
+    "lanes": "1",
+    "lit": "yes",
+    "maxspeed": "30",
+    "mvdgis:cod_nombre": "4509",
+    "name": "Bartolomé Mitre",
+    "oneway": "yes",
+    "sidewalk": "both",
+    "smoothness": "good",
+    "source": "http://intgis.montevideo.gub.uy",
+    "source:maxspeed": "http://monolitos.montevideo.gub.uy/resoluci.nsf/WEB/Numero/954-13",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1190167386,
+  "bounds": {
+    "minlat": -34.9067048,
+    "minlon": -56.2008606,
+    "maxlat": -34.9063451,
+    "maxlon": -56.2007788
+  },
+  "nodes": [
+    11051006626,
+    11051006616,
+    11051006617,
+    11051006618,
+    11051006612,
+    11051006619,
+    11051006615,
+    11051006620,
+    11051006621,
+    11051006622,
+    11051006623,
+    11051006613,
+    11051006624,
+    11051006625,
+    11051006626
+  ],
+  "geometry": [
+    { "lat": -34.9063498, "lon": -56.2008500 },
+    { "lat": -34.9063451, "lon": -56.2008385 },
+    { "lat": -34.9063484, "lon": -56.2008190 },
+    { "lat": -34.9063589, "lon": -56.2008063 },
+    { "lat": -34.9065123, "lon": -56.2007934 },
+    { "lat": -34.9066855, "lon": -56.2007788 },
+    { "lat": -34.9066951, "lon": -56.2007825 },
+    { "lat": -34.9067020, "lon": -56.2007895 },
+    { "lat": -34.9067048, "lon": -56.2008168 },
+    { "lat": -34.9066984, "lon": -56.2008266 },
+    { "lat": -34.9066885, "lon": -56.2008323 },
+    { "lat": -34.9065138, "lon": -56.2008476 },
+    { "lat": -34.9063663, "lon": -56.2008606 },
+    { "lat": -34.9063576, "lon": -56.2008581 },
+    { "lat": -34.9063498, "lon": -56.2008500 }
+  ],
+  "tags": {
+    "barrier": "kerb"
+  }
+},
+{
+  "type": "way",
+  "id": 1190167432,
+  "bounds": {
+    "minlat": -34.9084056,
+    "minlon": -56.2015948,
+    "maxlat": -34.9079843,
+    "maxlon": -56.2013756
+  },
+  "nodes": [
+    11051002280,
+    11051002279,
+    4863969398
+  ],
+  "geometry": [
+    { "lat": -34.9084056, "lon": -56.2015948 },
+    { "lat": -34.9083440, "lon": -56.2013756 },
+    { "lat": -34.9079843, "lon": -56.2015447 }
+  ],
+  "tags": {
+    "barrier": "wall"
+  }
+},
+{
+  "type": "way",
+  "id": 1190167438,
+  "bounds": {
+    "minlat": -34.9080566,
+    "minlon": -56.2017741,
+    "maxlat": -34.9080307,
+    "maxlon": -56.2016920
+  },
+  "nodes": [
+    4863969396,
+    4863969415
+  ],
+  "geometry": [
+    { "lat": -34.9080307, "lon": -56.2016920 },
+    { "lat": -34.9080566, "lon": -56.2017741 }
+  ],
+  "tags": {
+    "barrier": "wall"
+  }
+},
+{
+  "type": "way",
+  "id": 1190167447,
+  "bounds": {
+    "minlat": -34.9071334,
+    "minlon": -56.2003992,
+    "maxlat": -34.9070982,
+    "maxlon": -56.1999110
+  },
+  "nodes": [
+    11051006943,
+    11051006965
+  ],
+  "geometry": [
+    { "lat": -34.9071334, "lon": -56.2003992 },
+    { "lat": -34.9070982, "lon": -56.1999110 }
+  ],
+  "tags": {
+    "barrier": "kerb"
+  }
+},
+{
+  "type": "way",
+  "id": 1190167450,
+  "bounds": {
+    "minlat": -34.9074694,
+    "minlon": -56.2005733,
+    "maxlat": -34.9070891,
+    "maxlon": -56.1997314
+  },
+  "nodes": [
+    11051006965,
+    11051006964,
+    11051006963,
+    11051006962,
+    11051006961,
+    11051006960,
+    11218197919,
+    11051006959,
+    11051006958,
+    11051006957,
+    11051006956,
+    11051006955,
+    11051006954,
+    11051006953,
+    11051006952,
+    11051006951,
+    11051006950,
+    11051006949,
+    11051006948,
+    11051006947,
+    11051006946,
+    11051006945,
+    11051006944,
+    11051006943
+  ],
+  "geometry": [
+    { "lat": -34.9070982, "lon": -56.1999110 },
+    { "lat": -34.9070891, "lon": -56.1997714 },
+    { "lat": -34.9070916, "lon": -56.1997604 },
+    { "lat": -34.9070960, "lon": -56.1997547 },
+    { "lat": -34.9071022, "lon": -56.1997505 },
+    { "lat": -34.9071078, "lon": -56.1997500 },
+    { "lat": -34.9071120, "lon": -56.1997497 },
+    { "lat": -34.9073850, "lon": -56.1997314 },
+    { "lat": -34.9073993, "lon": -56.1997357 },
+    { "lat": -34.9074111, "lon": -56.1997471 },
+    { "lat": -34.9074185, "lon": -56.1997582 },
+    { "lat": -34.9074224, "lon": -56.1997726 },
+    { "lat": -34.9074694, "lon": -56.2003986 },
+    { "lat": -34.9074689, "lon": -56.2004231 },
+    { "lat": -34.9074584, "lon": -56.2004495 },
+    { "lat": -34.9074444, "lon": -56.2004650 },
+    { "lat": -34.9074279, "lon": -56.2004723 },
+    { "lat": -34.9072000, "lon": -56.2005729 },
+    { "lat": -34.9071832, "lon": -56.2005733 },
+    { "lat": -34.9071656, "lon": -56.2005652 },
+    { "lat": -34.9071543, "lon": -56.2005518 },
+    { "lat": -34.9071447, "lon": -56.2005330 },
+    { "lat": -34.9071403, "lon": -56.2005159 },
+    { "lat": -34.9071334, "lon": -56.2003992 }
+  ],
+  "tags": {
+    "barrier": "kerb"
+  }
+},
+{
+  "type": "way",
+  "id": 1196253642,
+  "bounds": {
+    "minlat": -34.9066286,
+    "minlon": -56.1977606,
+    "maxlat": -34.9065970,
+    "maxlon": -56.1977573
+  },
+  "nodes": [
+    11100821008,
+    11100821011
+  ],
+  "geometry": [
+    { "lat": -34.9065970, "lon": -56.1977606 },
+    { "lat": -34.9066286, "lon": -56.1977573 }
+  ],
+  "tags": {
+    "barrier": "wall"
+  }
+},
+{
+  "type": "way",
+  "id": 1196518641,
+  "bounds": {
+    "minlat": -34.9055961,
+    "minlon": -56.2022758,
+    "maxlat": -34.9055580,
+    "maxlon": -56.2022527
+  },
+  "nodes": [
+    11102611831,
+    11102611814
+  ],
+  "geometry": [
+    { "lat": -34.9055580, "lon": -56.2022758 },
+    { "lat": -34.9055961, "lon": -56.2022527 }
+  ],
+  "tags": {
+    "barrier": "fence"
+  }
+},
+{
+  "type": "way",
+  "id": 1196879998,
+  "bounds": {
+    "minlat": -34.9085175,
+    "minlon": -56.2023204,
+    "maxlat": -34.9075346,
+    "maxlon": -56.2012772
+  },
+  "nodes": [
+    11105692245,
+    11105692223,
+    11105692224,
+    11105692225,
+    11105692226,
+    11105692227,
+    11105692228,
+    11105692229,
+    11105692230,
+    11105692231,
+    11105692232,
+    11105692233,
+    11105692234,
+    11105692235,
+    11105692236,
+    11105692237,
+    11105692238,
+    11105692239,
+    11105692240,
+    11105692241,
+    11105692242,
+    11105692222,
+    11105692243,
+    11105692244,
+    11105692245
+  ],
+  "geometry": [
+    { "lat": -34.9083322, "lon": -56.2013102 },
+    { "lat": -34.9085112, "lon": -56.2018979 },
+    { "lat": -34.9085175, "lon": -56.2019201 },
+    { "lat": -34.9085139, "lon": -56.2019358 },
+    { "lat": -34.9084994, "lon": -56.2019543 },
+    { "lat": -34.9078068, "lon": -56.2023157 },
+    { "lat": -34.9077914, "lon": -56.2023204 },
+    { "lat": -34.9077760, "lon": -56.2023170 },
+    { "lat": -34.9077105, "lon": -56.2022319 },
+    { "lat": -34.9075373, "lon": -56.2016679 },
+    { "lat": -34.9075346, "lon": -56.2016438 },
+    { "lat": -34.9075390, "lon": -56.2016237 },
+    { "lat": -34.9075555, "lon": -56.2016042 },
+    { "lat": -34.9075736, "lon": -56.2015895 },
+    { "lat": -34.9075984, "lon": -56.2015814 },
+    { "lat": -34.9076132, "lon": -56.2015814 },
+    { "lat": -34.9076187, "lon": -56.2016552 },
+    { "lat": -34.9082679, "lon": -56.2013558 },
+    { "lat": -34.9082714, "lon": -56.2013209 },
+    { "lat": -34.9082973, "lon": -56.2012817 },
+    { "lat": -34.9083057, "lon": -56.2012772 },
+    { "lat": -34.9083113, "lon": -56.2012782 },
+    { "lat": -34.9083185, "lon": -56.2012814 },
+    { "lat": -34.9083259, "lon": -56.2012901 },
+    { "lat": -34.9083322, "lon": -56.2013102 }
+  ],
+  "tags": {
+    "barrier": "kerb"
+  }
+},
+{
+  "type": "way",
+  "id": 1210581669,
+  "bounds": {
+    "minlat": -34.9068359,
+    "minlon": -56.2028635,
+    "maxlat": -34.9065645,
+    "maxlon": -56.2020397
+  },
+  "nodes": [
+    917585360,
+    917544338
+  ],
+  "geometry": [
+    { "lat": -34.9065645, "lon": -56.2020397 },
+    { "lat": -34.9068359, "lon": -56.2028635 }
+  ],
+  "tags": {
+    "highway": "pedestrian",
+    "lit": "yes",
+    "mvdgis:cod_nombre": "6411",
+    "name": "Sarandí",
+    "smoothness": "good",
+    "source": "http://intgis.montevideo.gub.uy",
+    "surface": "paving_stones",
+    "width": "9.5"
+  }
+},
+{
+  "type": "way",
+  "id": 1210799981,
+  "bounds": {
+    "minlat": -34.9071120,
+    "minlon": -56.1997497,
+    "maxlat": -34.9069820,
+    "maxlon": -56.1996265
+  },
+  "nodes": [
+    11218197919,
+    1901780214,
+    11218197920,
+    1901780204
+  ],
+  "geometry": [
+    { "lat": -34.9071120, "lon": -56.1997497 },
+    { "lat": -34.9071065, "lon": -56.1996924 },
+    { "lat": -34.9071017, "lon": -56.1996265 },
+    { "lat": -34.9069820, "lon": -56.1996303 }
+  ],
+  "tags": {
+    "footway": "crossing",
+    "highway": "footway",
+    "lit": "yes",
+    "smoothness": "good",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1210799982,
+  "bounds": {
+    "minlat": -34.9073185,
+    "minlon": -56.2009482,
+    "maxlat": -34.9069659,
+    "maxlon": -56.2005729
+  },
+  "nodes": [
+    7288633694,
+    11218197927,
+    11218197926,
+    11218197925,
+    11218197924,
+    11218197923,
+    11218197922,
+    11218197921,
+    11051006949
+  ],
+  "geometry": [
+    { "lat": -34.9069659, "lon": -56.2005985 },
+    { "lat": -34.9070255, "lon": -56.2006985 },
+    { "lat": -34.9071851, "lon": -56.2009482 },
+    { "lat": -34.9072366, "lon": -56.2009236 },
+    { "lat": -34.9072919, "lon": -56.2008985 },
+    { "lat": -34.9073185, "lon": -56.2008847 },
+    { "lat": -34.9072642, "lon": -56.2007285 },
+    { "lat": -34.9072238, "lon": -56.2006270 },
+    { "lat": -34.9072000, "lon": -56.2005729 }
+  ],
+  "tags": {
+    "footway": "crossing",
+    "highway": "footway",
+    "lit": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1210812167,
+  "bounds": {
+    "minlat": -34.9060806,
+    "minlon": -56.1997727,
+    "maxlat": -34.9059026,
+    "maxlon": -56.1996943
+  },
+  "nodes": [
+    11218344136,
+    11218346837,
+    11218346838,
+    6191434666
+  ],
+  "geometry": [
+    { "lat": -34.9059055, "lon": -56.1997727 },
+    { "lat": -34.9059026, "lon": -56.1997115 },
+    { "lat": -34.9060162, "lon": -56.1997007 },
+    { "lat": -34.9060806, "lon": -56.1996943 }
+  ],
+  "tags": {
+    "footway": "crossing",
+    "highway": "footway",
+    "lit": "yes",
+    "smoothness": "excellent",
+    "surface": "paving_stones"
+  }
+},
+{
+  "type": "way",
+  "id": 1225793619,
+  "bounds": {
+    "minlat": -34.9092889,
+    "minlon": -56.1999803,
+    "maxlat": -34.9061485,
+    "maxlon": -56.1934025
+  },
+  "nodes": [
+    11367620312,
+    11367620314,
+    11367620315,
+    11367620316,
+    11367620318,
+    11367620319,
+    11367620320,
+    11367620312
+  ],
+  "geometry": [
+    { "lat": -34.9061485, "lon": -56.1936785 },
+    { "lat": -34.9088171, "lon": -56.1934025 },
+    { "lat": -34.9092889, "lon": -56.1999290 },
+    { "lat": -34.9092353, "lon": -56.1999803 },
+    { "lat": -34.9075345, "lon": -56.1995930 },
+    { "lat": -34.9074255, "lon": -56.1979122 },
+    { "lat": -34.9064882, "lon": -56.1980150 },
+    { "lat": -34.9061485, "lon": -56.1936785 }
+  ],
+  "tags": {
+    "landuse": "residential"
+  }
+},
+{
+  "type": "way",
+  "id": 1225793622,
+  "bounds": {
+    "minlat": -34.9062741,
+    "minlon": -56.2004614,
+    "maxlat": -34.9032479,
+    "maxlon": -56.1932999
+  },
+  "nodes": [
+    11367620346,
+    11367620347,
+    11367620349,
+    11367620350,
+    11367620351,
+    11367620352,
+    11367620353,
+    11367620355,
+    11367620356,
+    11367620358,
+    11367620360,
+    11367620361,
+    11367620362,
+    11367620363,
+    11367620364,
+    11367620365,
+    11367620366,
+    11367620367,
+    11367620368,
+    11367620369,
+    11367620370,
+    11367620346
+  ],
+  "geometry": [
+    { "lat": -34.9037409, "lon": -56.1996283 },
+    { "lat": -34.9040923, "lon": -56.2004614 },
+    { "lat": -34.9049227, "lon": -56.2000225 },
+    { "lat": -34.9048267, "lon": -56.1998692 },
+    { "lat": -34.9045225, "lon": -56.1995197 },
+    { "lat": -34.9045072, "lon": -56.1993627 },
+    { "lat": -34.9054348, "lon": -56.1992698 },
+    { "lat": -34.9053584, "lon": -56.1981335 },
+    { "lat": -34.9062741, "lon": -56.1980366 },
+    { "lat": -34.9060524, "lon": -56.1948303 },
+    { "lat": -34.9051137, "lon": -56.1949074 },
+    { "lat": -34.9050675, "lon": -56.1942295 },
+    { "lat": -34.9048286, "lon": -56.1941000 },
+    { "lat": -34.9047152, "lon": -56.1944669 },
+    { "lat": -34.9044373, "lon": -56.1943285 },
+    { "lat": -34.9041664, "lon": -56.1943647 },
+    { "lat": -34.9041205, "lon": -56.1939117 },
+    { "lat": -34.9041051, "lon": -56.1936922 },
+    { "lat": -34.9040247, "lon": -56.1936175 },
+    { "lat": -34.9032827, "lon": -56.1932999 },
+    { "lat": -34.9032479, "lon": -56.1933389 },
+    { "lat": -34.9037409, "lon": -56.1996283 }
+  ],
+  "tags": {
+    "landuse": "residential"
+  }
+},
+{
+  "type": "way",
+  "id": 1225793627,
+  "bounds": {
+    "minlat": -34.9104794,
+    "minlon": -56.2131192,
+    "maxlat": -34.9034130,
+    "maxlon": -56.1998486
+  },
+  "nodes": [
+    11367620415,
+    11367620416,
+    11367620418,
+    11367620419,
+    11367620420,
+    11367620421,
+    11367620422,
+    11367620423,
+    11367620425,
+    11367620426,
+    11367620427,
+    11367620428,
+    11367620429,
+    11367620430,
+    11367620431,
+    11367620432,
+    11367620433,
+    11367620434,
+    8422033437,
+    11367620435,
+    11367620436,
+    11367620437,
+    11367620438,
+    11367620439,
+    11367620440,
+    11367620415
+  ],
+  "geometry": [
+    { "lat": -34.9034130, "lon": -56.2010018 },
+    { "lat": -34.9034245, "lon": -56.2009752 },
+    { "lat": -34.9054554, "lon": -56.1998932 },
+    { "lat": -34.9055424, "lon": -56.1998755 },
+    { "lat": -34.9059175, "lon": -56.1998486 },
+    { "lat": -34.9059251, "lon": -56.1999801 },
+    { "lat": -34.9059825, "lon": -56.2008790 },
+    { "lat": -34.9060319, "lon": -56.2009987 },
+    { "lat": -34.9064758, "lon": -56.2009606 },
+    { "lat": -34.9071481, "lon": -56.2009116 },
+    { "lat": -34.9073649, "lon": -56.2015052 },
+    { "lat": -34.9074668, "lon": -56.2018256 },
+    { "lat": -34.9104794, "lon": -56.2112753 },
+    { "lat": -34.9104417, "lon": -56.2113213 },
+    { "lat": -34.9097074, "lon": -56.2116858 },
+    { "lat": -34.9099338, "lon": -56.2124715 },
+    { "lat": -34.9092633, "lon": -56.2131192 },
+    { "lat": -34.9086277, "lon": -56.2111372 },
+    { "lat": -34.9077265, "lon": -56.2115302 },
+    { "lat": -34.9075567, "lon": -56.2110063 },
+    { "lat": -34.9073623, "lon": -56.2111125 },
+    { "lat": -34.9073391, "lon": -56.2110204 },
+    { "lat": -34.9070691, "lon": -56.2111585 },
+    { "lat": -34.9071011, "lon": -56.2112540 },
+    { "lat": -34.9068892, "lon": -56.2113708 },
+    { "lat": -34.9034130, "lon": -56.2010018 }
+  ],
+  "tags": {
+    "landuse": "residential"
+  }
+},
+{
+  "type": "way",
+  "id": 1225793630,
+  "bounds": {
+    "minlat": -34.9115184,
+    "minlon": -56.2117104,
+    "maxlat": -34.9077494,
+    "maxlon": -56.2020389
+  },
+  "nodes": [
+    11367620467,
+    11367620468,
+    11367620469,
+    11367620470,
+    2152107565,
+    2152107527,
+    2152107814,
+    2152107817,
+    11367620471,
+    11060734021,
+    11367620472,
+    1901780390,
+    4521255133,
+    1901780369,
+    8127664046,
+    11367620473,
+    11367620474,
+    11367620476,
+    11367620478,
+    11367620467
+  ],
+  "geometry": [
+    { "lat": -34.9107157, "lon": -56.2116970 },
+    { "lat": -34.9107465, "lon": -56.2117104 },
+    { "lat": -34.9110522, "lon": -56.2111847 },
+    { "lat": -34.9111028, "lon": -56.2109996 },
+    { "lat": -34.9114603, "lon": -56.2108578 },
+    { "lat": -34.9114731, "lon": -56.2107558 },
+    { "lat": -34.9115060, "lon": -56.2105111 },
+    { "lat": -34.9115184, "lon": -56.2101635 },
+    { "lat": -34.9114689, "lon": -56.2100081 },
+    { "lat": -34.9114491, "lon": -56.2099714 },
+    { "lat": -34.9114018, "lon": -56.2098832 },
+    { "lat": -34.9112893, "lon": -56.2099328 },
+    { "lat": -34.9112751, "lon": -56.2098889 },
+    { "lat": -34.9109861, "lon": -56.2089390 },
+    { "lat": -34.9106896, "lon": -56.2079471 },
+    { "lat": -34.9099611, "lon": -56.2055273 },
+    { "lat": -34.9096415, "lon": -56.2056814 },
+    { "lat": -34.9085359, "lon": -56.2020389 },
+    { "lat": -34.9077494, "lon": -56.2024463 },
+    { "lat": -34.9107157, "lon": -56.2116970 }
+  ],
+  "tags": {
+    "landuse": "residential"
+  }
+},
+{
+  "type": "way",
+  "id": 1233180754,
+  "bounds": {
+    "minlat": -34.9074353,
+    "minlon": -56.1991926,
+    "maxlat": -34.9069529,
+    "maxlon": -56.1991422
+  },
+  "nodes": [
+    917376571,
+    917534105
+  ],
+  "geometry": [
+    { "lat": -34.9069529, "lon": -56.1991926 },
+    { "lat": -34.9074353, "lon": -56.1991422 }
+  ],
+  "tags": {
+    "cycleway:left:oneway": "no",
+    "cycleway:oneway": "no",
+    "cycleway:track": "left",
+    "highway": "residential",
+    "lane_markings": "no",
+    "lit": "yes",
+    "maxspeed": "45",
+    "mvdgis:cod_nombre": "2760",
+    "name": "Florida",
+    "name:etymology:wikidata": "Q16593",
+    "oneway": "yes",
+    "oneway:bicycle": "no",
+    "sidewalk": "both",
+    "sidewalk:both:surface": "paving_stones",
+    "smoothness": "good",
+    "source": "http://intgis.montevideo.gub.uy",
+    "source:maxspeed": "http://monolitos.montevideo.gub.uy/resoluci.nsf/WEB/Numero/954-13",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1238892889,
+  "bounds": {
+    "minlat": -34.9080126,
+    "minlon": -56.1994511,
+    "maxlat": -34.9078912,
+    "maxlon": -56.1991701
+  },
+  "nodes": [
+    11508939155,
+    11508939154,
+    11508939153,
+    11508939152,
+    11481513002,
+    11508939155
+  ],
+  "geometry": [
+    { "lat": -34.9078912, "lon": -56.1991806 },
+    { "lat": -34.9079097, "lon": -56.1994511 },
+    { "lat": -34.9080126, "lon": -56.1994407 },
+    { "lat": -34.9079941, "lon": -56.1991701 },
+    { "lat": -34.9079112, "lon": -56.1991785 },
+    { "lat": -34.9078912, "lon": -56.1991806 }
+  ],
+  "tags": {
+    "addr:city": "Montevideo",
+    "addr:country": "UY",
+    "addr:housenumber": "1275",
+    "addr:state": "Montevideo",
+    "addr:street": "Florida",
+    "addr:suburb": "Ciudad Vieja",
+    "amenity": "school",
+    "name": "Escuela 239",
+    "operator": "Dirección General de Educación Inicial y Primaria",
+    "operator:type": "public",
+    "operator:wikidata": "Q5783994",
+    "phone": "+598 2900 3611",
+    "ref:UY:ruee": "1101239",
+    "ref:UY:rule_est": "2010172",
+    "wikidata": "Q119825315"
+  }
+},
+{
+  "type": "way",
+  "id": 1467386400,
+  "bounds": {
+    "minlat": -34.9053893,
+    "minlon": -56.2012451,
+    "maxlat": -34.9050037,
+    "maxlon": -56.2000474
+  },
+  "nodes": [
+    917501055,
+    4540089354,
+    917440503
+  ],
+  "geometry": [
+    { "lat": -34.9053893, "lon": -56.2012451 },
+    { "lat": -34.9050459, "lon": -56.2001671 },
+    { "lat": -34.9050037, "lon": -56.2000474 }
+  ],
+  "tags": {
+    "cycleway:left": "track",
+    "highway": "residential",
+    "lanes": "1",
+    "lit": "yes",
+    "maxspeed": "30",
+    "mvdgis:cod_nombre": "5997",
+    "name": "Rincón",
+    "oneway": "yes",
+    "oneway:bicycle": "yes",
+    "sidewalk": "both",
+    "sidewalk:both:surface": "paving_stones",
+    "smoothness": "good",
+    "source": "http://intgis.montevideo.gub.uy",
+    "source:maxspeed": "http://monolitos.montevideo.gub.uy/resoluci.nsf/WEB/Numero/954-13",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1471806103,
+  "bounds": {
+    "minlat": -34.9060801,
+    "minlon": -56.2018786,
+    "maxlat": -34.9059845,
+    "maxlon": -56.2017590
+  },
+  "nodes": [
+    6378994775,
+    13505291556,
+    13505291557,
+    13505291558,
+    13505291559,
+    6378994774,
+    6378994775
+  ],
+  "geometry": [
+    { "lat": -34.9060801, "lon": -56.2018545 },
+    { "lat": -34.9059845, "lon": -56.2018786 },
+    { "lat": -34.9059975, "lon": -56.2018543 },
+    { "lat": -34.9060003, "lon": -56.2018225 },
+    { "lat": -34.9059934, "lon": -56.2017798 },
+    { "lat": -34.9060237, "lon": -56.2017590 },
+    { "lat": -34.9060801, "lon": -56.2018545 }
+  ],
+  "tags": {
+    "natural": "wood"
+  }
+},
+{
+  "type": "way",
+  "id": 1471806104,
+  "bounds": {
+    "minlat": -34.9060801,
+    "minlon": -56.2018545,
+    "maxlat": -34.9060237,
+    "maxlon": -56.2017590
+  },
+  "nodes": [
+    6378994775,
+    6378994774
+  ],
+  "geometry": [
+    { "lat": -34.9060801, "lon": -56.2018545 },
+    { "lat": -34.9060237, "lon": -56.2017590 }
+  ],
+  "tags": {
+    "amenity": "bench",
+    "armrest": "no",
+    "backrest": "no",
+    "material": "wood"
+  }
+},
+{
+  "type": "relation",
+  "id": 7259130,
+  "bounds": {
+    "minlat": -34.9067796,
+    "minlon": -56.2029926,
+    "maxlat": -34.9062751,
+    "maxlon": -56.2023765
+  },
+  "members": [
+    {
+      "type": "way",
+      "ref": 296269724,
+      "role": "outer",
+      "geometry": [
+         { "lat": -34.9064207, "lon": -56.2029926 },
+         { "lat": -34.9063352, "lon": -56.2027425 },
+         { "lat": -34.9063238, "lon": -56.2027089 },
+         { "lat": -34.9062751, "lon": -56.2025600 },
+         { "lat": -34.9064487, "lon": -56.2024694 },
+         { "lat": -34.9064842, "lon": -56.2024513 },
+         { "lat": -34.9065409, "lon": -56.2024225 },
+         { "lat": -34.9066314, "lon": -56.2023765 },
+         { "lat": -34.9067796, "lon": -56.2028103 },
+         { "lat": -34.9065995, "lon": -56.2029017 },
+         { "lat": -34.9064207, "lon": -56.2029926 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 494661703,
+      "role": "inner",
+      "geometry": [
+         { "lat": -34.9065801, "lon": -56.2025223 },
+         { "lat": -34.9065457, "lon": -56.2024270 },
+         { "lat": -34.9064734, "lon": -56.2024659 },
+         { "lat": -34.9065078, "lon": -56.2025611 },
+         { "lat": -34.9065801, "lon": -56.2025223 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 494661707,
+      "role": "inner",
+      "geometry": [
+         { "lat": -34.9066448, "lon": -56.2027189 },
+         { "lat": -34.9065724, "lon": -56.2027539 },
+         { "lat": -34.9065237, "lon": -56.2026038 },
+         { "lat": -34.9065961, "lon": -56.2025688 },
+         { "lat": -34.9066448, "lon": -56.2027189 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 494661704,
+      "role": "inner",
+      "geometry": [
+         { "lat": -34.9064361, "lon": -56.2025915 },
+         { "lat": -34.9063708, "lon": -56.2026247 },
+         { "lat": -34.9063411, "lon": -56.2025380 },
+         { "lat": -34.9064064, "lon": -56.2025047 },
+         { "lat": -34.9064361, "lon": -56.2025915 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 494661706,
+      "role": "inner",
+      "geometry": [
+         { "lat": -34.9065018, "lon": -56.2027936 },
+         { "lat": -34.9064331, "lon": -56.2028275 },
+         { "lat": -34.9063820, "lon": -56.2026735 },
+         { "lat": -34.9064507, "lon": -56.2026396 },
+         { "lat": -34.9065018, "lon": -56.2027936 }
+      ]
+    }
+  ],
+  "tags": {
+    "alt_name": "Museo y Archivo Histórico Municipal",
+    "building": "yes",
+    "name": "Cabildo",
+    "tourism": "museum",
+    "type": "multipolygon",
+    "wikidata": "Q257698",
+    "wikipedia": "es:Cabildo de Montevideo"
+  }
+},
+{
+  "type": "relation",
+  "id": 9195038,
+  "bounds": {
+    "minlat": -34.9069755,
+    "minlon": -56.2007259,
+    "maxlat": -34.9060399,
+    "maxlon": -56.1987767
+  },
+  "members": [
+    {
+      "type": "way",
+      "ref": 36001728,
+      "role": "outer",
+      "geometry": [
+         { "lat": -34.9068729, "lon": -56.1990249 },
+         { "lat": -34.9069120, "lon": -56.1996343 },
+         { "lat": -34.9069755, "lon": -56.2004975 },
+         { "lat": -34.9069749, "lon": -56.2005606 },
+         { "lat": -34.9069659, "lon": -56.2005985 },
+         { "lat": -34.9069526, "lon": -56.2006282 },
+         { "lat": -34.9069162, "lon": -56.2006697 },
+         { "lat": -34.9068802, "lon": -56.2006781 },
+         { "lat": -34.9066231, "lon": -56.2007001 },
+         { "lat": -34.9065098, "lon": -56.2007116 },
+         { "lat": -34.9063067, "lon": -56.2007259 },
+         { "lat": -34.9062628, "lon": -56.2007224 },
+         { "lat": -34.9062254, "lon": -56.2007059 },
+         { "lat": -34.9062016, "lon": -56.2006828 },
+         { "lat": -34.9061767, "lon": -56.2006516 },
+         { "lat": -34.9061573, "lon": -56.2006172 },
+         { "lat": -34.9061425, "lon": -56.2005617 },
+         { "lat": -34.9060806, "lon": -56.1996943 },
+         { "lat": -34.9060433, "lon": -56.1990925 },
+         { "lat": -34.9060399, "lon": -56.1990421 },
+         { "lat": -34.9060458, "lon": -56.1989816 },
+         { "lat": -34.9060649, "lon": -56.1989206 },
+         { "lat": -34.9060925, "lon": -56.1988816 },
+         { "lat": -34.9061263, "lon": -56.1988544 },
+         { "lat": -34.9061587, "lon": -56.1988428 },
+         { "lat": -34.9062060, "lon": -56.1988274 },
+         { "lat": -34.9064412, "lon": -56.1988055 },
+         { "lat": -34.9066795, "lon": -56.1987767 },
+         { "lat": -34.9067173, "lon": -56.1987768 },
+         { "lat": -34.9067509, "lon": -56.1987839 },
+         { "lat": -34.9067762, "lon": -56.1987995 },
+         { "lat": -34.9068021, "lon": -56.1988240 },
+         { "lat": -34.9068266, "lon": -56.1988518 },
+         { "lat": -34.9068500, "lon": -56.1988864 },
+         { "lat": -34.9068687, "lon": -56.1989490 },
+         { "lat": -34.9068729, "lon": -56.1990249 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 482763317,
+      "role": "inner",
+      "geometry": [
+         { "lat": -34.9064341, "lon": -56.2006385 },
+         { "lat": -34.9062926, "lon": -56.2006527 },
+         { "lat": -34.9062476, "lon": -56.2005954 },
+         { "lat": -34.9062026, "lon": -56.1999753 },
+         { "lat": -34.9062537, "lon": -56.1999569 },
+         { "lat": -34.9064546, "lon": -56.2001611 },
+         { "lat": -34.9064814, "lon": -56.2005699 },
+         { "lat": -34.9064341, "lon": -56.2006385 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 482763318,
+      "role": "inner",
+      "geometry": [
+         { "lat": -34.9066969, "lon": -56.2006120 },
+         { "lat": -34.9068533, "lon": -56.2005970 },
+         { "lat": -34.9068511, "lon": -56.2005753 },
+         { "lat": -34.9068691, "lon": -56.2005502 },
+         { "lat": -34.9068859, "lon": -56.2005475 },
+         { "lat": -34.9068398, "lon": -56.1999283 },
+         { "lat": -34.9067980, "lon": -56.1999230 },
+         { "lat": -34.9066535, "lon": -56.2000831 },
+         { "lat": -34.9066192, "lon": -56.2001409 },
+         { "lat": -34.9066505, "lon": -56.2005586 },
+         { "lat": -34.9066969, "lon": -56.2006120 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 482763319,
+      "role": "inner",
+      "geometry": [
+         { "lat": -34.9065775, "lon": -56.1988949 },
+         { "lat": -34.9067194, "lon": -56.1988826 },
+         { "lat": -34.9067648, "lon": -56.1989345 },
+         { "lat": -34.9068084, "lon": -56.1995135 },
+         { "lat": -34.9067669, "lon": -56.1995296 },
+         { "lat": -34.9067300, "lon": -56.1994778 },
+         { "lat": -34.9065624, "lon": -56.1993346 },
+         { "lat": -34.9065316, "lon": -56.1989695 },
+         { "lat": -34.9065775, "lon": -56.1988949 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 482763320,
+      "role": "inner",
+      "geometry": [
+         { "lat": -34.9063191, "lon": -56.1989233 },
+         { "lat": -34.9061751, "lon": -56.1989396 },
+         { "lat": -34.9061323, "lon": -56.1989992 },
+         { "lat": -34.9061731, "lon": -56.1995774 },
+         { "lat": -34.9062220, "lon": -56.1995862 },
+         { "lat": -34.9063912, "lon": -56.1993466 },
+         { "lat": -34.9063579, "lon": -56.1989584 },
+         { "lat": -34.9063191, "lon": -56.1989233 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 179739486,
+      "role": "inner",
+      "geometry": [
+         { "lat": -34.9063746, "lon": -56.1996313 },
+         { "lat": -34.9063965, "lon": -56.1999768 },
+         { "lat": -34.9066549, "lon": -56.1999524 },
+         { "lat": -34.9066330, "lon": -56.1996070 },
+         { "lat": -34.9063746, "lon": -56.1996313 }
+      ]
+    }
+  ],
+  "tags": {
+    "highway": "pedestrian",
+    "lit": "yes",
+    "surface": "paving_stones",
+    "type": "multipolygon"
+  }
+},
+{
+  "type": "relation",
+  "id": 16099419,
+  "bounds": {
+    "minlat": -34.9083380,
+    "minlon": -56.2015311,
+    "maxlat": -34.9072591,
+    "maxlon": -56.2002403
+  },
+  "members": [
+    {
+      "type": "way",
+      "ref": 1190072983,
+      "role": "inner",
+      "geometry": [
+         { "lat": -34.9074546, "lon": -56.2008760 },
+         { "lat": -34.9074092, "lon": -56.2008995 },
+         { "lat": -34.9074361, "lon": -56.2009860 },
+         { "lat": -34.9074477, "lon": -56.2009997 },
+         { "lat": -34.9074603, "lon": -56.2010095 },
+         { "lat": -34.9074821, "lon": -56.2010202 },
+         { "lat": -34.9075090, "lon": -56.2010219 },
+         { "lat": -34.9075263, "lon": -56.2010182 },
+         { "lat": -34.9075539, "lon": -56.2010043 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 1190072980,
+      "role": "inner",
+      "geometry": [
+         { "lat": -34.9075539, "lon": -56.2010043 },
+         { "lat": -34.9075960, "lon": -56.2011348 },
+         { "lat": -34.9076358, "lon": -56.2012646 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 1190072981,
+      "role": "inner",
+      "geometry": [
+         { "lat": -34.9076215, "lon": -56.2014345 },
+         { "lat": -34.9075780, "lon": -56.2014520 },
+         { "lat": -34.9075610, "lon": -56.2013930 },
+         { "lat": -34.9075588, "lon": -56.2013669 },
+         { "lat": -34.9075626, "lon": -56.2013333 },
+         { "lat": -34.9075769, "lon": -56.2013011 },
+         { "lat": -34.9076072, "lon": -56.2012790 },
+         { "lat": -34.9076358, "lon": -56.2012646 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 81799045,
+      "role": "inner",
+      "geometry": [
+         { "lat": -34.9076215, "lon": -56.2014345 },
+         { "lat": -34.9076313, "lon": -56.2014473 },
+         { "lat": -34.9076457, "lon": -56.2014517 },
+         { "lat": -34.9076575, "lon": -56.2014518 },
+         { "lat": -34.9082535, "lon": -56.2011776 },
+         { "lat": -34.9082626, "lon": -56.2011456 },
+         { "lat": -34.9080971, "lon": -56.2005796 },
+         { "lat": -34.9080654, "lon": -56.2005659 },
+         { "lat": -34.9074815, "lon": -56.2008298 },
+         { "lat": -34.9074634, "lon": -56.2008464 },
+         { "lat": -34.9074557, "lon": -56.2008596 },
+         { "lat": -34.9074546, "lon": -56.2008760 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 1190072984,
+      "role": "outer",
+      "geometry": [
+         { "lat": -34.9075362, "lon": -56.2015305 },
+         { "lat": -34.9075142, "lon": -56.2015311 },
+         { "lat": -34.9074895, "lon": -56.2015110 },
+         { "lat": -34.9074752, "lon": -56.2014829 },
+         { "lat": -34.9072919, "lon": -56.2008985 },
+         { "lat": -34.9072607, "lon": -56.2007996 },
+         { "lat": -34.9072591, "lon": -56.2007533 },
+         { "lat": -34.9072642, "lon": -56.2007285 },
+         { "lat": -34.9072673, "lon": -56.2007131 },
+         { "lat": -34.9072805, "lon": -56.2006862 },
+         { "lat": -34.9073069, "lon": -56.2006594 },
+         { "lat": -34.9074367, "lon": -56.2006051 },
+         { "lat": -34.9074449, "lon": -56.2006085 },
+         { "lat": -34.9075005, "lon": -56.2007748 },
+         { "lat": -34.9080740, "lon": -56.2005173 },
+         { "lat": -34.9080306, "lon": -56.2003691 },
+         { "lat": -34.9080339, "lon": -56.2003476 },
+         { "lat": -34.9080427, "lon": -56.2003382 },
+         { "lat": -34.9082599, "lon": -56.2002403 },
+         { "lat": -34.9082885, "lon": -56.2002437 },
+         { "lat": -34.9083033, "lon": -56.2002578 },
+         { "lat": -34.9083138, "lon": -56.2002792 },
+         { "lat": -34.9083380, "lon": -56.2006018 },
+         { "lat": -34.9083193, "lon": -56.2011509 },
+         { "lat": -34.9082978, "lon": -56.2011778 },
+         { "lat": -34.9082835, "lon": -56.2011898 },
+         { "lat": -34.9075362, "lon": -56.2015305 }
+      ]
+    }
+  ],
+  "tags": {
+    "area:highway": "pedestrian",
+    "highway": "pedestrian",
+    "lit": "yes",
+    "surface": "concrete:plates",
+    "type": "multipolygon"
+  }
+},
+{
+  "type": "relation",
+  "id": 16099422,
+  "bounds": {
+    "minlat": -34.9082626,
+    "minlon": -56.2014518,
+    "maxlat": -34.9074546,
+    "maxlon": -56.2005659
+  },
+  "members": [
+    {
+      "type": "way",
+      "ref": 81799045,
+      "role": "outer",
+      "geometry": [
+         { "lat": -34.9076215, "lon": -56.2014345 },
+         { "lat": -34.9076313, "lon": -56.2014473 },
+         { "lat": -34.9076457, "lon": -56.2014517 },
+         { "lat": -34.9076575, "lon": -56.2014518 },
+         { "lat": -34.9082535, "lon": -56.2011776 },
+         { "lat": -34.9082626, "lon": -56.2011456 },
+         { "lat": -34.9080971, "lon": -56.2005796 },
+         { "lat": -34.9080654, "lon": -56.2005659 },
+         { "lat": -34.9074815, "lon": -56.2008298 },
+         { "lat": -34.9074634, "lon": -56.2008464 },
+         { "lat": -34.9074557, "lon": -56.2008596 },
+         { "lat": -34.9074546, "lon": -56.2008760 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 1190072979,
+      "role": "outer",
+      "geometry": [
+         { "lat": -34.9076358, "lon": -56.2012646 },
+         { "lat": -34.9076380, "lon": -56.2012716 },
+         { "lat": -34.9076792, "lon": -56.2012522 },
+         { "lat": -34.9076922, "lon": -56.2012949 },
+         { "lat": -34.9076258, "lon": -56.2013258 },
+         { "lat": -34.9076121, "lon": -56.2013393 },
+         { "lat": -34.9076065, "lon": -56.2013523 },
+         { "lat": -34.9076032, "lon": -56.2013656 },
+         { "lat": -34.9076052, "lon": -56.2013842 },
+         { "lat": -34.9076215, "lon": -56.2014345 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 1190072980,
+      "role": "outer",
+      "geometry": [
+         { "lat": -34.9075539, "lon": -56.2010043 },
+         { "lat": -34.9075960, "lon": -56.2011348 },
+         { "lat": -34.9076358, "lon": -56.2012646 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 1190072982,
+      "role": "outer",
+      "geometry": [
+         { "lat": -34.9074546, "lon": -56.2008760 },
+         { "lat": -34.9074697, "lon": -56.2009330 },
+         { "lat": -34.9074763, "lon": -56.2009504 },
+         { "lat": -34.9074917, "lon": -56.2009632 },
+         { "lat": -34.9075093, "lon": -56.2009640 },
+         { "lat": -34.9075466, "lon": -56.2009556 },
+         { "lat": -34.9075852, "lon": -56.2009377 },
+         { "lat": -34.9075973, "lon": -56.2009712 },
+         { "lat": -34.9075511, "lon": -56.2009954 },
+         { "lat": -34.9075539, "lon": -56.2010043 }
+      ]
+    }
+  ],
+  "tags": {
+    "addr:city": "Montevideo",
+    "addr:postcode": "11000",
+    "amenity": "theatre",
+    "building": "yes",
+    "name": "Teatro Solís",
+    "operator": "Intendencia de Montevideo",
+    "phone": "+5982 1950 3323;+5982 1950 3325;+5982 1950 1856",
+    "type": "multipolygon",
+    "website": "[www.teatrosolis.org.uy](https://www.teatrosolis.org.uy)",
+    "wheelchair": "yes",
+    "wikidata": "Q1570788",
+    "wikipedia": "es:Teatro Solís"
+  }
+},
+{
+  "type": "relation",
+  "id": 16099423,
+  "bounds": {
+    "minlat": -34.9083523,
+    "minlon": -56.2004013,
+    "maxlat": -34.9075208,
+    "maxlon": -56.1997183
+  },
+  "members": [
+    {
+      "type": "way",
+      "ref": 1190072988,
+      "role": "inner",
+      "geometry": [
+         { "lat": -34.9079305, "lon": -56.2001947 },
+         { "lat": -34.9079069, "lon": -56.1998615 },
+         { "lat": -34.9081433, "lon": -56.1999322 },
+         { "lat": -34.9080523, "lon": -56.2001485 },
+         { "lat": -34.9079305, "lon": -56.2001947 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 1190072987,
+      "role": "inner",
+      "geometry": [
+         { "lat": -34.9081100, "lon": -56.2001173 },
+         { "lat": -34.9082899, "lon": -56.2000395 },
+         { "lat": -34.9082896, "lon": -56.1999580 },
+         { "lat": -34.9081870, "lon": -56.1999386 },
+         { "lat": -34.9081100, "lon": -56.2001173 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 481200918,
+      "role": "inner",
+      "geometry": [
+         { "lat": -34.9075897, "lon": -56.2002305 },
+         { "lat": -34.9077625, "lon": -56.2002089 },
+         { "lat": -34.9078977, "lon": -56.2001920 },
+         { "lat": -34.9078653, "lon": -56.1998067 },
+         { "lat": -34.9075573, "lon": -56.1998452 },
+         { "lat": -34.9075764, "lon": -56.2000725 },
+         { "lat": -34.9075802, "lon": -56.2001176 },
+         { "lat": -34.9075897, "lon": -56.2002305 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 1190072985,
+      "role": "outer",
+      "geometry": [
+         { "lat": -34.9079183, "lon": -56.2002582 },
+         { "lat": -34.9075940, "lon": -56.2003979 },
+         { "lat": -34.9075808, "lon": -56.2004013 },
+         { "lat": -34.9075720, "lon": -56.2003972 },
+         { "lat": -34.9075659, "lon": -56.2003858 },
+         { "lat": -34.9075208, "lon": -56.1997414 },
+         { "lat": -34.9075221, "lon": -56.1997299 },
+         { "lat": -34.9075287, "lon": -56.1997203 },
+         { "lat": -34.9075386, "lon": -56.1997183 },
+         { "lat": -34.9075500, "lon": -56.1997193 },
+         { "lat": -34.9078811, "lon": -56.1997877 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 35971762,
+      "role": "outer",
+      "geometry": [
+         { "lat": -34.9078811, "lon": -56.1997877 },
+         { "lat": -34.9083470, "lon": -56.1999382 },
+         { "lat": -34.9083523, "lon": -56.1999450 },
+         { "lat": -34.9083488, "lon": -56.2000675 },
+         { "lat": -34.9083433, "lon": -56.2000862 },
+         { "lat": -34.9083285, "lon": -56.2000932 },
+         { "lat": -34.9081804, "lon": -56.2001446 },
+         { "lat": -34.9079183, "lon": -56.2002582 }
+      ]
+    }
+  ],
+  "tags": {
+    "area:highway": "pedestrian",
+    "highway": "pedestrian",
+    "lit": "yes",
+    "surface": "concrete:plates",
+    "type": "multipolygon"
+  }
+},
+{
+  "type": "relation",
+  "id": 16099424,
+  "bounds": {
+    "minlat": -34.9083523,
+    "minlon": -56.2002582,
+    "maxlat": -34.9078811,
+    "maxlon": -56.1997877
+  },
+  "members": [
+    {
+      "type": "way",
+      "ref": 35971762,
+      "role": "outer",
+      "geometry": [
+         { "lat": -34.9078811, "lon": -56.1997877 },
+         { "lat": -34.9083470, "lon": -56.1999382 },
+         { "lat": -34.9083523, "lon": -56.1999450 },
+         { "lat": -34.9083488, "lon": -56.2000675 },
+         { "lat": -34.9083433, "lon": -56.2000862 },
+         { "lat": -34.9083285, "lon": -56.2000932 },
+         { "lat": -34.9081804, "lon": -56.2001446 },
+         { "lat": -34.9079183, "lon": -56.2002582 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 1190072986,
+      "role": "outer",
+      "geometry": [
+         { "lat": -34.9079183, "lon": -56.2002582 },
+         { "lat": -34.9078811, "lon": -56.1997877 }
+      ]
+    }
+  ],
+  "tags": {
+    "landuse": "recreation_ground",
+    "mvdgis:cod_nom_es": "3023",
+    "mvdgis:nom_tipo_e": "PLAZA",
+    "mvdgis:nro_espaci": "1406",
+    "mvdgis:source": "v_mdg_espacios_libres",
+    "name": "Plaza Gerardo Mattos Rodríguez",
+    "type": "multipolygon"
+  }
+},
+{
+  "type": "relation",
+  "id": 16099425,
+  "bounds": {
+    "minlat": -34.9095813,
+    "minlon": -56.2011711,
+    "maxlat": -34.9083693,
+    "maxlon": -56.2001465
+  },
+  "members": [
+    {
+      "type": "way",
+      "ref": 448060404,
+      "role": "inner",
+      "geometry": [
+         { "lat": -34.9084411, "lon": -56.2009390 },
+         { "lat": -34.9084037, "lon": -56.2004257 },
+         { "lat": -34.9085271, "lon": -56.2004046 },
+         { "lat": -34.9085232, "lon": -56.2003327 },
+         { "lat": -34.9092056, "lon": -56.2002577 },
+         { "lat": -34.9092128, "lon": -56.2003341 },
+         { "lat": -34.9092673, "lon": -56.2003309 },
+         { "lat": -34.9093026, "lon": -56.2008342 },
+         { "lat": -34.9084411, "lon": -56.2009390 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 1190072989,
+      "role": "outer",
+      "geometry": [
+         { "lat": -34.9095387, "lon": -56.2010004 },
+         { "lat": -34.9095813, "lon": -56.2008190 },
+         { "lat": -34.9095769, "lon": -56.2007862 },
+         { "lat": -34.9092937, "lon": -56.2002309 },
+         { "lat": -34.9092805, "lon": -56.2002296 },
+         { "lat": -34.9088747, "lon": -56.2001465 },
+         { "lat": -34.9088015, "lon": -56.2002055 },
+         { "lat": -34.9086187, "lon": -56.2002229 },
+         { "lat": -34.9085557, "lon": -56.2001632 },
+         { "lat": -34.9084980, "lon": -56.2001733 },
+         { "lat": -34.9084315, "lon": -56.2001894 },
+         { "lat": -34.9083902, "lon": -56.2002061 },
+         { "lat": -34.9083743, "lon": -56.2002242 },
+         { "lat": -34.9083693, "lon": -56.2002397 },
+         { "lat": -34.9083930, "lon": -56.2005883 },
+         { "lat": -34.9083924, "lon": -56.2006990 },
+         { "lat": -34.9083869, "lon": -56.2010698 },
+         { "lat": -34.9083946, "lon": -56.2011013 },
+         { "lat": -34.9084095, "lon": -56.2011120 },
+         { "lat": -34.9084243, "lon": -56.2011087 },
+         { "lat": -34.9084639, "lon": -56.2010946 },
+         { "lat": -34.9084914, "lon": -56.2011711 },
+         { "lat": -34.9089038, "lon": -56.2009934 },
+         { "lat": -34.9091595, "lon": -56.2009538 },
+         { "lat": -34.9093624, "lon": -56.2009350 },
+         { "lat": -34.9095164, "lon": -56.2009907 },
+         { "lat": -34.9095387, "lon": -56.2010004 }
+      ]
+    }
+  ],
+  "tags": {
+    "area:highway": "pedestrian",
+    "highway": "pedestrian",
+    "lit": "yes",
+    "surface": "concrete:plates",
+    "type": "multipolygon"
+  }
+},
+{
+  "type": "relation",
+  "id": 16100838,
+  "bounds": {
+    "minlat": -34.9067048,
+    "minlon": -56.2008606,
+    "maxlat": -34.9063451,
+    "maxlon": -56.2007788
+  },
+  "members": [
+    {
+      "type": "way",
+      "ref": 1190167386,
+      "role": "outer",
+      "geometry": [
+         { "lat": -34.9063498, "lon": -56.2008500 },
+         { "lat": -34.9063451, "lon": -56.2008385 },
+         { "lat": -34.9063484, "lon": -56.2008190 },
+         { "lat": -34.9063589, "lon": -56.2008063 },
+         { "lat": -34.9065123, "lon": -56.2007934 },
+         { "lat": -34.9066855, "lon": -56.2007788 },
+         { "lat": -34.9066951, "lon": -56.2007825 },
+         { "lat": -34.9067020, "lon": -56.2007895 },
+         { "lat": -34.9067048, "lon": -56.2008168 },
+         { "lat": -34.9066984, "lon": -56.2008266 },
+         { "lat": -34.9066885, "lon": -56.2008323 },
+         { "lat": -34.9065138, "lon": -56.2008476 },
+         { "lat": -34.9063663, "lon": -56.2008606 },
+         { "lat": -34.9063576, "lon": -56.2008581 },
+         { "lat": -34.9063498, "lon": -56.2008500 }
+      ]
+    }
+  ],
+  "tags": {
+    "area:highway": "pedestrian",
+    "highway": "pedestrian",
+    "lit": "yes",
+    "surface": "concrete:plates",
+    "type": "multipolygon"
+  }
+},
+{
+  "type": "relation",
+  "id": 16100854,
+  "bounds": {
+    "minlat": -34.9071776,
+    "minlon": -56.2004623,
+    "maxlat": -34.9070962,
+    "maxlon": -56.1998384
+  },
+  "members": [
+    {
+      "type": "way",
+      "ref": 1190167451,
+      "role": "outer",
+      "geometry": [
+         { "lat": -34.9071776, "lon": -56.2004596 },
+         { "lat": -34.9071525, "lon": -56.2004623 },
+         { "lat": -34.9071514, "lon": -56.2004478 },
+         { "lat": -34.9071398, "lon": -56.2004491 },
+         { "lat": -34.9071362, "lon": -56.2003990 },
+         { "lat": -34.9071334, "lon": -56.2003992 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 1190167447,
+      "role": "outer",
+      "geometry": [
+         { "lat": -34.9071334, "lon": -56.2003992 },
+         { "lat": -34.9070982, "lon": -56.1999110 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 1190167449,
+      "role": "outer",
+      "geometry": [
+         { "lat": -34.9070982, "lon": -56.1999110 },
+         { "lat": -34.9071001, "lon": -56.1999108 },
+         { "lat": -34.9070962, "lon": -56.1998591 },
+         { "lat": -34.9071078, "lon": -56.1998578 },
+         { "lat": -34.9071070, "lon": -56.1998415 },
+         { "lat": -34.9071355, "lon": -56.1998384 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 1190167452,
+      "role": "outer",
+      "geometry": [
+         { "lat": -34.9071776, "lon": -56.2004596 },
+         { "lat": -34.9071355, "lon": -56.1998384 }
+      ]
+    }
+  ],
+  "tags": {
+    "area:highway": "pedestrian",
+    "covered": "yes",
+    "highway": "pedestrian",
+    "lit": "yes",
+    "surface": "concrete:plates",
+    "type": "multipolygon"
+  }
+},
+{
+  "type": "relation",
+  "id": 16100855,
+  "bounds": {
+    "minlat": -34.9074694,
+    "minlon": -56.2005733,
+    "maxlat": -34.9070891,
+    "maxlon": -56.1997314
+  },
+  "members": [
+    {
+      "type": "way",
+      "ref": 1190167451,
+      "role": "outer",
+      "geometry": [
+         { "lat": -34.9071776, "lon": -56.2004596 },
+         { "lat": -34.9071525, "lon": -56.2004623 },
+         { "lat": -34.9071514, "lon": -56.2004478 },
+         { "lat": -34.9071398, "lon": -56.2004491 },
+         { "lat": -34.9071362, "lon": -56.2003990 },
+         { "lat": -34.9071334, "lon": -56.2003992 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 1190167450,
+      "role": "outer",
+      "geometry": [
+         { "lat": -34.9070982, "lon": -56.1999110 },
+         { "lat": -34.9070891, "lon": -56.1997714 },
+         { "lat": -34.9070916, "lon": -56.1997604 },
+         { "lat": -34.9070960, "lon": -56.1997547 },
+         { "lat": -34.9071022, "lon": -56.1997505 },
+         { "lat": -34.9071078, "lon": -56.1997500 },
+         { "lat": -34.9071120, "lon": -56.1997497 },
+         { "lat": -34.9073850, "lon": -56.1997314 },
+         { "lat": -34.9073993, "lon": -56.1997357 },
+         { "lat": -34.9074111, "lon": -56.1997471 },
+         { "lat": -34.9074185, "lon": -56.1997582 },
+         { "lat": -34.9074224, "lon": -56.1997726 },
+         { "lat": -34.9074694, "lon": -56.2003986 },
+         { "lat": -34.9074689, "lon": -56.2004231 },
+         { "lat": -34.9074584, "lon": -56.2004495 },
+         { "lat": -34.9074444, "lon": -56.2004650 },
+         { "lat": -34.9074279, "lon": -56.2004723 },
+         { "lat": -34.9072000, "lon": -56.2005729 },
+         { "lat": -34.9071832, "lon": -56.2005733 },
+         { "lat": -34.9071656, "lon": -56.2005652 },
+         { "lat": -34.9071543, "lon": -56.2005518 },
+         { "lat": -34.9071447, "lon": -56.2005330 },
+         { "lat": -34.9071403, "lon": -56.2005159 },
+         { "lat": -34.9071334, "lon": -56.2003992 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 1190167449,
+      "role": "outer",
+      "geometry": [
+         { "lat": -34.9070982, "lon": -56.1999110 },
+         { "lat": -34.9071001, "lon": -56.1999108 },
+         { "lat": -34.9070962, "lon": -56.1998591 },
+         { "lat": -34.9071078, "lon": -56.1998578 },
+         { "lat": -34.9071070, "lon": -56.1998415 },
+         { "lat": -34.9071355, "lon": -56.1998384 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 179066657,
+      "role": "outer",
+      "geometry": [
+         { "lat": -34.9071355, "lon": -56.1998384 },
+         { "lat": -34.9072135, "lon": -56.1998298 },
+         { "lat": -34.9073912, "lon": -56.1998113 },
+         { "lat": -34.9073927, "lon": -56.1998265 },
+         { "lat": -34.9074053, "lon": -56.1998299 },
+         { "lat": -34.9074246, "lon": -56.2000915 },
+         { "lat": -34.9074280, "lon": -56.2001367 },
+         { "lat": -34.9074482, "lon": -56.2004099 },
+         { "lat": -34.9074363, "lon": -56.2004165 },
+         { "lat": -34.9074374, "lon": -56.2004332 },
+         { "lat": -34.9072806, "lon": -56.2005005 },
+         { "lat": -34.9072594, "lon": -56.2004506 },
+         { "lat": -34.9071776, "lon": -56.2004596 }
+      ]
+    }
+  ],
+  "tags": {
+    "area:highway": "pedestrian",
+    "highway": "pedestrian",
+    "lit": "yes",
+    "surface": "concrete:plates",
+    "type": "multipolygon"
+  }
+},
+{
+  "type": "relation",
+  "id": 16186440,
+  "bounds": {
+    "minlat": -34.9085175,
+    "minlon": -56.2023204,
+    "maxlat": -34.9075346,
+    "maxlon": -56.2012772
+  },
+  "members": [
+    {
+      "type": "way",
+      "ref": 1101635808,
+      "role": "inner",
+      "geometry": [
+         { "lat": -34.9076565, "lon": -56.2018336 },
+         { "lat": -34.9076330, "lon": -56.2017548 },
+         { "lat": -34.9076319, "lon": -56.2017326 },
+         { "lat": -34.9076358, "lon": -56.2017182 },
+         { "lat": -34.9076456, "lon": -56.2017045 },
+         { "lat": -34.9077250, "lon": -56.2016678 },
+         { "lat": -34.9077292, "lon": -56.2016830 },
+         { "lat": -34.9077180, "lon": -56.2016887 },
+         { "lat": -34.9076707, "lon": -56.2018279 },
+         { "lat": -34.9076565, "lon": -56.2018336 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 1196879990,
+      "role": "inner",
+      "geometry": [
+         { "lat": -34.9079843, "lon": -56.2015447 },
+         { "lat": -34.9077945, "lon": -56.2016336 },
+         { "lat": -34.9078416, "lon": -56.2017834 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 1190167432,
+      "role": "inner",
+      "geometry": [
+         { "lat": -34.9084056, "lon": -56.2015948 },
+         { "lat": -34.9083440, "lon": -56.2013756 },
+         { "lat": -34.9079843, "lon": -56.2015447 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 1196879991,
+      "role": "inner",
+      "geometry": [
+         { "lat": -34.9084403, "lon": -56.2017109 },
+         { "lat": -34.9084056, "lon": -56.2015948 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 1196879987,
+      "role": "inner",
+      "geometry": [
+         { "lat": -34.9084238, "lon": -56.2019717 },
+         { "lat": -34.9085057, "lon": -56.2019295 },
+         { "lat": -34.9084403, "lon": -56.2017109 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 1196879992,
+      "role": "inner",
+      "geometry": [
+         { "lat": -34.9083479, "lon": -56.2020133 },
+         { "lat": -34.9084238, "lon": -56.2019717 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 1196879993,
+      "role": "inner",
+      "geometry": [
+         { "lat": -34.9082560, "lon": -56.2020683 },
+         { "lat": -34.9083479, "lon": -56.2020133 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 1196879994,
+      "role": "inner",
+      "geometry": [
+         { "lat": -34.9081658, "lon": -56.2021208 },
+         { "lat": -34.9082560, "lon": -56.2020683 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 1196879995,
+      "role": "inner",
+      "geometry": [
+         { "lat": -34.9080699, "lon": -56.2021657 },
+         { "lat": -34.9081658, "lon": -56.2021208 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 1196879996,
+      "role": "inner",
+      "geometry": [
+         { "lat": -34.9080699, "lon": -56.2021657 },
+         { "lat": -34.9078968, "lon": -56.2022467 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 494661731,
+      "role": "inner",
+      "geometry": [
+         { "lat": -34.9077124, "lon": -56.2020495 },
+         { "lat": -34.9077902, "lon": -56.2022966 },
+         { "lat": -34.9078096, "lon": -56.2022875 },
+         { "lat": -34.9078968, "lon": -56.2022467 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 1196879989,
+      "role": "inner",
+      "geometry": [
+         { "lat": -34.9077124, "lon": -56.2020495 },
+         { "lat": -34.9076560, "lon": -56.2018703 },
+         { "lat": -34.9078416, "lon": -56.2017834 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 1196879998,
+      "role": "outer",
+      "geometry": [
+         { "lat": -34.9083322, "lon": -56.2013102 },
+         { "lat": -34.9085112, "lon": -56.2018979 },
+         { "lat": -34.9085175, "lon": -56.2019201 },
+         { "lat": -34.9085139, "lon": -56.2019358 },
+         { "lat": -34.9084994, "lon": -56.2019543 },
+         { "lat": -34.9078068, "lon": -56.2023157 },
+         { "lat": -34.9077914, "lon": -56.2023204 },
+         { "lat": -34.9077760, "lon": -56.2023170 },
+         { "lat": -34.9077105, "lon": -56.2022319 },
+         { "lat": -34.9075373, "lon": -56.2016679 },
+         { "lat": -34.9075346, "lon": -56.2016438 },
+         { "lat": -34.9075390, "lon": -56.2016237 },
+         { "lat": -34.9075555, "lon": -56.2016042 },
+         { "lat": -34.9075736, "lon": -56.2015895 },
+         { "lat": -34.9075984, "lon": -56.2015814 },
+         { "lat": -34.9076132, "lon": -56.2015814 },
+         { "lat": -34.9076187, "lon": -56.2016552 },
+         { "lat": -34.9082679, "lon": -56.2013558 },
+         { "lat": -34.9082714, "lon": -56.2013209 },
+         { "lat": -34.9082973, "lon": -56.2012817 },
+         { "lat": -34.9083057, "lon": -56.2012772 },
+         { "lat": -34.9083113, "lon": -56.2012782 },
+         { "lat": -34.9083185, "lon": -56.2012814 },
+         { "lat": -34.9083259, "lon": -56.2012901 },
+         { "lat": -34.9083322, "lon": -56.2013102 }
+      ]
+    }
+  ],
+  "tags": {
+    "area:highway": "pedestrian",
+    "highway": "pedestrian",
+    "lit": "yes",
+    "surface": "concrete:plates",
+    "type": "multipolygon"
+  }
+}
+
+  ]
+}

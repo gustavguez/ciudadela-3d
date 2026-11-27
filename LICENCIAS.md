@@ -1,0 +1,52 @@
+# Licencias
+
+## Código de este visor
+
+Sin licencia definida todavía (a decidir al publicar el repositorio).
+
+## Código de terceros incluido o adaptado
+
+- **Three.js 0.170** (`vendor/three/`): MIT, © 2010-2024 three.js authors.
+- **three-mesh-bvh 0.8.3** (`vendor/three-mesh-bvh/`): MIT, © 2018 Garrett Johnson (ver `vendor/three-mesh-bvh/LICENSE`).
+
+## Retratos de los personajes (`data/retratos/`)
+
+Reducciones en sepia de imágenes de Wikimedia Commons, todas de dominio público. Autor, fecha y enlace de
+cada una están en `js/personajes.js` (campo `retrato`) y se muestran en la ficha.
+- **Visor de Buenos Aires de 1867** (S33, https://github.com/mormonnegro/baires-interactivo): partes de `src/tinta.js` y `src/pagina.js` adaptadas en `js/tinta.js`; el estilo de los carteles en `css/style.css`. Licencia MIT:
+
+```
+MIT License
+
+Copyright (c) 2026 mormonnegro and contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+## Datos de terceros
+
+- **S34**, calles de la Intendencia de Montevideo (vía github.com/maxm/mvdgis): `fuentes/hoy/`, `data/hoy.json`.
+- **S35**, curvas de nivel (github.com/liber-dovat/mapa-topologico): `fuentes/relieve/`, `data/relieve.json`.
+- **S56**, edificios de OpenStreetMap, © colaboradores de OpenStreetMap, licencia ODbL 1.0 (https://www.openstreetmap.org/copyright): `data/fuentes/osm_edificios_2026-11-25.json`, `data/osm2026.json`. Se usan sólo para el año 2026 de la línea de tiempo.
+- Las fotos de `fotos/` llevan cada una su licencia en su `.json`.
+
+
+## Imágenes de época (fotos/epoca/, v51)
+
+51 fotografías y grabados de Montevideo (1857-1954) bajados de Wikimedia Commons, todos marcados como dominio público; la mayoría son digitalizaciones del Centro de Fotografía de Montevideo (CdF). La lista con el enlace de cada una está en `js/fotosEpoca.js` (campos `url` y `catalogo`). Fuente S72.
