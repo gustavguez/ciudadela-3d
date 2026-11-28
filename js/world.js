@@ -15,6 +15,7 @@ import { buildEdificiosCentro } from './edificiosCentro.js';
 import { buildPuerto2026, cajasPuerto, tierraPuerto } from './puerto2026.js';
 import { buildPlazaMatriz2026 } from './plazaMatriz2026.js';
 import { alturaEn } from './relieve.js';
+import { t as tr } from './i18n.js';   // (como `tr`: acá `t` es nombre de variable en muchas funciones)
 
 export function buildWorld(scene, extra = {}) {
   const W = {
@@ -458,7 +459,7 @@ export function buildWorld(scene, extra = {}) {
           W.interactables.push({ id: 'canon', obj: can, pos: cpos, radio: 3.5, etiqueta: () => 'Disparar cañonazo de cierre (apuntá mirando)', accion: () => { fireCannon(can, nOut, cal); return { toast: 'Al ponerse el sol, un cañonazo anunciaba el cierre de los portones (S10).' }; } });
         } else {
           // v0.9 (pedido de Gus): todos se pueden disparar. El tiro es un juego: no recrea ningún hecho.
-          W.interactables.push({ id: 'canon', obj: can, pos: new THREE.Vector3(p[0], yT + 1, p[1]), radio: 3.5, etiqueta: () => `Disparar cañón de a ${cal} (apuntá mirando)`, accion: () => { fireCannon(can, nOut, cal); return { toast: `Cañón de a ${cal} (libras de bala). La Ciudadela tenía 2 de 36, 4 de 12, 6 de 8 y 2 morteros (S41, c. 1806). El tiro es un juego, no un hecho histórico.` }; } });
+          W.interactables.push({ id: 'canon', obj: can, pos: new THREE.Vector3(p[0], yT + 1, p[1]), radio: 3.5, etiqueta: () => tr('Disparar cañón de a {cal} (apuntá mirando)', { cal }), accion: () => { fireCannon(can, nOut, cal); return { toast: tr('Cañón de a {cal} (libras de bala). La Ciudadela tenía 2 de 36, 4 de 12, 6 de 8 y 2 morteros (S41, c. 1806). El tiro es un juego, no un hecho histórico.', { cal }) }; } });
         }
       }
     }
@@ -927,7 +928,7 @@ export function buildWorld(scene, extra = {}) {
     let fin = road.findIndex((q, i) => i > 2 && !pointInPoly(q, land));
     if (fin > 0) road.length = Math.max(3, fin - 2);
     add(g, extrude(bandPolygon(road, 7), 0, 0.04, M.earth), { walk: true });
-    W.interactables.push({ id: L.id, pos: new THREE.Vector3(x, 1.5, z), radio: 6, etiqueta: () => (st.open ? 'Cerrar ' : 'Abrir ') + L.nombre, accion: () => { st.open = !st.open; return { toast: `${L.nombre}: ${st.open ? 'abierto' : 'cerrado'}.` }; } });
+    W.interactables.push({ id: L.id, pos: new THREE.Vector3(x, 1.5, z), radio: 6, etiqueta: () => tr(st.open ? 'Cerrar {n}' : 'Abrir {n}', { n: tr(L.nombre) }), accion: () => { st.open = !st.open; return { toast: `${tr(L.nombre)}: ${st.open ? tr('abierto') : tr('cerrado')}.` }; } });
   }
 
   function buildBovedas(g, L) {
@@ -1046,7 +1047,7 @@ export function buildWorld(scene, extra = {}) {
       addCross(G, -len * 0.2, hN + L.cupula * 0.35 + r + 1.3, 0);
     }
     G.updateMatrixWorld(true);
-    W.interactables.push({ id: L.id, pos: G.localToWorld(new THREE.Vector3(fx + 3, 1.5, 0)).clone(), radio: 8, etiqueta: () => 'Ver: ' + L.nombre, accion: () => ({ info: L }) });
+    W.interactables.push({ id: L.id, pos: G.localToWorld(new THREE.Vector3(fx + 3, 1.5, 0)).clone(), radio: 8, etiqueta: () => tr('Ver: {n}', { n: tr(L.nombre) }), accion: () => ({ info: L }) });
     if (L.id === 'matriz' || L.id === 'catedral_hoy') {
       const xa = CUADRICULA.xTransversal(3) + 5, xb2 = CUADRICULA.xTransversal(2) - 5;
       W.exclusion.push([xa, CUADRICULA.zLongitudinal(-1) + 5, xb2, CUADRICULA.zLongitudinal(0) - 5]);
@@ -1092,7 +1093,7 @@ export function buildWorld(scene, extra = {}) {
       // 1810: obra sin coronamiento (cornisa, pretil y frontón son de 1867-69, S21)
       addScaffold(g, x - w / 2 - 1.5, z, 3, d * 0.7, h + 2);
       addScaffold(g, x + 6, z - d / 2 - 1.5, w * 0.6, 3, h + 2);
-      W.interactables.push({ id: L.id, pos: new THREE.Vector3(x - w / 2 - 4, 1.5, z), radio: 10, etiqueta: () => 'Ver: ' + L.nombre, accion: () => ({ info: L }) });
+      W.interactables.push({ id: L.id, pos: new THREE.Vector3(x - w / 2 - 4, 1.5, z), radio: 10, etiqueta: () => tr('Ver: {n}', { n: tr(L.nombre) }), accion: () => ({ info: L }) });
       return;
     }
     if (L.hoy) { cabildoHoy(g, L, x, z, w, d, h, mat); return; }
@@ -1102,7 +1103,7 @@ export function buildWorld(scene, extra = {}) {
     frM.rotation.y = -Math.PI / 2; frM.position.set(x - w / 2 - 0.2, h, z); g.add(frM);
     const tw = new THREE.Mesh(new THREE.BoxGeometry(4, 5, 4), mat); tw.position.set(x - w / 2 + 4, h + 2.5, z); tw.castShadow = true; g.add(tw);
     const tc = new THREE.Mesh(new THREE.SphereGeometry(2.1, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), M.tile); tc.position.set(x - w / 2 + 4, h + 5, z); g.add(tc);
-    W.interactables.push({ id: L.id, pos: new THREE.Vector3(x - w / 2 - 3, 1.5, z), radio: 10, etiqueta: () => 'Ver: ' + L.nombre, accion: () => ({ info: L }) });
+    W.interactables.push({ id: L.id, pos: new THREE.Vector3(x - w / 2 - 3, 1.5, z), radio: 10, etiqueta: () => tr('Ver: {n}', { n: tr(L.nombre) }), accion: () => ({ info: L }) });
   }
 
   // Cabildo de hoy (S63, fotos S61): cornisa y pretil (1867-69) en todo el contorno, cuerpo central saliente
@@ -1131,7 +1132,7 @@ export function buildWorld(scene, extra = {}) {
       for (const y of [h / 2 + 0.42, h / 2 + 1.42]) { const q = new THREE.BoxGeometry(0.06, 0.06, largo); q.translate(xf - 2.0, y, z); bg.push(q); }
       for (let k = 0; k <= largo / 0.22; k++) { const q = new THREE.BoxGeometry(0.03, 1.0, 0.03); q.translate(xf - 2.0, h / 2 + 0.92, z - largo / 2 + k * 0.22); bg.push(q); }
       g.add(new THREE.Mesh(mergeGeometries(bg), hierro)); }
-    W.interactables.push({ id: L.id, pos: new THREE.Vector3(xf - 4, 1.5, z), radio: 10, etiqueta: () => 'Ver: ' + L.nombre, accion: () => ({ info: L }) });
+    W.interactables.push({ id: L.id, pos: new THREE.Vector3(xf - 4, 1.5, z), radio: 10, etiqueta: () => tr('Ver: {n}', { n: tr(L.nombre) }), accion: () => ({ info: L }) });
   }
 
   // Andamio de madera (postes, travesaños y tablones), para obras en curso hacia 1810
@@ -1177,7 +1178,7 @@ export function buildWorld(scene, extra = {}) {
     door.rotation.y = Math.PI; door.position.set(w / 4, 1.8, -d / 2 - 0.05); G.add(door);
     add(G, flat([[-w / 2 + t, -d / 2 + t], [w / 2 - t, -d / 2 + t], [w / 2 - t, d / 2 - t], [-w / 2 + t, d / 2 - t]], 0.05, M.earth), { walk: true });
     G.updateMatrixWorld(true);
-    W.interactables.push({ id: L.id, pos: G.localToWorld(new THREE.Vector3(w / 4, 1.5, -d / 2 - 4)).clone(), radio: 9, etiqueta: () => 'Ver: ' + L.nombre, accion: () => ({ info: L }) });
+    W.interactables.push({ id: L.id, pos: G.localToWorld(new THREE.Vector3(w / 4, 1.5, -d / 2 - 4)).clone(), radio: 9, etiqueta: () => tr('Ver: {n}', { n: tr(L.nombre) }), accion: () => ({ info: L }) });
   }
 
   // Galpón con techo a dos aguas (Casa de Comedias: "techo de tablillas", S25)
@@ -1191,7 +1192,7 @@ export function buildWorld(scene, extra = {}) {
     const roof = gableRoof(w, d, d * 0.3, 'x', shingle); roof.position.set(x, h, z); g.add(roof);
     const door = new THREE.Mesh(new THREE.PlaneGeometry(3, 3.8), M.woodDark);
     door.rotation.y = 0; door.position.set(x, 1.9, z + d / 2 + 0.05); g.add(door);
-    W.interactables.push({ id: L.id, pos: new THREE.Vector3(x, 1.5, z + d / 2 + 4), radio: 9, etiqueta: () => 'Ver: ' + L.nombre, accion: () => ({ info: L }) });
+    W.interactables.push({ id: L.id, pos: new THREE.Vector3(x, 1.5, z + d / 2 + 4), radio: 9, etiqueta: () => tr('Ver: {n}', { n: tr(L.nombre) }), accion: () => ({ info: L }) });
   }
 
   // =====================================================================

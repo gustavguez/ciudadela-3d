@@ -4,7 +4,8 @@ Reconstrucción 3D navegable de la Ciudadela y del Montevideo colonial amurallad
 primero es el **respeto por la historia**. Cada detalle cuenta: lo que se ve en pantalla es una afirmación sobre el
 pasado. Si algo no tiene fuente, se dice. Si algo está mal armado, se arregla antes de publicar.
 
-Todo se escribe en español rioplatense: código, comentarios, interfaz y documentación.
+Todo se escribe en español rioplatense: código, comentarios, interfaz y documentación. La versión en inglés se
+agrega aparte con un diccionario (ver «Idiomas» en la sección 3).
 
 ## 1. Rigor histórico: reglas que no se rompen
 
@@ -192,6 +193,28 @@ Gus revisa caminando con el celular y ve todo. Antes de publicar, recorrer de ce
   colonial de su puerta, con el nombre de hoy), llegar a la Plaza Matriz, al Cabildo y a la Ciudadela,
   disparar un cañón, abrir 10 puertas, tomar el bote y subir a un barco. Se juega en 1810.
 - **Fuentes de la Biblioteca Nacional:** `docs/referencias/BIBLIOTECA_NACIONAL.md` (S41 a S53).
+
+- **Idiomas (v54, Gus: «comienza a traducirlo a inglés, ojo con los nombres históricos, y poné en la bienvenida y en
+  la UI un switch a inglés»):** `js/i18n.js` y `js/i18n_en.js`. Se sigue escribiendo en español; en inglés, `t(texto)`
+  busca ese MISMO texto en el diccionario y, si no está, deja el español (si se corrige un dato en español, la
+  traducción vieja deja de calzar y no se muestra un dato viejo). Variables con `{n}`: `t('Encontraste a {n}.', { n })`.
+  - **No editar `js/i18n_en.js` a mano:** se agrega la traducción en `tools/i18n/ui_en.py` (interfaz) o
+    `tools/i18n/datos_en.py` (data.js, por `id.campo`) y se corre `python3 tools/i18n/construir.py`, que avisa lo
+    que quedó sin traducir de data.js. En el navegador, `window.__faltaTraducir` lista lo que se vio sin traducción.
+  - **Nombres históricos: no se traducen** los nombres propios de lugares, edificios, calles y personas
+    (Ciudadela, Cabildo, Plaza Matriz, Las Bóvedas, Calle de San Carlos, Fuerte de San José…); van en la lista
+    `NOMBRES` de ui_en.py. Los nombres que describen (Terreno de las murallas, Calles asfaltadas) sí se traducen.
+    En el texto en inglés se escribe «the Ciudadela» (no «the Citadel») y el título es «Walled Montevideo»: los dos
+    aprobados por Gus el 28/11/2026. «Calle San Pedro (today 25 de Mayo)». Las fuentes se citan
+    como están publicadas.
+  - Selector ES/EN arriba a la derecha de la cartela y «Español / English» arriba de la bienvenida. Cambiar
+    recarga la página con `?lang=en|es` (también se guarda en el navegador); desde la cartela se salta la bienvenida.
+    Sin elección, español. En `world.js` la función se importa como `tr` porque `t` es nombre de variable ahí.
+  - Traducido (v54): interfaz, bienvenida, «Fuentes y método», buscador, «dónde estás», línea de tiempo y sus
+    hitos, paseo, misiones, acciones al caminar, fichas de js/data.js (lugares, Ciudadela, Puerta) y de los 7
+    personajes. **Falta:** las fichas armadas en otros módulos (world.js: escalera, aljibe, capilla, murallas,
+    baterías; edificiosCentro.js; plaza2026.js; plazaMatriz2026.js; puerto2026.js; hoy2026.js), los pies de
+    js/fotosEpoca.js, las notas de `FUENTES` y el cuadro 3D de los personajes.
 
 ## 4. Publicar
 

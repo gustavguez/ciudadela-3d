@@ -314,3 +314,15 @@ body.con-tiempo #toast { top: calc(var(--g) + var(--st) + 120px); }
 #form-contacto input:focus, #form-contacto select:focus, #form-contacto textarea:focus { outline: 2px solid var(--tinta-suave); outline-offset: 1px; }
 #form-contacto button[disabled] { opacity: .6; cursor: default; }
 #contacto-estado { margin: 0; min-height: 1.2em; }
+
+/* v54: selector de idioma (js/i18n.js). En la cartela, arriba a la derecha; en la bienvenida, arriba del título. */
+.idioma { display: inline-flex; border: 1px solid #2a221b55; border-radius: 3px; overflow: hidden; font-family: var(--serif); }
+.idioma button { background: none; border: 0; padding: 3px 7px; font: inherit; font-size: 12px; letter-spacing: .06em; color: var(--tinta); cursor: pointer; opacity: .7; }
+.idioma button + button { border-left: 1px solid #2a221b55; }
+.idioma button:hover { opacity: 1; background: var(--papel-claro); }
+.idioma button.on { background: var(--tinta); color: var(--papel); opacity: 1; cursor: default; }
+#cartela > .idioma { position: absolute; top: 10px; right: 12px; background: var(--papel); }
+.idioma.completo { margin: 0 0 10px; }
+.idioma.completo button { font-size: 14px; padding: 4px 12px; letter-spacing: .02em; }
+@media (max-width: 640px) { #cartela > .idioma { top: 7px; right: 9px; } .idioma button { padding: 2px 6px; font-size: 11px; } }
+body.tactil[data-modo="caminar"] #cartela > .idioma { display: none; }
