@@ -15,6 +15,7 @@ import * as THREE from 'three';
 import { CUADRICULA, LUGARES, CIUDADELA, PUERTA, LINEA_DE_TIEMPO, PASEO } from './data.js';
 import { aLatLon } from './geo.js';
 import { dibujarHoy } from './plano.js';
+import { t } from './i18n.js';
 
 const $ = (s) => document.querySelector(s);
 const norm = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
@@ -64,7 +65,7 @@ export function crearInterfaz(app) {
   let acostada = false;
   function ponerPlano(on) {
     acostada = on; bPlano.classList.toggle('on', on);
-    bPlano.querySelector('.rot').textContent = on ? 'Levantar la ciudad' : 'Ver el plano';
+    bPlano.querySelector('.rot').textContent = on ? t('Levantar la ciudad') : t('Ver el plano');
     document.body.classList.toggle('plano', on);
     if (app.modo() !== 'aereo') app.setMode('aereo');
     animar(tinta.U.uAcostar, on ? 1 : 0, 1.6);
@@ -80,7 +81,7 @@ export function crearInterfaz(app) {
   for (const L of [CIUDADELA, PUERTA, ...LUGARES]) {
     const c = L === CIUDADELA ? [W.ciudadela.cx, 0] : L === PUERTA ? [0, 0] : centro(L);
     if (!c) continue;
-    entradas.push({ tipo: 'lugar', id: L.id, n: L.nombre, sub: L.fechas || '', c, texto: norm(L.nombre + ' ' + (L.otrosNombres || []).join(' ')) });
+    entradas.push({ tipo: 'lugar', id: L.id, n: t(L.nombre), sub: t(L.fechas || ''), c, texto: norm(L.nombre + ' ' + t(L.nombre) + ' ' + (L.otrosNombres || []).join(' ')) });
   }
   // v53: también los lugares que no están en LUGARES (Teatro Solís, Palacio Salvo, Catedral y Cabildo de hoy, puerto…):
   // todo grupo con nombre que tenga cartel en el mapa
@@ -88,7 +89,7 @@ export function crearInterfaz(app) {
     for (const l of app.labels) {
       if (l.kind !== 'lugar' || ya.has(l.grupo)) continue; ya.add(l.grupo);
       const g = W.groups[l.grupo], I = g?.userData.info; if (!I?.nombre) continue;
-      entradas.push({ tipo: 'lugar', id: l.grupo, n: I.nombre, sub: I.fechas || '', c: [l.o.position.x, l.o.position.z], texto: norm(I.nombre + ' ' + (I.otrosNombres || []).join(' ')) });
+      entradas.push({ tipo: 'lugar', id: l.grupo, n: t(I.nombre), sub: t(I.fechas || ''), c: [l.o.position.x, l.o.position.z], texto: norm(I.nombre + ' ' + t(I.nombre) + ' ' + (I.otrosNombres || []).join(' ')) });
     } }
   const calles = [];
   for (const t of CUADRICULA.transversales) {
@@ -101,20 +102,20 @@ export function crearInterfaz(app) {
   }
   for (const c of calles) {
     const p = c.eje === 'x' ? [c.v, c.sur ? 100 : -150] : [c.oeste ? -800 : -420, c.v];
-    entradas.push({ tipo: 'calle', n: `Calle ${c.n}`, sub: `hoy ${c.hoy}`, c: p, texto: norm(c.n + ' ' + c.hoy) });
+    entradas.push({ tipo: 'calle', n: `Calle ${c.n}`, sub: `${t('hoy')} ${c.hoy}`, c: p, texto: norm(c.n + ' ' + c.hoy) });
   }
   const calleDe = (q) => { const n = norm(q).replace(/^calle /, ''); return calles.find((c) => norm(c.n) === n || norm(c.hoy) === n) || calles.find((c) => norm(c.n).startsWith(n) || norm(c.hoy).startsWith(n)); };
   function buscar(q) {
     const n = norm(q); if (n.length < 2) return [];
     // «Sarandí y Treinta y Tres», «San Carlos esquina San Juan»
-    const partes = q.split(/\s+(?:y|esq\.?|esquina|e)\s+(?=[^y])/i);
+    const partes = q.split(/\s+(?:y|and|&|esq\.?|esquina|corner|e)\s+(?=[^y])/i);   // v54: también en inglés
     const res = [];
     if (partes.length >= 2) {
       for (let k = 1; k < partes.length; k++) {
         const a = calleDe(partes.slice(0, k).join(' y ')), b = calleDe(partes.slice(k).join(' y '));
         if (a && b && a.eje !== b.eje) {
           const x = a.eje === 'x' ? a.v : b.v, z = a.eje === 'z' ? a.v : b.v;
-          res.push({ tipo: 'esquina', n: `${a.n} y ${b.n}`, sub: `hoy ${a.hoy} y ${b.hoy}`, c: [x, z] }); break;
+          res.push({ tipo: 'esquina', n: t('{a} y {b}', { a: a.n, b: b.n }), sub: `${t('hoy')} ${t('{a} y {b}', { a: a.hoy, b: b.hoy })}`, c: [x, z] }); break;
         }
       }
     }
@@ -127,8 +128,8 @@ export function crearInterfaz(app) {
   const caja = $('#buscar'), lista = $('#resultados');
   let res = [], sel = 0;
   function pintarLista() {
-    lista.innerHTML = res.map((r, i) => `<li role="option" data-i="${i}" class="${i === sel ? 'sel' : ''}"><b>${esc(r.n)}</b><small>${esc(r.tipo === 'lugar' ? 'lugar' : r.tipo)} · ${esc(r.sub)}</small></li>`).join('')
-      || (caja.value.trim().length > 1 ? '<li class="vacio">No está en el modelo. Probá con una calle, una esquina («Sarandí y Ituzaingó») o un lugar.</li>' : '');
+    lista.innerHTML = res.map((r, i) => `<li role="option" data-i="${i}" class="${i === sel ? 'sel' : ''}"><b>${esc(r.n)}</b><small>${esc(t(r.tipo))} · ${esc(r.sub)}</small></li>`).join('')
+      || (caja.value.trim().length > 1 ? `<li class="vacio">${t('No está en el modelo. Probá con una calle, una esquina («Sarandí y Ituzaingó») o un lugar.')}</li>` : '');
     lista.hidden = !lista.innerHTML;
   }
   // v53: se llamaba `ir`, igual que la función del paseo más abajo; en el mismo ámbito ganaba la del paseo
@@ -163,10 +164,10 @@ export function crearInterfaz(app) {
   function dondeEstas() {
     const p = app.modo() === 'caminar' ? app.player.pos : map.target;
     const x = p.x, z = p.z;
-    if (Math.abs(x - W.ciudadela.cx) < CIUDADELA.ladoExterior / 2 && Math.abs(z) < CIUDADELA.ladoExterior / 2) return '<b>Dentro de la Ciudadela</b>';
+    if (Math.abs(x - W.ciudadela.cx) < CIUDADELA.ladoExterior / 2 && Math.abs(z) < CIUDADELA.ladoExterior / 2) return `<b>${t('Dentro de la Ciudadela')}</b>`;
     if (!app.dentro([x, z])) {
       const d = Math.hypot(x - W.ciudadela.cx, z);
-      return d < 260 ? 'Junto a la Ciudadela, fuera de la muralla' : 'Extramuros';
+      return d < 260 ? t('Junto a la Ciudadela, fuera de la muralla') : t('Extramuros');
     }
     // la calle más cercana y entre qué calles
     let mejor = null;
@@ -182,9 +183,9 @@ export function crearInterfaz(app) {
     const otras = calles.filter((c) => c.eje !== mejor.eje && c.sur === undefined && c.oeste === undefined).map((c) => ({ ...c, s: (c.eje === 'x' ? x : z) - c.v })).sort((a, b) => Math.abs(a.s) - Math.abs(b.s));
     const a = otras.find((c) => c.s >= 0), b = otras.find((c) => c.s < 0);
     const m = nombreEn(mejor);
-    if (mejor.d > 25) return `Dentro de la manzana, cerca de ${m.n} (hoy ${m.hoy})`;
-    const ent = a && b ? ` entre ${nombreEn(a).n} y ${nombreEn(b).n}` : '';
-    return `<b>Calle ${m.n}</b> <span>hoy ${m.hoy}</span>${ent ? `<i>${ent}</i>` : ''}`;
+    if (mejor.d > 25) return t('Dentro de la manzana, cerca de {n} (hoy {hoy})', { n: m.n, hoy: m.hoy });
+    const ent = a && b ? ' ' + t('entre {a} y {b}', { a: nombreEn(a).n, b: nombreEn(b).n }) : '';
+    return `<b>Calle ${m.n}</b> <span>${t('hoy')} ${m.hoy}</span>${ent ? `<i>${ent}</i>` : ''}`;
   }
   app.animators.push(() => {
     if ((app.cuadro = (app.cuadro || 0) + 1) % 15) return;
@@ -200,7 +201,7 @@ export function crearInterfaz(app) {
   let ultimoX = -1;
   $('#tiempo-marcas').innerHTML = LT.hitos.map((h) => {
     const x = ((h.anio - LT.desde) / (LT.hasta - LT.desde)) * 100, ve = x - ultimoX > 9 || h.anio === LT.inicial; if (ve) ultimoX = x;
-    return `<button data-a="${h.anio}" class="${ve ? '' : 'sin'}" style="left:${x}%" title="${h.anio}: ${esc(h.texto)}" aria-label="${h.anio}">${h.anio}</button>`;
+    return `<button data-a="${h.anio}" class="${ve ? '' : 'sin'}" style="left:${x}%" title="${h.anio}: ${esc(t(h.texto))}" aria-label="${h.anio}">${h.anio}</button>`;
   }).join('');
   $('#tiempo-marcas').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { rango.value = b.dataset.a; ponerAnio(+b.dataset.a, true); } });
   function ponerAnio(a, contar = false) {
@@ -211,25 +212,25 @@ export function crearInterfaz(app) {
       // anios: [desde, hasta] o una lista de tramos [[desde, hasta], …] (la Puerta se fue y volvió)
       const tramos = Array.isArray(an[0]) ? an : [an];
       const esta = tramos.some((t) => (t[0] == null || a >= t[0]) && (t[1] == null || a < t[1]));
-      g.visible = esta; if (!esta) fuera.push(g.userData.info.nombre);
+      g.visible = esta; if (!esta) fuera.push(t(g.userData.info.nombre));
     }
     for (const l of app.labels) if (l.grupo) l.oculto = !W.groups[l.grupo].visible;
     const h = [...LT.hitos].reverse().find((h) => h.anio <= a);
     // v0.13 (Gus: «en años lo que dice ocultarlo, poner un ver eventos y abre en otro popup»): en el panel queda
     // sólo una línea; el hito entero, la lista de hitos y lo que no estaba se leen en la ventana de «Ver eventos»
-    pie.innerHTML = h ? `<b>${h.anio}</b> ${esc(h.texto)}` : '';
-    pie.title = h ? `${h.anio}: ${h.texto}` : '';
+    pie.innerHTML = h ? `<b>${h.anio}</b> ${esc(t(h.texto))}` : '';
+    pie.title = h ? `${h.anio}: ${t(h.texto)}` : '';
     estadoAnio = { a, h, fuera };
-    if (contar && fuera.length) toast(`${a}: ${fuera.length} ${fuera.length === 1 ? 'lugar no estaba' : 'lugares no estaban'}.`);
+    if (contar && fuera.length) toast(`${a}: ${fuera.length} ${fuera.length === 1 ? t('lugar no estaba') : t('lugares no estaban')}.`);
     app.alCambiarAnio?.(a);
     pedirDibujo();
   }
   let estadoAnio = null;
   function verEventos() {
     const { a, h, fuera } = estadoAnio;
-    $('#modal-cuerpo').innerHTML = `<h2>${a}</h2>${h ? `<p><b>${h.anio}.</b> ${esc(h.texto)}</p>` : ''}`
-      + (fuera.length ? `<h3>${a < LT.inicial ? 'Todavía no estaban' : 'No estaban (todavía o ya no)'}</h3><p>${esc(fuera.join(', '))}.</p>` : '')
-      + `<h3>Los hitos</h3><ul class="hitos">${LT.hitos.map((x) => `<li><button type="button" data-a="${x.anio}" class="${x === h ? 'actual' : ''}"><b>${x.anio}</b> ${esc(x.texto)}</button></li>`).join('')}</ul>`;
+    $('#modal-cuerpo').innerHTML = `<h2>${a}</h2>${h ? `<p><b>${h.anio}.</b> ${esc(t(h.texto))}</p>` : ''}`
+      + (fuera.length ? `<h3>${a < LT.inicial ? t('Todavía no estaban') : t('No estaban (todavía o ya no)')}</h3><p>${esc(fuera.join(', '))}.</p>` : '')
+      + `<h3>${t('Los hitos')}</h3><ul class="hitos">${LT.hitos.map((x) => `<li><button type="button" data-a="${x.anio}" class="${x === h ? 'actual' : ''}"><b>${x.anio}</b> ${esc(t(x.texto))}</button></li>`).join('')}</ul>`;
     $('#modal').classList.add('abierto');
   }
   $('#ver-eventos').onclick = verEventos;
@@ -241,7 +242,7 @@ export function crearInterfaz(app) {
   app.irAlAnio = (a) => {
     a = Math.max(LT.desde, Math.min(LT.hasta, a));
     if (!document.body.classList.contains('con-tiempo')) { document.body.classList.add('con-tiempo'); $('#btn-tiempo').classList.add('on'); }
-    rango.value = a; ponerAnio(a); toast(`La línea de tiempo pasa a ${a}, cuando ese lugar ya existía.`);
+    rango.value = a; ponerAnio(a); toast(t('La línea de tiempo pasa a {a}, cuando ese lugar ya existía.', { a }));
   };
   $('#btn-tiempo').onclick = () => { const on = document.body.classList.toggle('con-tiempo'); $('#btn-tiempo').classList.toggle('on', on); if (!on) { rango.value = LT.inicial; ponerAnio(LT.inicial); } };
 
@@ -266,12 +267,12 @@ export function crearInterfaz(app) {
   }
   function mostrar() {
     const P = paradas[PZ.i], L = porId[P.id];
-    const nombre = P.nombre || L?.nombre || 'Montevideo';
-    const texto = P.texto || recorte(L?.descripcion);
+    const nombre = t(P.nombre || L?.nombre || 'Montevideo');
+    const texto = P.texto ? t(P.texto) : recorte(t(L?.descripcion));
     const visible = !L || W.groups[L.id]?.visible !== false;
-    panel.innerHTML = `<p class="ronda">Parada ${PZ.i + 1} de ${paradas.length}${L?.fechas ? ' · ' + esc(L.fechas.split(/[.;]/)[0]) : ''}</p>
-      <h3>${esc(nombre)}</h3><p class="texto">${esc(texto)}${visible ? '' : ' <i>(No existía en el año elegido en la línea de tiempo.)</i>'}</p>
-      <div class="ctl"><button id="pz-ant" aria-label="Parada anterior" title="Anterior">‹</button><button id="pz-pausa" aria-label="${PZ.pausa ? 'Seguir' : 'Pausa'}">${PZ.pausa ? '▶ Seguir' : '❚❚ Pausa'}</button><button id="pz-sig" aria-label="Parada siguiente" title="Siguiente">›</button>${L ? '<button id="pz-ficha">Ficha</button>' : ''}<button id="pz-salir">Bajar</button></div>
+    panel.innerHTML = `<p class="ronda">${t('Parada {i} de {n}', { i: PZ.i + 1, n: paradas.length })}${L?.fechas ? ' · ' + esc(t(L.fechas).split(/[.;]/)[0]) : ''}</p>
+      <h3>${esc(nombre)}</h3><p class="texto">${esc(texto)}${visible ? '' : ` <i>${t('(No existía en el año elegido en la línea de tiempo.)')}</i>`}</p>
+      <div class="ctl"><button id="pz-ant" aria-label="${t('Parada anterior')}" title="${t('Anterior')}">‹</button><button id="pz-pausa" aria-label="${PZ.pausa ? t('Seguir') : t('Pausa')}">${PZ.pausa ? '▶ ' + t('Seguir') : '❚❚ ' + t('Pausa')}</button><button id="pz-sig" aria-label="${t('Parada siguiente')}" title="${t('Siguiente')}">›</button>${L ? `<button id="pz-ficha">${t('Ficha')}</button>` : ''}<button id="pz-salir">${t('Bajar')}</button></div>
       <div class="barra"><i style="width:${PZ.fase === 'vuelta' ? Math.round(100 * PZ.t / DEMORA) : 0}%"></i></div>`;
     $('#pz-ant').onclick = () => ir(PZ.i - 1);
     $('#pz-sig').onclick = () => ir(PZ.i + 1);

@@ -13,6 +13,11 @@ import { LUGARES } from './data.js';
 import { FOTOS_EPOCA } from './fotosEpoca.js';
 import { computeBoundsTree, acceleratedRaycast } from '../vendor/three-mesh-bvh/index.module.js';
 import { META, GEO, CERTEZA, FUENTES, CUADRICULA, COSTA, MURALLAS, CIUDADELA } from './data.js';
+import { t, traducirDOM, selectorIdioma, saltarBienvenidaUnaVez, EN_INGLES } from './i18n.js';
+
+// v54: idiomas (js/i18n.js). Lo escrito en index.html se traduce antes de armar nada.
+traducirDOM();
+document.querySelector('#cartela').insertAdjacentHTML('beforeend', selectorIdioma());
 
 const $ = (s) => document.querySelector(s);
 const isTouch = matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
@@ -58,7 +63,7 @@ const grabado = crearPagina(renderer);
 
 // ---------------------------------------------------------------- MUNDO
 // Carga por etapas (idea de S33): cada paso pesado deja que la página se pinte y avise qué está haciendo.
-const avisar = async (txt) => { $('#cargando').innerHTML = `<div class="cargando-caja"><b>Montevideo amurallado</b><span>${txt}</span><i></i></div>`; await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0))); };
+const avisar = async (txt) => { $('#cargando').innerHTML = `<div class="cargando-caja"><b>${t('Montevideo amurallado')}</b><span>${t(txt)}</span><i></i></div>`; await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0))); };
 await avisar('Leyendo el relieve…');
 await cargarRelieve();
 await avisar('Levantando la ciudad…');
@@ -122,7 +127,7 @@ for (const [id, g] of Object.entries(W.groups)) {
   const c = bb.getCenter(new THREE.Vector3());
   const div = document.createElement('button');
   div.className = 'label lugar c-' + (info.certeza || g.userData.certeza);
-  div.innerHTML = `<i class="c" style="background:${(CERTEZA[info.certeza || g.userData.certeza] || CERTEZA.conjetural).color}"></i>${info.nombre}`;
+  div.innerHTML = `<i class="c" style="background:${(CERTEZA[info.certeza || g.userData.certeza] || CERTEZA.conjetural).color}"></i>${t(info.nombre)}`;
   // MapControls captura el puntero en pointerdown y el 'click' nunca llega a la etiqueta:
   // se corta la propagación para que el control no arranque y el click sí dispare.
   div.addEventListener('pointerdown', (e) => e.stopPropagation());
@@ -151,9 +156,9 @@ for (const [id, g] of Object.entries(W.groups)) {
   for (const b of CIUDADELA.baluartes) {
     const div = document.createElement('div');
     div.className = 'label lugar c-aproximado';
-    div.textContent = b.nombre.replace('Baluarte de ', '');
+    div.textContent = b.nombre.replace('Baluarte de ', '');   // (nombre propio: no se traduce)
     div.addEventListener('pointerdown', (e) => e.stopPropagation());
-    div.addEventListener('click', (e) => { e.stopPropagation(); showInfo({ ...CIUDADELA, nombre: b.nombre, descripcion: CIUDADELA.notaBaluartes, certeza: 'aproximado', fuentes: ['S9', 'S13', 'S31'] }); });
+    div.addEventListener('click', (e) => { e.stopPropagation(); showInfo({ ...CIUDADELA, nombre: b.nombre, descripcion: CIUDADELA.notaBaluartes, notasMedidas: null, notaBaluartes: null, certeza: 'aproximado', fuentes: ['S9', 'S13', 'S31'] }); });
     const o = new CSS2DObject(div); o.position.set(cx + off[b.esquina][0], 12 + alturaEn(cx + off[b.esquina][0], off[b.esquina][1]), off[b.esquina][1]);
     scene.add(o); labels.push({ o, kind: 'calle', grupo: 'ciudadela' });  // se van con la Ciudadela en la línea de tiempo
   }
@@ -172,7 +177,7 @@ function addStreetLabel(s, x, z, vertical) {
   if (!inPoly([x, z], W.intramuros)) return;
   const div = document.createElement('div');
   div.className = 'label calle' + (vertical ? ' v' : '');
-  div.innerHTML = `${s.nombre}${s.actual ? `<small>hoy ${s.actual}${s.certezaActual !== 'documentado' ? '?' : ''}</small>` : ''}`;
+  div.innerHTML = `${s.nombre}${s.actual ? `<small>${t('hoy')} ${s.actual}${s.certezaActual !== 'documentado' ? '?' : ''}</small>` : ''}`;
   const o = new CSS2DObject(div); o.position.set(x, 1 + alturaEn(x, z), z); scene.add(o);
   labels.push({ o, kind: 'calle' });
 }
@@ -206,8 +211,8 @@ const player = { pos: new THREE.Vector3(-70, 0, 0), yaw: -Math.PI / 2, pitch: 0.
 const keys = {};
 
 // ---------------------------------------------------------------- UI
-$('#titulo strong').textContent = META.titulo;
-$('#subtitulo').textContent = META.subtitulo;
+$('#titulo strong').textContent = t(META.titulo);
+$('#subtitulo').textContent = t(META.subtitulo);
 $('#btn-aereo').onclick = () => setMode('aereo');
 $('#btn-caminar').onclick = () => startWalk();
 $('#btn-certeza').onclick = () => toggleCerteza();
@@ -238,7 +243,7 @@ const RECORRIDOS = [
   { n: 'Fuerte de San José', p: [-1110, 70, -230], t: [-1180, 0, -318] },
 ];
 const sel = $('#recorridos');
-RECORRIDOS.forEach((r, i) => { const o = document.createElement('option'); o.value = i; o.textContent = r.n; sel.appendChild(o); });
+RECORRIDOS.forEach((r, i) => { const o = document.createElement('option'); o.value = i; o.textContent = t(r.n); sel.appendChild(o); });
 sel.onchange = () => { if (sel.value === '') return; const r = RECORRIDOS[+sel.value]; setMode('aereo'); flyTo(r.p, r.t); sel.value = ''; };
 
 let fly = null;
@@ -267,17 +272,17 @@ function flyTo(p, t, dur = 1.8) {
 }
 
 function toast(msg) {
-  const el = $('#toast'); el.textContent = msg; el.classList.add('visible');
+  const el = $('#toast'); el.textContent = t(msg); el.classList.add('visible');
   clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove('visible'), 3800);
 }
 
 function fuentesHTML(ids = []) {
-  if (!ids.length) return '<p class="tenue">Sin fuente directa.</p>';
+  if (!ids.length) return `<p class="tenue">${t('Sin fuente directa.')}</p>`;
   return '<ul class="fuentes">' + ids.map((id) => {
     const f = FUENTES[id]; if (!f) return '';
-    const link = f.url ? `<a href="${f.url}" target="_blank" rel="noopener">enlace</a>` : '';
-    const arch = f.archivo ? `<a href="${f.archivo}" target="_blank">archivo</a>` : '';
-    return `<li><b>${id}</b> ${f.titulo}${f.autor ? ' — ' + f.autor : ''} ${[link, arch].filter(Boolean).join(' · ')}${f.nota ? `<br><span class="tenue">${f.nota}</span>` : ''}</li>`;
+    const link = f.url ? `<a href="${f.url}" target="_blank" rel="noopener">${t('enlace')}</a>` : '';
+    const arch = f.archivo ? `<a href="${f.archivo}" target="_blank">${t('archivo')}</a>` : '';
+    return `<li><b>${id}</b> ${f.titulo}${f.autor ? ' — ' + f.autor : ''} ${[link, arch].filter(Boolean).join(' · ')}${f.nota ? `<br><span class="tenue">${t(f.nota)}</span>` : ''}</li>`;
   }).join('') + '</ul>';
 }
 
@@ -297,39 +302,41 @@ function fotoDelAnio(fotos, a) {
   }
   return mejor;
 }
-const creditoFoto = (f) => [f.autor, f.fecha].filter(Boolean).join(', ') + (f.licencia ? ' · ' + (f.url ? `<a href="${f.url}" target="_blank" rel="noopener">${f.licencia}</a>` : f.licencia) : '') + (f.catalogo ? ` · <a href="${f.catalogo}" target="_blank" rel="noopener">ficha del CdF</a>` : '');
-function figuraEpoca(f, a) {
-  const titulo = f.anio != null
-    ? (Math.abs(f.anio - a) <= 3 ? `Así se veía (${f.fecha})` : `La imagen más cercana a ${a} es de ${f.fecha}`)
-    : `Fecha incierta: ${f.fecha}`;
-  return `<figure class="foto epoca"><p class="epoca-titulo">${titulo}</p><a href="${f.archivo}" target="_blank" rel="noopener"><img src="${f.archivo}" alt="${f.pie}"></a><figcaption>${f.pie} <span>${creditoFoto(f)}</span></figcaption></figure>`;
+const creditoFoto = (f) => [f.autor, f.fecha].filter(Boolean).join(', ') + (f.licencia ? ' · ' + (f.url ? `<a href="${f.url}" target="_blank" rel="noopener">${t(f.licencia)}</a>` : t(f.licencia)) : '') + (f.catalogo ? ` · <a href="${f.catalogo}" target="_blank" rel="noopener">${t('ficha del CdF')}</a>` : '');
+function figuraEpoca(f, a, soloFecha = false) {
+  const fecha = t(f.fecha);
+  const titulo = soloFecha ? fecha : f.anio != null
+    ? (Math.abs(f.anio - a) <= 3 ? t('Así se veía ({f})', { f: fecha }) : t('La imagen más cercana a {a} es de {f}', { a, f: fecha }))
+    : t('Fecha incierta: {f}', { f: fecha });
+  const pie = t(f.pie);
+  return `<figure class="foto epoca"><p class="epoca-titulo">${titulo}</p><a href="${f.archivo}" target="_blank" rel="noopener"><img src="${f.archivo}" alt="${pie}"></a><figcaption>${pie} <span>${creditoFoto(f)}</span></figcaption></figure>`;
 }
 function galeriaEpoca(fotos, actual) {
   const otras = fotos.filter((f) => f !== actual);
   if (!otras.length) return '';
-  return `<h3>Otras imágenes</h3><div class="galeria">${otras.map((f) => `<button type="button" data-foto="${f.archivo}" title="${f.fecha}: ${f.pie}"><img src="${f.archivo}" alt="" loading="lazy"><span>${f.anio ?? (f.rango ? 's. f.' : 's. f.')}</span></button>`).join('')}</div>`;
+  return `<h3>${t('Otras imágenes')}</h3><div class="galeria">${otras.map((f) => `<button type="button" data-foto="${f.archivo}" title="${t(f.fecha)}: ${t(f.pie)}"><img src="${f.archivo}" alt="" loading="lazy"><span>${f.anio ?? t('s. f.')}</span></button>`).join('')}</div>`;
 }
 
 function showInfo(info) {
   const c = CERTEZA[info.certeza] || CERTEZA.conjetural;
   const fe = FOTOS_EPOCA[idDeInfo(info)] || [];
   const fa = fotoDelAnio(fe, anioVista);
-  const extra = [info.notasMedidas, info.nota, info.notaBaluartes].filter(Boolean).map((t) => `<p class="nota">${t}</p>`).join('');
+  const extra = [info.notasMedidas, info.nota, info.notaBaluartes].filter(Boolean).map((x) => `<p class="nota">${t(x)}</p>`).join('');
   $('#info-cuerpo').innerHTML = `
-    <h2>${info.nombre}</h2>
-    <span class="badge" style="--c:${c.color}">${c.etiqueta}</span>
-    ${info.fechas ? `<p class="fechas">${info.fechas}</p>` : ''}
+    <h2>${t(info.nombre)}</h2>
+    <span class="badge" style="--c:${c.color}">${t(c.etiqueta)}</span>
+    ${info.fechas ? `<p class="fechas">${t(info.fechas)}</p>` : ''}
     ${fa ? figuraEpoca(fa, anioVista) : ''}
-    <p>${info.descripcion || ''}</p>
-    ${(info.fotos || []).map((f) => `<figure class="foto"><a href="${f.archivo}" target="_blank" rel="noopener"><img src="${f.archivo}" alt="${f.pie || info.nombre}" loading="lazy"></a><figcaption>${f.pie || ''}${f.autor || f.fecha ? ` <span>${[f.autor, f.fecha].filter(Boolean).join(', ')}</span>` : ''}${f.licencia ? ` · ${f.url ? `<a href="${f.url}" target="_blank" rel="noopener">${f.licencia}</a>` : f.licencia}` : ''}</figcaption></figure>`).join('')}
+    <p>${t(info.descripcion || '')}</p>
+    ${(info.fotos || []).map((f) => `<figure class="foto"><a href="${f.archivo}" target="_blank" rel="noopener"><img src="${f.archivo}" alt="${t(f.pie || info.nombre)}" loading="lazy"></a><figcaption>${t(f.pie || '')}${f.autor || f.fecha ? ` <span>${[f.autor, f.fecha].filter(Boolean).join(', ')}</span>` : ''}${f.licencia ? ` · ${f.url ? `<a href="${f.url}" target="_blank" rel="noopener">${f.licencia}</a>` : f.licencia}` : ''}</figcaption></figure>`).join('')}
     ${extra}
     ${galeriaEpoca(fe, fa)}
-    <h3>Fuentes</h3>${fuentesHTML(info.fuentes)}${fe.length ? '<p class="tenue">Imágenes de época: dominio público, en Wikimedia Commons; la mayoría digitalizadas por el Centro de Fotografía de Montevideo.</p>' : ''}`;
+    <h3>${t('Fuentes')}</h3>${fuentesHTML(info.fuentes)}${fe.length ? `<p class="tenue">${t('Imágenes de época: dominio público, en Wikimedia Commons; la mayoría digitalizadas por el Centro de Fotografía de Montevideo.')}</p>` : ''}`;
   $('#info-cuerpo').querySelector('.galeria')?.addEventListener('click', (e) => {
     const b = e.target.closest('button[data-foto]'); if (!b) return;
     const f = fe.find((x) => x.archivo === b.dataset.foto);
     const fig = $('#info-cuerpo').querySelector('.foto.epoca');
-    const nueva = document.createElement('div'); nueva.innerHTML = figuraEpoca(f, f.anio ?? anioVista).replace(/La imagen más cercana a \d+ es de [^<]*|Así se veía \([^)]*\)/, f.fecha);
+    const nueva = document.createElement('div'); nueva.innerHTML = figuraEpoca(f, f.anio ?? anioVista, true);
     if (fig) fig.replaceWith(nueva.firstElementChild); else $('#info-cuerpo .fechas, #info-cuerpo .badge')?.after(nueva.firstElementChild);
     $('#info-cuerpo').scrollTop = 0;
   });
@@ -340,18 +347,20 @@ function showInfo(info) {
 
 // v0.14 (Gus: «al abrir un popup con la info mía, la web y un mail para contactarme si tienen más información»).
 // Se muestra cada vez que se abre el mapa y queda al final de «Fuentes y método».
-const AUTOR_HTML = `
+// (cada párrafo pasa por t(): la traducción está en js/i18n_en.js)
+const AUTOR_HTML = () => `
     <div class="autor">
       <img src="fotos/autor.jpg" alt="Gustavo Rodríguez" width="120" height="120">
       <div>
-        <p>Soy <b>Gustavo Rodríguez</b>, Gus. Hace más de 17 años que desarrollo software y me sigue gustando lo mismo: entender cómo funcionan las cosas y contarlo. Ciudadela 3D nació de esa curiosidad, aplicada a la ciudad donde vivo.</p>
+        <p>${t('Soy <b>Gustavo Rodríguez</b>, Gus. Hace más de 17 años que desarrollo software y me sigue gustando lo mismo: entender cómo funcionan las cosas y contarlo. Ciudadela 3D nació de esa curiosidad, aplicada a la ciudad donde vivo.')}</p>
       </div>
     </div>
-    <p>Es un proyecto personal, no un trabajo académico. No soy historiador: armé esta reconstrucción de Montevideo hacia 1810 con planos, catastros y fuentes libres, y por eso cada pieza dice de dónde sale y qué tan segura es. Lo que no tiene fuente está marcado como supuesto.</p>
-    <p>Si encontrás un error, tenés un plano, fotos o un dato que me falta, escribime desde el formulario. Más sobre mí y otros proyectos en <a href="https://gustavguez.com" target="_blank" rel="noopener">gustavguez.com</a>.</p>
-    <p class="autor-links"><button type="button" class="boton" data-contacto>Escribime</button> <a class="boton" href="https://gustavguez.com" target="_blank" rel="noopener">gustavguez.com</a></p>`;
+    <p>${t('Es un proyecto personal, no un trabajo académico. No soy historiador: armé esta reconstrucción de Montevideo hacia 1810 con planos, catastros y fuentes libres, y por eso cada pieza dice de dónde sale y qué tan segura es. Lo que no tiene fuente está marcado como supuesto.')}</p>
+    <p>${t('Si encontrás un error, tenés un plano, fotos o un dato que me falta, escribime desde el formulario. Más sobre mí y otros proyectos en <a href="https://gustavguez.com" target="_blank" rel="noopener">gustavguez.com</a>.')}</p>
+    <p class="autor-links"><button type="button" class="boton" data-contacto>${t('Escribime')}</button> <a class="boton" href="https://gustavguez.com" target="_blank" rel="noopener">gustavguez.com</a></p>`;
 function showBienvenida() {
-  $('#modal-cuerpo').innerHTML = `<h2>Montevideo amurallado</h2>${AUTOR_HTML}<p class="credito">El dibujo a tinta, la línea de tiempo y buena parte del método vienen del <a href="https://baires.mormon.garden" target="_blank" rel="noopener">visor de Buenos Aires de 1867</a> de @mormonnegro (<a href="https://github.com/mormonnegro/baires-interactivo" target="_blank" rel="noopener">código MIT</a>).</p><div class="empezar-pie"><button type="button" id="empezar" class="boton lleno">Entrar al mapa</button></div>`;   // v52: fijo al pie (Gus: en el celular no se veía)
+  // v54: el selector de idioma va arriba de todo (Gus: «en la bienvenida y en la UI un switch a inglés»)
+  $('#modal-cuerpo').innerHTML = `${selectorIdioma({ completo: true, enBienvenida: true })}<h2>${t('Montevideo amurallado')}</h2>${AUTOR_HTML()}<p class="credito">${t('El dibujo a tinta, la línea de tiempo y buena parte del método vienen del <a href="https://baires.mormon.garden" target="_blank" rel="noopener">visor de Buenos Aires de 1867</a> de @mormonnegro (<a href="https://github.com/mormonnegro/baires-interactivo" target="_blank" rel="noopener">código MIT</a>).')}</p><div class="empezar-pie"><button type="button" id="empezar" class="boton lleno">${t('Entrar al mapa')}</button></div>`;   // v52: fijo al pie (Gus: en el celular no se veía)
   $('#modal').classList.add('abierto', 'bienvenida');
   // v47-49 (Gus): al entrar, la cámara gira y se acerca hasta quedar de frente a la Puerta de la Ciudadela
   $('#empezar').onclick = () => { $('#modal').classList.remove('abierto', 'bienvenida'); if (mode === 'aereo') irAPuerta(); };
@@ -362,22 +371,22 @@ function showBienvenida() {
 function showContacto() {
   const donde = $('#donde')?.textContent.trim();
   $('#modal-cuerpo').innerHTML = `
-    <h2>Escribime</h2>
-    <p>Contame si algo está mal o no anda, qué te gustaría que tenga, o mandame fotos de un lugar. Me llega directo.</p>
+    <h2>${t('Escribime')}</h2>
+    <p>${t('Contame si algo está mal o no anda, qué te gustaría que tenga, o mandame fotos de un lugar. Me llega directo.')}</p>
     <form id="form-contacto" name="contacto" method="POST" data-netlify="true" netlify-honeypot="bot-field">
       <input type="hidden" name="form-name" value="contacto">
-      <input type="hidden" name="contexto" value="${`Año ${anioVista}${donde ? `. ${donde}` : ''}`.replace(/[&"<>]/g, (c) => `&#${c.charCodeAt(0)};`)}">
-      <p hidden><label>No completar: <input name="bot-field"></label></p>
-      <label>Tipo<select name="tipo" required>
-        <option value="">Elegí uno…</option>
-        <option value="Reclamo">Reclamo o pedido de cambio</option>
-        <option value="Mejora">Mejora o aporte (fotos, datos de un lugar)</option>
-        <option value="Bug">Bug: algo no anda</option>
+      <input type="hidden" name="contexto" value="${`${t('Año')} ${anioVista}${donde ? `. ${donde}` : ''}`.replace(/[&"<>]/g, (c) => `&#${c.charCodeAt(0)};`)}">
+      <p hidden><label>${t('No completar:')} <input name="bot-field"></label></p>
+      <label>${t('Tipo')}<select name="tipo" required>
+        <option value="">${t('Elegí uno…')}</option>
+        <option value="Reclamo">${t('Reclamo o pedido de cambio')}</option>
+        <option value="Mejora">${t('Mejora o aporte (fotos, datos de un lugar)')}</option>
+        <option value="Bug">${t('Bug: algo no anda')}</option>
       </select></label>
-      <label>Tu mail<input type="email" name="email" required autocomplete="email" placeholder="para poder responderte"></label>
-      <label>Link a fotos <small>(opcional: carpeta de Google Drive o OneDrive)</small><input type="url" name="fotos" inputmode="url" placeholder="https://"></label>
-      <label>Mensaje<textarea name="mensaje" rows="5" required placeholder="Qué lugar, qué ves mal o qué sugerís"></textarea></label>
-      <button type="submit" class="boton lleno">Enviar</button>
+      <label>${t('Tu mail')}<input type="email" name="email" required autocomplete="email" placeholder="${t('para poder responderte')}"></label>
+      <label>${t('Link a fotos')} <small>${t('(opcional: carpeta de Google Drive o OneDrive)')}</small><input type="url" name="fotos" inputmode="url" placeholder="https://"></label>
+      <label>${t('Mensaje')}<textarea name="mensaje" rows="5" required placeholder="${t('Qué lugar, qué ves mal o qué sugerís')}"></textarea></label>
+      <button type="submit" class="boton lleno">${t('Enviar')}</button>
       <p class="tenue" id="contacto-estado" aria-live="polite"></p>
     </form>`;
   const f = $('#form-contacto');
@@ -385,13 +394,13 @@ function showContacto() {
   f.addEventListener('submit', async (e) => {
     e.preventDefault();
     const estado = $('#contacto-estado'), btn = f.querySelector('button[type="submit"]');
-    btn.disabled = true; estado.textContent = 'Enviando…';
+    btn.disabled = true; estado.textContent = t('Enviando…');
     try {
       const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(f)).toString() });
       if (!r.ok) throw new Error(r.status);
-      $('#modal-cuerpo').innerHTML = '<h2>¡Gracias!</h2><p>Me llegó tu mensaje. Si hace falta, te respondo al mail que dejaste.</p>';
+      $('#modal-cuerpo').innerHTML = `<h2>${t('¡Gracias!')}</h2><p>${t('Me llegó tu mensaje. Si hace falta, te respondo al mail que dejaste.')}</p>`;
     } catch {
-      btn.disabled = false; estado.textContent = 'No se pudo enviar. Probá de nuevo en un rato.';
+      btn.disabled = false; estado.textContent = t('No se pudo enviar. Probá de nuevo en un rato.');
     }
   });
   $('#modal').classList.remove('bienvenida');
@@ -404,19 +413,19 @@ $('#modal-cuerpo').addEventListener('click', (e) => { if (e.target.closest('[dat
 function showFuentes() {
   const leg = Object.values(CERTEZA).map((c) => `<li><span class="dot" style="background:${c.color}"></span>${c.etiqueta}</li>`).join('');
   $('#modal-cuerpo').innerHTML = `
-    <h2>Fuentes y método</h2>
-    <p>${META.nota}</p>
-    <p>Cada elemento del modelo tiene un <b>grado de certeza</b> (activá "Certeza" para verlo en colores):</p>
+    <h2>${t('Fuentes y método')}</h2>
+    <p>${t(META.nota)}</p>
+    <p>${t('Cada elemento del modelo tiene un <b>grado de certeza</b> (activá "Certeza" para verlo en colores):')}</p>
     <ul class="leyenda">${leg}</ul>
-    <p class="tenue">Documentado: forma y posición apoyadas en fuente directa. Aproximado: existe en las fuentes pero su forma o medidas se estimaron. Conjetural: reconstrucción plausible sin fuente directa (por ejemplo, las casas, que se generan por manzana y no representan lotes reales).</p>
-    <h3>Cómo está hecho</h3>
-    <p>La ciudad está dibujada a tinta sobre un plano de 1810 que se hizo con los mismos datos del modelo (no es un documento de época). La forma de dibujar y muchas ideas —«Ver lo de hoy», el color, el plano, el buscador, la línea de tiempo, el relieve y los patios— se tomaron del <a href="https://baires.mormon.garden" target="_blank" rel="noopener">visor de Buenos Aires de 1867 de @mormonnegro</a> (S33, <a href="https://github.com/mormonnegro/baires-interactivo" target="_blank" rel="noopener">código MIT</a>).</p>
-    <p>La cuadrícula se calzó contra las calles de hoy de la Intendencia (S34): giro de ${String(Math.abs(GEO.ajuste.rotacion)).replace(".", ",")}° y posición medida de cada calle. El relieve sale de las curvas de nivel municipales (S35) y es aproximado. El origen de coordenadas es la Puerta de la Ciudadela (${GEO.origenLatLon.join(', ')}).</p>
-    <h3>Dato y supuesto</h3>
-    <p>Las casas, los árboles, las parras y los aljibes de los patios son <b>supuestos</b>: se generan por manzana y no son lotes reales. La excepción son nueve manzanas del sureste (entre Misiones, Rincón, J. C. Gómez y Reconquista): ahí las casas siguen lo edificado en el catastro de Juan Capurro de c. 1867 (S40), lote por lote, con sus patios. Es la ciudad de 1867, no la de 1810; las alturas son supuestas. La línea de tiempo sólo saca lo que todavía no existía o ya no existía; no agrega lo que se construyó después de 1810.</p>
-    <h3>Todas las fuentes</h3>${fuentesHTML(Object.keys(FUENTES))}
-    <h3>Quién lo hizo</h3>${AUTOR_HTML}
-    <p class="tenue">Versión ${META.version}. Los datos están en <code>js/data.js</code> para poder corregirlos.</p>`;
+    <p class="tenue">${t('Documentado: forma y posición apoyadas en fuente directa. Aproximado: existe en las fuentes pero su forma o medidas se estimaron. Conjetural: reconstrucción plausible sin fuente directa (por ejemplo, las casas, que se generan por manzana y no representan lotes reales).')}</p>
+    <h3>${t('Cómo está hecho')}</h3>
+    <p>${t('La ciudad está dibujada a tinta sobre un plano de 1810 que se hizo con los mismos datos del modelo (no es un documento de época). La forma de dibujar y muchas ideas —«Ver lo de hoy», el color, el plano, el buscador, la línea de tiempo, el relieve y los patios— se tomaron del <a href="https://baires.mormon.garden" target="_blank" rel="noopener">visor de Buenos Aires de 1867 de @mormonnegro</a> (S33, <a href="https://github.com/mormonnegro/baires-interactivo" target="_blank" rel="noopener">código MIT</a>).')}</p>
+    <p>${t('La cuadrícula se calzó contra las calles de hoy de la Intendencia (S34): giro de {giro}° y posición medida de cada calle. El relieve sale de las curvas de nivel municipales (S35) y es aproximado. El origen de coordenadas es la Puerta de la Ciudadela ({origen}).', { giro: EN_INGLES ? String(Math.abs(GEO.ajuste.rotacion)) : String(Math.abs(GEO.ajuste.rotacion)).replace('.', ','), origen: GEO.origenLatLon.join(', ') })}</p>
+    <h3>${t('Dato y supuesto')}</h3>
+    <p>${t('Las casas, los árboles, las parras y los aljibes de los patios son <b>supuestos</b>: se generan por manzana y no son lotes reales. La excepción son nueve manzanas del sureste (entre Misiones, Rincón, J. C. Gómez y Reconquista): ahí las casas siguen lo edificado en el catastro de Juan Capurro de c. 1867 (S40), lote por lote, con sus patios. Es la ciudad de 1867, no la de 1810; las alturas son supuestas. La línea de tiempo sólo saca lo que todavía no existía o ya no existía; no agrega lo que se construyó después de 1810.')}</p>
+    <h3>${t('Todas las fuentes')}</h3>${EN_INGLES ? `<p class="tenue">${t('Las fuentes se citan como están publicadas, casi todas en español.')}</p>` : ''}${fuentesHTML(Object.keys(FUENTES))}
+    <h3>${t('Quién lo hizo')}</h3>${AUTOR_HTML()}
+    <p class="tenue">${t('Versión {v}. Los datos están en <code>js/data.js</code> para poder corregirlos.', { v: META.version })}</p>`;
   $('#modal').classList.remove('bienvenida');
   $('#modal').classList.add('abierto');
 }
@@ -439,7 +448,7 @@ function toggleCerteza() {
   // La Puerta es documentada pero sus hojas de madera y el escudo son conjeturales
   toast(certezaOn ? 'Capa de certeza: verde documentado, amarillo aproximado, rojo conjetural, gris ambientación genérica (casas generadas).' : 'Colores reales.');
 }
-$('#leyenda').innerHTML = Object.values(CERTEZA).map((c) => `<span><i style="background:${c.color}"></i>${c.etiqueta}</span>`).join('');
+$('#leyenda').innerHTML = Object.values(CERTEZA).map((c) => `<span><i style="background:${c.color}"></i>${t(c.etiqueta)}</span>`).join('');
 
 // ---------------------------------------------------------------- MODOS
 function setMode(m) {
@@ -829,7 +838,7 @@ function updatePrompt() {
     }
   }
   // al lado de un personaje encontrado: su ficha
-  if (!best) { const c = personajeCerca(); if (c) best = { etiqueta: () => `Ver quién era ${c.personaje.nombre}`, accion: () => { abrirFicha(c.personaje); return null; } }; }
+  if (!best) { const c = personajeCerca(); if (c) best = { etiqueta: () => t('Ver quién era {n}', { n: c.personaje.nombre }), accion: () => { abrirFicha(c.personaje); return null; } }; }
   // puertas y postigos de las casas (v0.9): la más cercana delante, a menos de 2,6 m
   if (!best && W.aberturas) {
     let ba = null, bs = Infinity;
@@ -842,17 +851,18 @@ function updatePrompt() {
       const sc = dist * (1.6 - dot) + (a.y0 > 3 ? 1.5 : 0);
       if (sc < bs) { bs = sc; ba = a; }
     }
-    if (ba) best = { etiqueta: () => `${ba.abierta ? 'Cerrar' : 'Abrir'} ${ba.tipo === 'puerta' ? 'la puerta' : ba.tipo === 'ventana' ? 'el postigo' : 'la puerta del balcón'}`, accion: () => abrir(ba) };
+    if (ba) best = { etiqueta: () => t(`${ba.abierta ? 'Cerrar' : 'Abrir'} ${ba.tipo === 'puerta' ? 'la puerta' : ba.tipo === 'ventana' ? 'el postigo' : 'la puerta del balcón'}`), accion: () => abrir(ba) };
   }
   currentAction = best;
   // cañón: apunta adonde mirás (v0.10); E dispara
   if (best?.id === 'canon' && best.obj && W.apuntar) W.apuntar(best.obj, player.yaw + Math.PI / 2, player.pitch + 0.12);
   const el = $('#prompt'); const btn = $('#t-accion');
   if (best) {
-    el.innerHTML = (isTouch ? '' : '<kbd>E</kbd> ') + best.etiqueta();
-    el.classList.add('visible'); btn.classList.add('listo'); btn.querySelector('span').textContent = best.etiqueta();
+    const et = t(best.etiqueta());
+    el.innerHTML = (isTouch ? '' : '<kbd>E</kbd> ') + et;
+    el.classList.add('visible'); btn.classList.add('listo'); btn.querySelector('span').textContent = et;
   } else {
-    el.classList.remove('visible'); btn.classList.remove('listo'); btn.querySelector('span').textContent = 'Acción';
+    el.classList.remove('visible'); btn.classList.remove('listo'); btn.querySelector('span').textContent = t('Acción');
   }
 }
 // ---------------------------------------------------------------- PUERTAS, POSTIGOS Y PERSONAJES (v0.9)
@@ -989,7 +999,7 @@ function mostrarPersonaje(a) {
     scene.add(a.fig);
   }
   a.fig.visible = true;
-  if (!encontrados.has(a.personaje.id)) { encontrados.add(a.personaje.id); juego.evento('encontrado', a.personaje.id); toast(`Encontraste a ${a.personaje.nombre} (${encontrados.size} de ${PERSONAJES.length}).`); setTimeout(() => abrirFicha(a.personaje), 900); }
+  if (!encontrados.has(a.personaje.id)) { encontrados.add(a.personaje.id); juego.evento('encontrado', a.personaje.id); toast(t('Encontraste a {n} ({k} de {total}).', { n: a.personaje.nombre, k: encontrados.size, total: PERSONAJES.length })); setTimeout(() => abrirFicha(a.personaje), 900); }
   pedirDibujo?.();
 }
 function ocultarPersonaje(a) { if (a.fig) a.fig.visible = false; pedirDibujo?.(); }
@@ -999,13 +1009,13 @@ const ficha = document.createElement('div'); ficha.id = 'ficha'; ficha.setAttrib
 document.body.appendChild(ficha);
 function abrirFicha(P) {
   const R = P.retrato;
-  ficha.innerHTML = `<div class="caja panel"><button class="cerrar" aria-label="Cerrar">×</button>
+  ficha.innerHTML = `<div class="caja panel"><button class="cerrar" aria-label="${t('Cerrar')}">×</button>
     <div class="ficha-cuerpo">
-      ${R ? `<figure><a href="${R.enlace}" target="_blank" rel="noopener"><img src="${R.img}" alt="Retrato de ${P.nombre}"></a><figcaption>${R.texto} <a href="${R.enlace}" target="_blank" rel="noopener">${R.licencia}, Wikimedia Commons</a>.</figcaption></figure>` : ''}
-      <div><h2>${P.nombre}</h2><p class="fechas">${P.vida}</p><p>${P.texto}</p>
-      <p class="nota">Fuente: <a href="${P.fuente}" target="_blank" rel="noopener">Wikipedia</a> (consulta del 25/11/2026). Que esté en esta casa es un juego: el lugar es al azar y cambia cada vez. En la casa se lo recuerda con este mismo retrato, en un cuadro.</p></div>
+      ${R ? `<figure><a href="${R.enlace}" target="_blank" rel="noopener"><img src="${R.img}" alt="${t('Retrato de {n}', { n: P.nombre })}"></a><figcaption>${t(R.texto)} <a href="${R.enlace}" target="_blank" rel="noopener">${t(R.licencia)}, Wikimedia Commons</a>.</figcaption></figure>` : ''}
+      <div><h2>${P.nombre}</h2><p class="fechas">${t(P.vida)}</p><p>${t(P.texto)}</p>
+      <p class="nota">${t('Fuente: <a href="{url}" target="_blank" rel="noopener">Wikipedia</a> (consulta del 25/11/2026). Que esté en esta casa es un juego: el lugar es al azar y cambia cada vez. En la casa se lo recuerda con este mismo retrato, en un cuadro.', { url: P.fuente })}</p></div>
     </div>
-    <button class="seguir">Seguir caminando</button></div>`;
+    <button class="seguir">${t('Seguir caminando')}</button></div>`;
   const cerrar = () => { ficha.classList.remove('abierto'); if (mode === 'caminar') startWalk(true); };
   ficha.querySelector('.cerrar').onclick = cerrar; ficha.querySelector('.seguir').onclick = cerrar;
   ficha.classList.add('abierto');
@@ -1281,6 +1291,6 @@ setMode('aereo');
 $('#cargando').classList.add('oculto');
 // v46 (Gus: «en los 3 … tendría que haber una forma de reverlo»): «Sobre el autor y contacto» en el menú ⋯
 // v45 (Gus: «no aparece la ventana»): se muestra cada vez que se abre el mapa, no una sola vez por visitante
-if (!new URLSearchParams(location.search).has('sinbienvenida')) showBienvenida();
+if (!new URLSearchParams(location.search).has('sinbienvenida') && !saltarBienvenidaUnaVez()) showBienvenida();   // v54: no se repite al cambiar de idioma desde la interfaz
 tick();
 window.__app = { irAPuerta, W, tinta, grabado, scene, Raycaster: THREE.Raycaster, interfaz, alturaEn, ir: (x, z, yaw = 0, pitch = 0.05) => { startWalk(false, new THREE.Vector3(x, 0, z)); player.yaw = yaw; player.pitch = pitch; }, camera, player, setMode, startWalk, flyTo, map, keys, step: (dt) => { for (const a of [...W.animators]) a(dt, 0); scene.updateMatrixWorld(); updateWalk(dt); }, act: () => doAction(), escondidos, juego, personajes: () => updatePersonajes(), prompt: () => currentAction && currentAction.etiqueta() };
