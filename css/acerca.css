@@ -1,0 +1,22 @@
+/* SEO (5/12/2026): las páginas de texto «Sobre el proyecto» (acerca/ y en/about/). Papel y tinta, como el mapa. */
+:root { --papel: #f1e6cd; --papel-claro: #fff6e2; --tinta: #2a221b; --tinta-suave: #2a221b99; --rojo: #a03220;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; }
+* { box-sizing: border-box; }
+html { background: #f7eedb; }
+body { margin: 0; color: var(--tinta); font: 18px/1.6 var(--serif); }
+main { max-width: 720px; margin: 0 auto; padding: 32px 22px 60px; }
+.idioma { text-align: right; font-size: 15px; }
+.idioma a { color: inherit; }
+h1 { font-weight: 500; font-size: 40px; line-height: 1.1; letter-spacing: .02em; margin: 24px 0 4px; }
+.sub { font-style: italic; opacity: .8; margin: 0 0 22px; }
+h2 { font-weight: 500; font-size: 25px; margin: 36px 0 8px; border-bottom: 1px solid #2a221b33; padding-bottom: 4px; }
+a { color: var(--rojo); }
+figure { margin: 22px 0; }
+figure img { width: 100%; height: auto; display: block; border: 1px solid var(--tinta); outline: 1px solid var(--tinta-suave); outline-offset: 2px; }
+figcaption { font-size: 14px; font-style: italic; opacity: .8; margin-top: 8px; }
+.boton { display: inline-block; padding: 10px 20px; background: var(--tinta); color: var(--papel-claro); text-decoration: none; border-radius: 2px; font-size: 18px; }
+.boton:hover { background: var(--rojo); }
+.autor { display: flex; gap: 18px; align-items: flex-start; }
+.autor img { width: 110px; height: 110px; border-radius: 50%; flex: none; }
+footer { margin-top: 48px; font-size: 14px; opacity: .8; border-top: 1px solid #2a221b33; padding-top: 12px; }
+@media (max-width: 520px) { h1 { font-size: 32px; } .autor { flex-direction: column; } }

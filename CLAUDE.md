@@ -216,6 +216,16 @@ Gus revisa caminando con el celular y ve todo. Antes de publicar, recorrer de ce
     baterías; edificiosCentro.js; plaza2026.js; plazaMatriz2026.js; puerto2026.js; hoy2026.js), los pies de
     js/fotosEpoca.js, las notas de `FUENTES` y el cuadro 3D de los personajes.
 
+- **SEO (5/12/2026, Gus: «análisis de SEO y mejoralo»):** cada idioma tiene su dirección para que los buscadores
+  indexen las dos: `/` (español) y `/en/` (inglés). `en/index.html` NO se edita a mano: lo arma
+  `node tools/seo/en.mjs` desde `index.html` y `js/i18n_en.js` (correrlo después de tocar index.html o las
+  traducciones; corta con error si falta traducir un texto de la cabecera). index.html lleva `hreflang`, datos
+  estructurados (JSON-LD: la obra y Gustavo Rodríguez como autor) y el link «Sobre el proyecto». En el sitio
+  publicado `js/i18n.js` toma el idioma de la página y el selector lleva a la otra dirección; en el artifact y en
+  las vistas previas sigue con `?lang=`. Páginas de texto para buscadores: `acerca/` y `en/about/` (a mano, con
+  `css/acerca.css`); si cambia un dato que dicen (fechas, fuentes), corregirlas también. `robots.txt` y
+  `sitemap.xml` en la raíz: sumar ahí cada página nueva.
+
 ## 4. Publicar
 
 Se publica como Artifact (https://claude.ai/artifact/26gTs2uiDTLYcDdiVtcDTx), desde una copia en el scratchpad:
