@@ -254,5 +254,11 @@ U.update({
 'Enviar': 'Send', 'Enviando…': 'Sending…', '¡Gracias!': 'Thank you!',
 'Me llegó tu mensaje. Si hace falta, te respondo al mail que dejaste.': 'Your message reached me. If needed, I will reply to the email you left.',
 'No se pudo enviar. Probá de nuevo en un rato.': 'It could not be sent. Please try again in a while.',
-'Montevideo amurallado hacia 1810, reconstruido en 3D y dibujado a tinta. Recorré la Ciudadela, las murallas y las calles coloniales desde el navegador, con fuentes y grado de certeza.': 'Walled Montevideo around 1810, reconstructed in 3D and drawn in ink. Explore the Ciudadela, the walls and the colonial streets in your browser, with sources and degree of certainty.',
+'Mapa 3D de Montevideo amurallado hacia 1810, dibujado a tinta. Recorré la Ciudadela, las murallas y las calles coloniales, con fuentes y grado de certeza.': '3D map of walled Montevideo around 1810, drawn in ink. Explore the Ciudadela, the walls and the colonial streets, with sources and degree of certainty.',
+'Montevideo amurallado c. 1810: mapa 3D de la Ciudadela': 'Walled Montevideo c. 1810: 3D map of the Ciudadela',
+'Sobre el proyecto': 'About the project',
+'Ciudadela 3D: Montevideo amurallado, c. 1810': 'Ciudadela 3D: Walled Montevideo, c. 1810',
+'Montevideo amurallado hacia 1810, reconstruido en 3D y dibujado a tinta. Sobrevolá, caminá las calles coloniales, mové los años hasta hoy y jugá.': 'Walled Montevideo around 1810, reconstructed in 3D and drawn in ink. Fly over it, walk the colonial streets, move through the years to today and play.',
+'La Calle San Carlos (hoy Sarandí) dibujada a tinta: casas coloniales con rejas y balcones': 'Calle San Carlos (today Sarandí) drawn in ink: colonial houses with window grilles and balconies',
+'Montevideo amurallado hacia 1810, reconstruido en 3D y dibujado a tinta. Recorrelo desde el navegador.': 'Walled Montevideo around 1810, reconstructed in 3D and drawn in ink. Explore it in your browser.',
 })

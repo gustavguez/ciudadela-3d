@@ -21,10 +21,20 @@ const CLAVE = 'ciudadela-idioma';
 const leer = (s, k) => { try { return s.getItem(k); } catch { return null; } };
 const escribir = (s, k, v) => { try { v == null ? s.removeItem(k) : s.setItem(k, v); } catch { /* sin almacenamiento */ } };
 
+const valido = (l) => ['es', 'en'].includes(l);
 const pedido = new URLSearchParams(location.search).get('lang');
 const guardado = leer(localStorage, CLAVE);
-// sin elección previa, español (el sitio es en español; el inglés se elige con el selector o con ?lang=en)
-export const IDIOMA = ['es', 'en'].includes(pedido) ? pedido : ['es', 'en'].includes(guardado) ? guardado : 'es';
+// SEO (5/12/2026): en el sitio publicado cada idioma tiene su dirección (/ en español, /en/ en inglés) para que
+// los buscadores indexen las dos. index.html las anuncia con <link rel="alternate" hreflang>; si apuntan a este
+// mismo origen, el idioma lo da la página (<html lang>) y cambiar de idioma lleva a la otra dirección. En el
+// artifact y en las vistas previas de Netlify (otro origen) todo sigue como antes, con ?lang=.
+const ALTERNAS = Object.fromEntries([...document.querySelectorAll('link[rel="alternate"][hreflang]')]
+  .filter((l) => valido(l.hreflang) && new URL(l.href).origin === location.origin).map((l) => [l.hreflang, l.href]));
+const DE_LA_PAGINA = ALTERNAS.es && ALTERNAS.en && valido(document.documentElement.lang) ? document.documentElement.lang : null;
+// quien eligió inglés y entra por la dirección en español va a /en/ (sólo en la portada en español, sin ?lang)
+if (DE_LA_PAGINA === 'es' && !valido(pedido) && guardado === 'en') location.replace(ALTERNAS.en + location.hash);
+// sin elección previa, español (el sitio es en español; el inglés se elige con el selector, con /en/ o con ?lang=en)
+export const IDIOMA = valido(pedido) ? pedido : DE_LA_PAGINA ?? (valido(guardado) ? guardado : 'es');
 export const EN_INGLES = IDIOMA === 'en';
 
 const falta = (window.__faltaTraducir = new Set());
@@ -69,6 +79,7 @@ export function cambiarIdioma(l, { saltarBienvenida = true } = {}) {
   escribir(localStorage, CLAVE, l);
   if (saltarBienvenida) escribir(sessionStorage, 'ciudadela-sin-bienvenida', '1');
   // el idioma también va en la dirección: sirve aunque el navegador no deje guardar nada, y el link compartido lo conserva
+  if (DE_LA_PAGINA) { location.replace(ALTERNAS[l]); return; }   // sitio publicado: la dirección de cada idioma
   const u = new URL(location.href); u.searchParams.set('lang', l);
   location.replace(u.href);
 }

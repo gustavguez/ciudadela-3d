@@ -8,18 +8,24 @@
   <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());</script>
   <!-- analytics:fin -->
   <meta name="theme-color" content="#1d1a17">
-  <title>Montevideo amurallado, c. 1810</title>
-  <meta name="description" content="Montevideo amurallado hacia 1810, reconstruido en 3D y dibujado a tinta. Recorré la Ciudadela, las murallas y las calles coloniales desde el navegador, con fuentes y grado de certeza.">
+  <title>Montevideo amurallado c. 1810: mapa 3D de la Ciudadela</title>
+  <meta name="description" content="Mapa 3D de Montevideo amurallado hacia 1810, dibujado a tinta. Recorré la Ciudadela, las murallas y las calles coloniales, con fuentes y grado de certeza.">
   <meta name="author" content="Gustavo Rodríguez">
   <meta name="creator" content="Gustavo Rodríguez">
   <link rel="author" href="https://gustavguez.com">
   <link rel="canonical" href="https://ciudadela.gustavguez.com/">
+  <!-- SEO: el inglés tiene su propia dirección (en/index.html, que genera tools/seo/en.mjs desde este archivo).
+       js/i18n.js usa estos links para cambiar de idioma en el sitio publicado. -->
+  <link rel="alternate" hreflang="es" href="https://ciudadela.gustavguez.com/">
+  <link rel="alternate" hreflang="en" href="https://ciudadela.gustavguez.com/en/">
+  <link rel="alternate" hreflang="x-default" href="https://ciudadela.gustavguez.com/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Ciudadela 3D · gustavguez">
   <meta property="og:locale" content="es_UY">
+  <meta property="og:locale:alternate" content="en_US">
   <meta property="og:title" content="Ciudadela 3D: Montevideo amurallado, c. 1810">
   <meta property="og:description" content="Montevideo amurallado hacia 1810, reconstruido en 3D y dibujado a tinta. Sobrevolá, caminá las calles coloniales, mové los años hasta hoy y jugá.">
   <meta property="og:url" content="https://ciudadela.gustavguez.com/">
@@ -34,6 +40,47 @@
   <meta name="twitter:title" content="Ciudadela 3D: Montevideo amurallado, c. 1810">
   <meta name="twitter:description" content="Montevideo amurallado hacia 1810, reconstruido en 3D y dibujado a tinta. Recorrelo desde el navegador.">
   <meta name="twitter:image" content="https://ciudadela.gustavguez.com/img/og.jpg">
+  <!-- Datos estructurados (schema.org): qué es, quién lo hizo y de qué lugar y época trata -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://ciudadela.gustavguez.com/#mapa",
+        "name": "Ciudadela 3D: Montevideo amurallado, c. 1810",
+        "alternateName": ["Montevideo amurallado", "Walled Montevideo"],
+        "url": "https://ciudadela.gustavguez.com/",
+        "description": "Mapa 3D de Montevideo amurallado hacia 1810, dibujado a tinta. Recorré la Ciudadela, las murallas y las calles coloniales, con fuentes y grado de certeza.",
+        "inLanguage": ["es", "en"],
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Cualquiera (navegador web con WebGL)",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "image": "https://ciudadela.gustavguez.com/img/og.jpg",
+        "author": { "@id": "https://gustavguez.com/#gustavo" },
+        "creator": { "@id": "https://gustavguez.com/#gustavo" },
+        "license": "https://opensource.org/licenses/MIT",
+        "codeRepository": "https://github.com/gustavguez/ciudadela-3d",
+        "temporalCoverage": "1724/2026",
+        "about": [
+          { "@type": "Place", "name": "Ciudadela de Montevideo" },
+          { "@type": "Place", "name": "Ciudad Vieja de Montevideo", "geo": { "@type": "GeoCoordinates", "latitude": -34.9066, "longitude": -56.2009 } }
+        ],
+        "keywords": "Montevideo colonial, Ciudadela de Montevideo, Montevideo amurallado, murallas de Montevideo, Ciudad Vieja, historia de Montevideo, 1810, mapa 3D, reconstrucción histórica"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://gustavguez.com/#gustavo",
+        "name": "Gustavo Rodríguez",
+        "alternateName": ["Gus", "gustavguez"],
+        "url": "https://gustavguez.com",
+        "image": "https://ciudadela.gustavguez.com/fotos/autor.jpg",
+        "sameAs": ["https://github.com/gustavguez", "https://www.linkedin.com/in/gustavguez", "https://x.com/gustavguez"]
+      }
+    ]
+  }
+  </script>
   <link rel="stylesheet" href="css/style.css">
   <script type="importmap">
   { "imports": { "three": "./vendor/three/three.module.min.js", "three/addons/": "./vendor/three/addons/" } }
@@ -76,6 +123,7 @@
     <button id="btn-certeza" type="button" title="Capa de certeza (C)">Qué es dato y qué supuesto</button>
     <button id="btn-mapa" type="button" title="Minimapa (M)">Minimapa</button>
     <button id="btn-fuentes" type="button">Cómo está hecho y fuentes</button>
+    <a id="lnk-acerca" href="https://ciudadela.gustavguez.com/acerca/">Sobre el proyecto</a>
     <button id="btn-autor" type="button">Sobre el autor y contacto</button>
     <button id="btn-contacto" type="button">Avisar un error o sugerir algo</button>
   </div>

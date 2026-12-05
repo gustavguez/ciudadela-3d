@@ -1,0 +1,5 @@
+# Ciudadela 3D · https://ciudadela.gustavguez.com
+User-agent: *
+Allow: /
+
+Sitemap: https://ciudadela.gustavguez.com/sitemap.xml
