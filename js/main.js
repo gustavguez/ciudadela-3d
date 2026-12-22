@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { MapControls } from 'three/addons/controls/MapControls.js';
 import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 import { buildWorld } from './world.js';
-import { crearTinta, crearPagina } from './tinta.js';
+import { crearTinta, crearPagina } from './tinta.js?v=55';   // ?v: Cloudflare guarda los .js 4 h; así no se mezcla un main nuevo con una tinta vieja
 import { dibujarPlano, AREA, estaba } from './plano.js';
 import { crearInterfaz } from './interfaz.js';
 import { cargarRelieve, aplicarRelieve, alturaEn } from './relieve.js';
