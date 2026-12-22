@@ -257,6 +257,7 @@ U.update({
 'Mapa 3D de Montevideo amurallado hacia 1810, dibujado a tinta. Recorré la Ciudadela, las murallas y las calles coloniales, con fuentes y grado de certeza.': '3D map of walled Montevideo around 1810, drawn in ink. Explore the Ciudadela, the walls and the colonial streets, with sources and degree of certainty.',
 'Montevideo amurallado c. 1810: mapa 3D de la Ciudadela': 'Walled Montevideo c. 1810: 3D map of the Ciudadela',
 'Sobre el proyecto': 'About the project',
+'El cielo, las nubes, los reflejos del río, las sombras y el dibujo de cada piedra de la muralla son <b>ambientación</b>: no representan un día documentado ni el despiezo real de los muros.': 'The sky, the clouds, the reflections on the river, the shadows and the pattern of each stone in the walls are <b>atmosphere</b>: they do not represent a documented day or the real masonry.',
 'Ciudadela 3D: Montevideo amurallado, c. 1810': 'Ciudadela 3D: Walled Montevideo, c. 1810',
 'Montevideo amurallado hacia 1810, reconstruido en 3D y dibujado a tinta. Sobrevolá, caminá las calles coloniales, mové los años hasta hoy y jugá.': 'Walled Montevideo around 1810, reconstructed in 3D and drawn in ink. Fly over it, walk the colonial streets, move through the years to today and play.',
 'La Calle San Carlos (hoy Sarandí) dibujada a tinta: casas coloniales con rejas y balcones': 'Calle San Carlos (today Sarandí) drawn in ink: colonial houses with window grilles and balconies',

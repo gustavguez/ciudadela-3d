@@ -42,8 +42,14 @@ camera.rotation.order = 'YXZ';
 
 // Sol: tarde, desde el noroeste (hemisferio sur). Ilumina la fachada de la Puerta.
 const sunBearing = THREE.MathUtils.degToRad(305 - GEO.gridRotationDeg);
-const sunElev = THREE.MathUtils.degToRad(36);
-const sunDir = new THREE.Vector3(Math.sin(sunBearing) * Math.cos(sunElev), Math.sin(sunElev), -Math.cos(sunBearing) * Math.cos(sunElev));
+// v55: en tinta el sol va a 36°, como siempre; pintado baja a 26° (sombras más largas y luz dorada).
+const SOL_TINTA = 36, SOL_PINTADO = 26;
+const sunDir = new THREE.Vector3();
+function orientarSol(k) {
+  const e = THREE.MathUtils.degToRad(SOL_TINTA + (SOL_PINTADO - SOL_TINTA) * k);
+  sunDir.set(Math.sin(sunBearing) * Math.cos(e), Math.sin(e), -Math.cos(sunBearing) * Math.cos(e));
+}
+orientarSol(1);
 
 // Dibujo a tinta (js/tinta.js, de S33): el cielo es el papel y las luces sólo dicen cuánta luz llega.
 const PAPEL = new THREE.Color(0xf7eedb);
@@ -58,8 +64,26 @@ scene.add(sun, sun.target);
 scene.fog = new THREE.Fog(PAPEL, 900, 6000);
 const tinta = crearTinta();
 // cuánta luz recibe un suelo llano al sol: eso vale 1 en el dibujo
-tinta.U.uFlat.value = (Math.max(sunDir.y, 0) * sun.intensity + hemi.intensity) / Math.PI;
-const grabado = crearPagina(renderer);
+const medirLuz = () => { tinta.U.uFlat.value = (Math.max(sunDir.y, 0) * sun.intensity + hemi.intensity) / Math.PI; };
+medirLuz();
+const grabado = crearPagina(renderer, isTouch);
+grabado.U.uSol = tinta.U.uSol; grabado.U.uTiempo = tinta.U.uTiempo; grabado.U.uPlanoK = tinta.U.uAcostar;   // los mismos en la escena y en la página
+tinta.U.uSol.value = sunDir;
+// metros hasta la costa de 1810, en una textura chica: la orilla clara y la espuma del río
+{
+  const a = { x0: -1700, z0: -1100, w: 3300, h: 2200 }, paso = 8, nx = Math.ceil(a.w / paso), nz = Math.ceil(a.h / paso), dat = new Uint8Array(nx * nz).fill(255), lejos = 160;
+  for (const linea of [[...COSTA.norte, ...COSTA.sur]]) for (let i = 0; i < linea.length - 1; i++) {
+    const [ax, az] = linea[i], [bx, bz] = linea[i + 1], dx = bx - ax, dz = bz - az, L2 = dx * dx + dz * dz || 1;
+    const i0 = Math.max(0, Math.floor((Math.min(ax, bx) - lejos - a.x0) / paso)), i1 = Math.min(nx - 1, Math.ceil((Math.max(ax, bx) + lejos - a.x0) / paso));
+    const j0 = Math.max(0, Math.floor((Math.min(az, bz) - lejos - a.z0) / paso)), j1 = Math.min(nz - 1, Math.ceil((Math.max(az, bz) + lejos - a.z0) / paso));
+    for (let j = j0; j <= j1; j++) for (let ii = i0; ii <= i1; ii++) {
+      const x = a.x0 + (ii + 0.5) * paso, z = a.z0 + (j + 0.5) * paso, u = Math.min(1, Math.max(0, ((x - ax) * dx + (z - az) * dz) / L2));
+      const v = Math.min(255, Math.hypot(x - ax - dx * u, z - az - dz * u) / lejos * 255); if (v < dat[j * nx + ii]) dat[j * nx + ii] = v;
+    }
+  }
+  const tx = new THREE.DataTexture(dat, nx, nz, THREE.RedFormat); tx.minFilter = tx.magFilter = THREE.LinearFilter; tx.unpackAlignment = 1; tx.needsUpdate = true;
+  tinta.U.tOrilla.value = tx; tinta.U.uOrilla.value.set(a.x0, a.z0, nx * paso, nz * paso);
+}
 
 // ---------------------------------------------------------------- MUNDO
 // Carga por etapas (idea de S33): cada paso pesado deja que la página se pinte y avise qué está haciendo.
@@ -420,6 +444,7 @@ function showFuentes() {
     <p class="tenue">${t('Documentado: forma y posición apoyadas en fuente directa. Aproximado: existe en las fuentes pero su forma o medidas se estimaron. Conjetural: reconstrucción plausible sin fuente directa (por ejemplo, las casas, que se generan por manzana y no representan lotes reales).')}</p>
     <h3>${t('Cómo está hecho')}</h3>
     <p>${t('La ciudad está dibujada a tinta sobre un plano de 1810 que se hizo con los mismos datos del modelo (no es un documento de época). La forma de dibujar y muchas ideas —«Ver lo de hoy», el color, el plano, el buscador, la línea de tiempo, el relieve y los patios— se tomaron del <a href="https://baires.mormon.garden" target="_blank" rel="noopener">visor de Buenos Aires de 1867 de @mormonnegro</a> (S33, <a href="https://github.com/mormonnegro/baires-interactivo" target="_blank" rel="noopener">código MIT</a>).')}</p>
+    <p>${t('El cielo, las nubes, los reflejos del río, las sombras y el dibujo de cada piedra de la muralla son <b>ambientación</b>: no representan un día documentado ni el despiezo real de los muros.')}</p>
     <p>${t('La cuadrícula se calzó contra las calles de hoy de la Intendencia (S34): giro de {giro}° y posición medida de cada calle. El relieve sale de las curvas de nivel municipales (S35) y es aproximado. El origen de coordenadas es la Puerta de la Ciudadela ({origen}).', { giro: EN_INGLES ? String(Math.abs(GEO.ajuste.rotacion)) : String(Math.abs(GEO.ajuste.rotacion)).replace('.', ','), origen: GEO.origenLatLon.join(', ') })}</p>
     <h3>${t('Dato y supuesto')}</h3>
     <p>${t('Las casas, los árboles, las parras y los aljibes de los patios son <b>supuestos</b>: se generan por manzana y no son lotes reales. La excepción son nueve manzanas del sureste (entre Misiones, Rincón, J. C. Gómez y Reconquista): ahí las casas siguen lo edificado en el catastro de Juan Capurro de c. 1867 (S40), lote por lote, con sus patios. Es la ciudad de 1867, no la de 1810; las alturas son supuestas. La línea de tiempo sólo saca lo que todavía no existía o ya no existía; no agrega lo que se construyó después de 1810.')}</p>
@@ -1188,6 +1213,9 @@ function setShadowExtent(s) {
   shadowSize = s; const c = sun.shadow.camera;
   c.left = -s; c.right = s; c.top = s; c.bottom = -s; c.near = 1; c.far = s * 4 + 800; c.updateProjectionMatrix();
 }
+const _corridos = new Map();   // material -> corrimiento original
+scene.traverse((o) => { for (const m of [o.material].flat()) if (m?.polygonOffset && m.polygonOffsetFactor < 0) _corridos.set(m, [m.polygonOffsetFactor, m.polygonOffsetUnits]); });
+function correrSuelo(k) { for (const [m, [f, u]] of _corridos) { m.polygonOffsetFactor = f * k; m.polygonOffsetUnits = u; } }
 // ---- Dibujar sólo cuando algo cambia (idea de S33): con la vista quieta, la página casi no gasta.
 // Cualquier toque, tecla o rueda pide dibujar a pleno durante 1,5 s; si no, el agua y los barcos
 // se mueven a 8 cuadros por segundo, y a los 6 s quieto, a 2.
@@ -1249,6 +1277,14 @@ function tick() {
     focus = player.pos;
     setShadowExtent(90);
   }
+  // v55: de lejos, con el plano cercano a 0,3 m no alcanzaba la precisión de profundidad y los techos salían
+  // negros a manchones (se mezclaban con lo de abajo). En la vista de arriba se aleja con la distancia.
+  const cerca = mode === 'aereo' ? Math.max(THREE.MathUtils.clamp(camera.position.distanceTo(map.target) * 0.01, 0.3, 12), (camera.position.y - 170) * 0.6) : 0.3;   // (170 m: más alto que cualquier edificio)
+  if (Math.abs(cerca - camera.near) > camera.near * 0.05) { camera.near = cerca; camera.updateProjectionMatrix(); }
+  // v55: la tierra se dibuja «por delante» (polygonOffset, world.js) para que no asome el pasto. De lejos y de
+  // costado ese corrimiento pasaba la altura de una casa y el suelo tapaba media ciudad: se afloja con la distancia.
+  if (mode !== 'aereo') correrSuelo(1); else correrSuelo(THREE.MathUtils.clamp(140 / camera.position.distanceTo(map.target), 0.08, 1));
+  tinta.U.uTiempo.value = t; orientarSol(tinta.U.uColor.value); medirLuz();
   sun.position.copy(focus).addScaledVector(sunDir, 900);
   sun.target.position.copy(focus);
   camera.updateMatrixWorld();
