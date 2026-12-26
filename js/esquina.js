@@ -215,8 +215,8 @@ export function crearEsquina(app, interfaz) {
   // ---- el panel
   const badge = (c) => `<span class="badge" style="--c:${CERTEZA[c].color}">${t(CERTEZA[c].etiqueta)}</span>`;
   function pintar(cuerpo = '', valor = '') {
-    panel.innerHTML = `<button type="button" class="cerrar" aria-label="${t('Cerrar')}">×</button><h2>${t('Tu esquina en 1810')}</h2>
-      <form autocomplete="off"><input type="search" enterkeyhint="search" spellcheck="false" placeholder="${t('Sarandí 650, o Rincón y Misiones')}" aria-label="${t('Dirección o esquina de Ciudad Vieja')}" value="${esc(valor)}"><button type="submit" class="boton">${t('Ver')}</button><ul hidden></ul></form>
+    panel.innerHTML = `<div class="cabeza"><button type="button" class="cerrar" aria-label="${t('Cerrar')}">×</button><h2>${t('Tu esquina en 1810')}</h2>
+      <form autocomplete="off"><input type="search" enterkeyhint="search" spellcheck="false" placeholder="${t('Sarandí 650, o Rincón y Misiones')}" aria-label="${t('Dirección o esquina de Ciudad Vieja')}" value="${esc(valor)}"><button type="submit" class="boton">${t('Ver')}</button><ul hidden></ul></form></div>
       <div class="cuerpo">${cuerpo}</div>`;
     const f = panel.querySelector('form'), caja = f.querySelector('input'), ul = f.querySelector('ul');
     let op = [], sel = 0;
@@ -318,29 +318,49 @@ export function crearEsquina(app, interfaz) {
     const dirs = camaras(P);
     clavar(P); volar(P, dirs[0]);
     await espera(2000); if (!sigue()) return;
+    // si el teléfono no llega con la memoria, se prueba otra vez con la imagen más chica
+    let falla = null;
+    for (const k of [1, 0.6]) {
+      try {
+        const blob = await dibujar(P, Q, dirs, k, sigue); if (!blob) return;
+        imagen = { blob, url: URL.createObjectURL(blob), nombre: `${P.slug}-1810.jpg` }; falla = null; break;
+      } catch (e) { console.error(e); if (!sigue()) return; falla = e; await espera(900); if (!sigue()) return; }
+    }
+    if (app.anioVista() !== ANIO) interfaz.ponerAnio(ANIO);
+    if (imagen) mostrarImagen(P, Q); else mostrarFalla(P, Q, falla);
+  }
+
+  // arma la imagen de antes y ahora; `k` es el tamaño (1 = 1080 × 1350). Devuelve null si mientras tanto se eligió otro lugar
+  async function dibujar(P, Q, dirs, k, sigue) {
+    const lienzos = [];
+    const sacar = (cam) => { const f = app.foto(cam); lienzos.push(f.lienzo); return f; };
     try {
       // primero 2026: ahí es donde un edificio alto puede tapar el lugar, y de eso depende la cámara de las dos vistas
-      await anioListo(HOY); if (!sigue()) return;
-      const p2 = techo(P), alto = p2.y - app.alturaEn(p2.x, p2.z), dir = dirs.find((d) => despejada(P, d, p2, alto)) ?? dirs[0], cam = { w: 1080, h: 500, ...ubicar(P, dir, alto) };
-      const f2 = app.foto(cam); await cuadro(); if (!sigue()) return;
-      await anioListo(ANIO); if (!sigue()) return;
-      const p1 = techo(P), f1 = app.foto(cam);
+      await anioListo(HOY); if (!sigue()) return null;
+      const p2 = techo(P), alto = p2.y - app.alturaEn(p2.x, p2.z), dir = dirs.find((d) => despejada(P, d, p2, alto)) ?? dirs[0];
+      const cam = { w: 1080 * k, h: 500 * k, ...(k < 1 && { nitidez: 1 }), ...ubicar(P, dir, alto) };
+      const f2 = sacar(cam); await cuadro(); if (!sigue()) return null;
+      await anioListo(ANIO); if (!sigue()) return null;
+      const p1 = techo(P), f1 = sacar(cam);
       if (dir !== dirs[0]) volar(P, dir);
-      const lienzo = componer(P, Q, { lienzo: f1.lienzo, pin: f1.enPantalla(p1) }, { lienzo: f2.lienzo, pin: f2.enPantalla(p2) });
-      const blob = await new Promise((r) => lienzo.toBlob(r, 'image/jpeg', 0.9)); if (!sigue()) return;
-      imagen = { blob, url: URL.createObjectURL(blob), nombre: `${P.slug}-1810.jpg` };
-      mostrarImagen(P, Q);
-    } catch (e) {
-      console.error(e); if (!sigue()) return;
-      if (app.anioVista() !== ANIO) interfaz.ponerAnio(ANIO);
-      const l = panel.querySelector('.lamina'); if (l) l.innerHTML = `<p class="espera">${t('No se pudo dibujar la imagen en este equipo.')}</p>`;
-      acciones(P, Q);
-    }
+      const pin = (f, p) => f.enPantalla(p).map((v) => v / k);
+      const lienzo = componer(P, Q, { lienzo: f1.lienzo, pin: pin(f1, p1) }, { lienzo: f2.lienzo, pin: pin(f2, p2) }, k); lienzos.push(lienzo);
+      const blob = await new Promise((r) => lienzo.toBlob(r, 'image/jpeg', 0.9)); if (!sigue()) return null;
+      if (!blob) throw new Error('toBlob sin datos');
+      return blob;
+    } finally { lienzos.forEach(app.soltarLienzo); }
+  }
+
+  function mostrarFalla(P, Q, e) {
+    const l = panel.querySelector('.lamina'); if (!l) return;
+    l.innerHTML = `<div class="espera"><p>${t('No se pudo dibujar la imagen en este equipo.')}</p><button type="button" class="boton">${t('Probar de nuevo')}</button><small>${esc(String(e?.message || e).slice(0, 140))}</small></div>`;
+    l.querySelector('button').onclick = () => ver(P);
+    acciones(P, Q);
   }
 
   function mostrarImagen(P, Q) {
     const l = panel.querySelector('.lamina'); if (!l) return;
-    l.innerHTML = `<img src="${imagen.url}" width="1080" height="1350" alt="${esc(t('{lugar}: arriba, hacia 1810; abajo, hoy', { lugar: P.titulo }))}">`;
+    l.classList.add('lista'); l.innerHTML = `<img src="${imagen.url}" width="1080" height="1350" alt="${esc(t('{lugar}: arriba, hacia 1810; abajo, hoy', { lugar: P.titulo }))}">`;
     acciones(P, Q);
   }
   // el link que se comparte: la página de «Tu esquina» (con su propia vista previa en las redes) si estamos en el sitio publicado
@@ -368,9 +388,10 @@ export function crearEsquina(app, interfaz) {
   }
 
   // ---- la lámina: 1080 × 1350 (entra entera en Instagram, X y WhatsApp)
-  function componer(P, Q, antes, ahora) {
-    const c = document.createElement('canvas'); c.width = 1080; c.height = 1350;
-    const g = c.getContext('2d'), PAPEL = '#f1e6cd', TINTA = '#2a221b', ROJO = '#a03220', SERIF = '"Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif';
+  function componer(P, Q, antes, ahora, k = 1) {
+    const c = document.createElement('canvas'); c.width = 1080 * k; c.height = 1350 * k;
+    const g = c.getContext('2d'); g.scale(k, k);
+    const PAPEL = '#f1e6cd', TINTA = '#2a221b', ROJO = '#a03220', SERIF = '"Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif';
     const texto = (s, x, y, px, { estilo = '', color = TINTA, ancho = 1000, alinear = 'left' } = {}) => {
       g.fillStyle = color; g.textAlign = alinear; g.textBaseline = 'alphabetic';
       do g.font = `${estilo} ${px}px ${SERIF}`; while (g.measureText(s).width > ancho && (px -= 1) > 14);
@@ -380,7 +401,7 @@ export function crearEsquina(app, interfaz) {
     texto(P.titulo, 40, 84, 62);
     texto(Q.titular, 40, 132, 31, { estilo: 'italic' });
     const vista = (f, y, anio, nombre) => {
-      g.drawImage(f.lienzo, 0, y);
+      g.drawImage(f.lienzo, 0, y, 1080, 500);
       g.strokeStyle = TINTA; g.lineWidth = 2; g.beginPath(); g.moveTo(0, y); g.lineTo(1080, y); g.moveTo(0, y + 500); g.lineTo(1080, y + 500); g.stroke();
       // el lugar: un alfiler de tinta roja sobre el techo
       const [u, v] = [f.pin[0], y + Math.min(490, Math.max(92, f.pin[1]))];

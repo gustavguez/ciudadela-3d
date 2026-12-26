@@ -293,6 +293,7 @@ export const EN = {
   "El {n} no figura entre los números de hoy: te mostramos el más cercano.": "{n} is not among today's numbers: we show you the nearest one.",
   "Dibujando el antes y el ahora…": "Drawing the before and after…",
   "Qué quedaba cerca": "What was nearby",
+  "Probar de nuevo": "Try again",
   "No se pudo dibujar la imagen en este equipo.": "The image could not be drawn on this device.",
   "{lugar}: arriba, hacia 1810; abajo, hoy": "{lugar}: above, around 1810; below, today",
   "Compartir": "Share",

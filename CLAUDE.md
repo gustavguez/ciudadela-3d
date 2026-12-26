@@ -238,6 +238,10 @@ Gus revisa caminando con el celular y ve todo. Antes de publicar, recorrer de ce
     torre puede tapar el lugar.
   - Links: `/#esquina=sarandi-650` abre el mapa ahí. Lo que se comparte es `/esquina/#sarandi-650` (en inglés `/en/your-corner/`), que
     tiene su propia vista previa en las redes (`img/og-esquina.jpg`) y pasa al mapa. Las dos páginas se editan a mano.
+  - v57 (Gus, desde el iPhone: «No se pudo dibujar la imagen en este equipo»): no se reprodujo en Chromium ni en WebKitGTK; la
+    causa es SUPUESTA (tope de memoria de canvas del iPhone). El plano viejo y las fotos se sueltan con `soltarLienzo` (de ~126 a
+    ~53 MB), si falla se prueba otra vez al 60 %, y si vuelve a fallar aparece «Probar de nuevo» con el motivo en letra chica. En el
+    celular la ficha ocupa media pantalla y se guardan el buscador de arriba y la botonera.
 
 ## 4. Publicar
 
