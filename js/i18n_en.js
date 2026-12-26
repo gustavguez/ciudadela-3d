@@ -302,6 +302,7 @@ export const EN = {
   "Copiá el link:": "Copy the link:",
   "Link copiado.": "Link copied.",
   "Ver en 2026": "See in 2026",
+  "Ver en Street View": "Open Street View",
   "Ver en 1810": "See in 1810",
   "Caminar ahí": "Walk there",
   "{lugar}, en 1810 y hoy.": "{lugar}, in 1810 and today.",

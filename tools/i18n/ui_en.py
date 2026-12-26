@@ -285,7 +285,7 @@ U.update({
 'Probar de nuevo': 'Try again', 'No se pudo dibujar la imagen en este equipo.': 'The image could not be drawn on this device.',
 '{lugar}: arriba, hacia 1810; abajo, hoy': '{lugar}: above, around 1810; below, today',
 'Compartir': 'Share', 'Descargar imagen': 'Download image', 'Copiar link': 'Copy link', 'Copiá el link:': 'Copy the link:', 'Link copiado.': 'Link copied.',
-'Ver en 2026': 'See in 2026', 'Ver en 1810': 'See in 1810', 'Caminar ahí': 'Walk there',
+'Ver en 2026': 'See in 2026', 'Ver en Street View': 'Open Street View', 'Ver en 1810': 'See in 1810', 'Caminar ahí': 'Walk there',
 '{lugar}, en 1810 y hoy.': '{lugar}, in 1810 and today.',
 'Calle {n}': 'Calle {n}',
 'Buscá tu esquina de Ciudad Vieja': 'Find your corner in Ciudad Vieja',

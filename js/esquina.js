@@ -13,6 +13,7 @@ import { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 import { CERTEZA, CIUDADELA, COSTA, CUADRICULA, LUGARES, MURALLAS, PUERTA, TEJIDO } from './data.js';
 import { estaba } from './plano.js';
 import { t, EN_INGLES } from './i18n.js';
+import { aLatLon } from './geo.js';
 
 const ANIO = 1810, HOY = 2026;
 const norm = (s) => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
@@ -368,6 +369,13 @@ export function crearEsquina(app, interfaz) {
     const pagina = document.querySelector(`link[data-esquina="${EN_INGLES ? 'en' : 'es'}"]`)?.href;
     return pagina && new URL(pagina).origin === location.origin ? `${pagina}#${P.slug}` : `${location.href.split('#')[0]}#esquina=${P.slug}`;
   }
+  // Google Street View, por link (Maps URLs: no pide clave). El punto es el medio de la calle frente a la puerta y el rumbo mira a la
+  // fachada; en una esquina no se fija el rumbo. No se copia ninguna foto de Google: se abre en su sitio o en su app.
+  function streetView(P) {
+    const dir = P.nx || P.nz, [lat, lon] = aLatLon(P.x - P.nx * 5, P.z - P.nz * 5), [lat2, lon2] = aLatLon(P.x + P.nx * 5, P.z + P.nz * 5);
+    const rumbo = Math.round((Math.atan2((lon2 - lon) * Math.cos(lat * Math.PI / 180), lat2 - lat) * 180 / Math.PI + 360) % 360);
+    return `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${lat.toFixed(6)},${lon.toFixed(6)}${dir ? `&heading=${rumbo}&pitch=10` : ''}`;
+  }
   function acciones(P, Q) {
     const a = panel.querySelector('.acciones'); if (!a) return;
     const archivo = imagen && new File([imagen.blob], imagen.nombre, { type: 'image/jpeg' });
@@ -376,6 +384,7 @@ export function crearEsquina(app, interfaz) {
       ${imagen ? `<a class="boton${comparte ? '' : ' lleno'}" href="${imagen.url}" download="${imagen.nombre}">${t('Descargar imagen')}</a>` : ''}
       <button type="button" class="boton" data-a="link">${t('Copiar link')}</button>
       <button type="button" class="boton" data-a="anio">${t('Ver en 2026')}</button>
+      <a class="boton" href="${esc(streetView(P))}" target="_blank" rel="noopener">${t('Ver en Street View')}</a>
       ${Q.ciudad ? `<button type="button" class="boton" data-a="caminar">${t('Caminar ahí')}</button>` : ''}`;
     a.hidden = false;
     a.onclick = async (e) => {

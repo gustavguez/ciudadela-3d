@@ -9,7 +9,7 @@ import { cargarRelieve, aplicarRelieve, alturaEn } from './relieve.js';
 import { sembrarPatios } from './patios.js';
 import { PERSONAJES, cuadro } from './personajes.js';
 import { crearJuego } from './juego.js';
-import { crearEsquina } from './esquina.js?v=57';
+import { crearEsquina } from './esquina.js?v=58';
 import { LUGARES } from './data.js';
 import { FOTOS_EPOCA } from './fotosEpoca.js';
 import { computeBoundsTree, acceleratedRaycast } from '../vendor/three-mesh-bvh/index.module.js';
