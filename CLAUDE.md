@@ -242,6 +242,8 @@ Gus revisa caminando con el celular y ve todo. Antes de publicar, recorrer de ce
     causa es SUPUESTA (tope de memoria de canvas del iPhone). El plano viejo y las fotos se sueltan con `soltarLienzo` (de ~126 a
     ~53 MB), si falla se prueba otra vez al 60 %, y si vuelve a fallar aparece «Probar de nuevo» con el motivo en letra chica. En el
     celular la ficha ocupa media pantalla y se guardan el buscador de arriba y la botonera.
+  - v58 (Gus: «agregar la esquina en google view tmb»): botón «Ver en Street View» (`streetView(P)`): link de Maps URLs, sin clave,
+    con el punto en la calle y el rumbo hacia la fachada. Las fotos de Google no se incrustan ni entran en la imagen.
 
 ## 4. Publicar
 
