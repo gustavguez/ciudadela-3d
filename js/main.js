@@ -9,6 +9,7 @@ import { cargarRelieve, aplicarRelieve, alturaEn } from './relieve.js';
 import { sembrarPatios } from './patios.js';
 import { PERSONAJES, cuadro } from './personajes.js';
 import { crearJuego } from './juego.js';
+import { crearEsquina } from './esquina.js';
 import { LUGARES } from './data.js';
 import { FOTOS_EPOCA } from './fotosEpoca.js';
 import { computeBoundsTree, acceleratedRaycast } from '../vendor/three-mesh-bvh/index.module.js';
@@ -384,9 +385,10 @@ const AUTOR_HTML = () => `
     <p class="autor-links"><button type="button" class="boton" data-contacto>${t('Escribime')}</button> <a class="boton" href="https://gustavguez.com" target="_blank" rel="noopener">gustavguez.com</a></p>`;
 function showBienvenida() {
   // v54: el selector de idioma va arriba de todo (Gus: «en la bienvenida y en la UI un switch a inglés»)
-  $('#modal-cuerpo').innerHTML = `${selectorIdioma({ completo: true, enBienvenida: true })}<h2>${t('Montevideo amurallado')}</h2>${AUTOR_HTML()}<p class="credito">${t('El dibujo a tinta, la línea de tiempo y buena parte del método vienen del <a href="https://baires.mormon.garden" target="_blank" rel="noopener">visor de Buenos Aires de 1867</a> de @mormonnegro (<a href="https://github.com/mormonnegro/baires-interactivo" target="_blank" rel="noopener">código MIT</a>).')}</p><div class="empezar-pie"><button type="button" id="empezar" class="boton lleno">${t('Entrar al mapa')}</button></div>`;   // v52: fijo al pie (Gus: en el celular no se veía)
+  $('#modal-cuerpo').innerHTML = `${selectorIdioma({ completo: true, enBienvenida: true })}<h2>${t('Montevideo amurallado')}</h2>${AUTOR_HTML()}<p class="credito">${t('El dibujo a tinta, la línea de tiempo y buena parte del método vienen del <a href="https://baires.mormon.garden" target="_blank" rel="noopener">visor de Buenos Aires de 1867</a> de @mormonnegro (<a href="https://github.com/mormonnegro/baires-interactivo" target="_blank" rel="noopener">código MIT</a>).')}</p><div class="empezar-pie"><button type="button" id="empezar" class="boton lleno">${t('Entrar al mapa')}</button><button type="button" id="empezar-esquina" class="boton">${t('Ver tu esquina en 1810')}</button></div>`;   // v52: fijo al pie (Gus: en el celular no se veía)
   $('#modal').classList.add('abierto', 'bienvenida');
   // v47-49 (Gus): al entrar, la cámara gira y se acerca hasta quedar de frente a la Puerta de la Ciudadela
+  $('#empezar-esquina').onclick = () => { $('#modal').classList.remove('abierto', 'bienvenida'); esquina.abrir(); };
   $('#empezar').onclick = () => { $('#modal').classList.remove('abierto', 'bienvenida'); if (mode === 'aereo') irAPuerta(); };
 }
 
@@ -1317,16 +1319,44 @@ function replanoPorAnio(a) {
   const primera = !_clavePlano; _clavePlano = clave;
   if (primera) return;   // el de arranque ya está dibujado
   clearTimeout(_tPlano);
-  _tPlano = setTimeout(() => { const viejo = tinta.U.tPlano.value; tinta.ponerPlano(dibujarPlano(W, escalaPlano, { anio: a }), AREA); viejo?.dispose(); pedirDibujo(); }, 250);
+  _tPlano = setTimeout(() => { _tPlano = null; const viejo = tinta.U.tPlano.value; tinta.ponerPlano(dibujarPlano(W, escalaPlano, { anio: a }), AREA); viejo?.dispose(); pedirDibujo(); }, 250);
 }
-const app = { irALugar, alCambiarAnio: replanoPorAnio, W, tinta, grabado, camera, map, scene, labels, player, flyTo, toast, showInfo, pedirDibujo, setMode, escalaPlano,
+// ---------------------------------------------------------------- UNA FOTO DEL MAPA («Tu esquina en 1810», js/esquina.js)
+// Dibuja la escena desde otra cámara, con el tamaño pedido y siempre pintada y levantada, y la devuelve en un canvas.
+// La vista de la pantalla queda como estaba.
+function foto({ w, h, pos, mira, fov = 36 }) {
+  const c = camera.clone(), d = pos.distanceTo(mira), U = tinta.U, antes = [U.uColor.value, U.uAcostar.value, grabado.U.uColor.value], sombra = shadowSize, pr = renderer.getPixelRatio();
+  c.fov = fov; c.aspect = w / h; c.near = Math.max(1, d * 0.02); c.position.copy(pos); c.lookAt(mira); c.updateProjectionMatrix(); c.updateMatrixWorld();
+  U.uColor.value = 1; U.uAcostar.value = 0; grabado.U.uColor.value = 1;
+  orientarSol(1); medirLuz(); setShadowExtent(THREE.MathUtils.clamp(d * 0.9, 60, 700)); correrSuelo(THREE.MathUtils.clamp(140 / d, 0.08, 1));
+  sun.position.copy(mira).addScaledVector(sunDir, 900); sun.target.position.copy(mira);
+  renderer.setPixelRatio(isTouch ? 1.25 : 2); renderer.setSize(w, h, false); grabado.resize();
+  grabado.render(scene, c);
+  const out = document.createElement('canvas'); out.width = w; out.height = h;
+  const g = out.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(renderer.domElement, 0, 0, w, h);
+  [U.uColor.value, U.uAcostar.value, grabado.U.uColor.value] = antes;
+  setShadowExtent(sombra || 400);
+  renderer.setPixelRatio(pr); renderer.setSize(innerWidth, innerHeight); grabado.resize(); grabado.render(scene, camera);   // (sin esto se ve un cuadro en blanco)
+  pedirDibujo();
+  return { lienzo: out, enPantalla: (p) => { const v = p.clone().project(c); return [(v.x + 1) / 2 * w, (1 - v.y) / 2 * h]; } };
+}
+// el primer punto que toca un rayo, sólo contra lo que se ve en el año elegido
+function rayoVisible(desde, dir, largo = 2000) {
+  ray.set(desde, dir); ray.far = largo;
+  return ray.intersectObjects(mallasHover.filter(seVe), false)[0] ?? null;
+}
+const app = { foto, rayoVisible, alturaEn, capurro, fuentesHTML, anioVista: () => anioVista, planoListo: () => !_tPlano, cerrarInfo: () => $('#cerrar-info').onclick(),
+  caminarEn: (x, z, yaw) => { startWalk(false, new THREE.Vector3(x, 0, z)); player.yaw = yaw; player.pitch = 0.08; },
+  irALugar, alCambiarAnio: replanoPorAnio, W, tinta, grabado, camera, map, scene, labels, player, flyTo, toast, showInfo, pedirDibujo, setMode, escalaPlano,
   animators: W.animators, modo: () => mode, volando: () => !!fly, lienzo: labelRenderer.domElement, dentro: (p) => inPoly(p, W.intramuros), sombra: (k) => { sun.shadow.intensity = k; } };
 const interfaz = { app, ...crearInterfaz(app) };
+const esquina = crearEsquina(app, interfaz);
 W.ocupado = () => app.ocupado?.();
 setMode('aereo');
 $('#cargando').classList.add('oculto');
 // v46 (Gus: «en los 3 … tendría que haber una forma de reverlo»): «Sobre el autor y contacto» en el menú ⋯
 // v45 (Gus: «no aparece la ventana»): se muestra cada vez que se abre el mapa, no una sola vez por visitante
-if (!new URLSearchParams(location.search).has('sinbienvenida') && !saltarBienvenidaUnaVez()) showBienvenida();   // v54: no se repite al cambiar de idioma desde la interfaz
+// (un link a una esquina, #esquina=sarandi-650, va directo a ella)
+if (!esquina.abrirDelLink() && !new URLSearchParams(location.search).has('sinbienvenida') && !saltarBienvenidaUnaVez()) showBienvenida();   // v54: no se repite al cambiar de idioma desde la interfaz
 tick();
-window.__app = { irAPuerta, W, tinta, grabado, scene, Raycaster: THREE.Raycaster, interfaz, alturaEn, ir: (x, z, yaw = 0, pitch = 0.05) => { startWalk(false, new THREE.Vector3(x, 0, z)); player.yaw = yaw; player.pitch = pitch; }, camera, player, setMode, startWalk, flyTo, map, keys, step: (dt) => { for (const a of [...W.animators]) a(dt, 0); scene.updateMatrixWorld(); updateWalk(dt); }, act: () => doAction(), escondidos, juego, personajes: () => updatePersonajes(), prompt: () => currentAction && currentAction.etiqueta() };
+window.__app = { esquina, irAPuerta, W, tinta, grabado, scene, Raycaster: THREE.Raycaster, interfaz, alturaEn, ir: (x, z, yaw = 0, pitch = 0.05) => { startWalk(false, new THREE.Vector3(x, 0, z)); player.yaw = yaw; player.pitch = pitch; }, camera, player, setMode, startWalk, flyTo, map, keys, step: (dt) => { for (const a of [...W.animators]) a(dt, 0); scene.updateMatrixWorld(); updateWalk(dt); }, act: () => doAction(), escondidos, juego, personajes: () => updatePersonajes(), prompt: () => currentAction && currentAction.etiqueta() };

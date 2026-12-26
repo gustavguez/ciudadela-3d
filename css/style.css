@@ -144,7 +144,8 @@ body[data-modo="caminar"] #mira { display: block; }
 body[data-modo="caminar"] .solo-aereo, body[data-modo="aereo"] .solo-caminar { display: none; }
 body.tactil .solo-desktop { display: none; }
 body[data-modo="caminar"] #cartela #busca, body[data-modo="caminar"] #btn-plano, body[data-modo="caminar"] #btn-paseo, body[data-modo="caminar"] #btn-tiempo { display: none; }
-@media (max-width: 1350px) { #ayuda-aerea { display: none; } }
+@media (max-width: 1520px) { #ayuda-aerea { display: none; } }
+@media (max-width: 1500px) { #minimapa { bottom: calc(var(--g) + var(--sb) + 64px); } }   /* con «Tu esquina», la botonera llega hasta el minimapa */
 
 /* ---------- táctil ---------- */
 #touch-capa { position: fixed; inset: 0; z-index: 10; display: none; touch-action: none; }
@@ -327,3 +328,47 @@ body.con-tiempo #toast { top: calc(var(--g) + var(--st) + 120px); }
 .idioma.completo button { font-size: 14px; padding: 4px 12px; letter-spacing: .02em; }
 @media (max-width: 640px) { #cartela > .idioma { top: 7px; right: 9px; } .idioma button { padding: 2px 6px; font-size: 11px; } }
 body.tactil[data-modo="caminar"] #cartela > .idioma { display: none; }
+
+/* ---------- Tu esquina en 1810 (js/esquina.js) ---------- */
+#esquina { position: fixed; top: calc(var(--g) + var(--st)); right: calc(var(--g) + var(--sr)); bottom: calc(var(--g) + var(--sb) + 64px); width: min(400px, calc(100% - 2 * var(--g))); padding: 16px 20px; overflow: auto; z-index: 31; }
+#esquina[hidden] { display: none; }
+#esquina:not(:has(.titular)) { bottom: auto; overflow: visible; }
+#esquina .cerrar { position: absolute; right: 10px; top: 6px; border: 0; background: none; font-size: 28px; cursor: pointer; line-height: 1; padding: 4px 8px; }
+#esquina h2 { font-weight: 500; margin: 0 28px 10px 0; font-size: 24px; letter-spacing: .02em; line-height: 1.15; }
+#esquina form { position: relative; display: flex; gap: 8px; }
+#esquina input { flex: 1; min-width: 0; padding: 8px 10px; font-size: 16px; border: 1px solid var(--tinta); background: var(--papel-claro); border-radius: 0; -webkit-appearance: none; appearance: none; }
+#esquina input::placeholder { color: #2a221b88; font-style: italic; }
+#esquina form ul { position: absolute; left: 0; right: 0; top: calc(100% + 2px); margin: 0; padding: 4px 0; list-style: none; background: var(--papel); border: 1px solid var(--tinta); box-shadow: 0 8px 24px #0006; z-index: 2; max-height: 40vh; overflow: auto; }
+#esquina form li { padding: 9px 12px; cursor: pointer; }
+#esquina form li b { font-weight: 500; }
+#esquina form li small { display: block; font-size: 12.5px; font-style: italic; opacity: .8; }
+#esquina form li.sel, #esquina form li:hover { background: var(--papel-claro); }
+#esquina form li.vacio { cursor: default; font-size: 13.5px; font-style: italic; }
+#esquina p, #esquina li { font-size: 15px; line-height: 1.5; }
+#esquina h3 { margin: 16px 0 2px; font-weight: 500; font-size: 25px; line-height: 1.15; }
+#esquina h4 { margin: 14px 0 4px; font-weight: 500; font-variant: small-caps; letter-spacing: .1em; font-size: 15px; border-bottom: 1px solid #2a221b33; }
+#esquina .titular { margin: 4px 0 12px; font-size: 17px; }
+#esquina .badge { white-space: nowrap; vertical-align: 1px; line-height: 1.4; }
+#esquina .hechos, #esquina .cerca { margin: 12px 0; padding-left: 18px; }
+#esquina .hechos li { margin-bottom: 6px; }
+#esquina .cerca span { opacity: .8; font-style: italic; }
+#esquina .lamina { aspect-ratio: 1080 / 1350; display: grid; place-items: center; background: #e9dcc0; border: 1px solid var(--tinta); }
+#esquina .lamina img { display: block; width: 100%; height: auto; }
+#esquina .espera { font-style: italic; padding: 0 20px; text-align: center; }
+#esquina .acciones { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+#esquina .acciones[hidden] { display: none; }
+#esquina .boton { display: inline-block; padding: 9px 14px; min-height: 42px; border: 1px solid var(--tinta); background: var(--papel-claro); color: var(--tinta); text-decoration: none; font: inherit; font-size: 15px; cursor: pointer; }
+#esquina .boton.lleno, #esquina form .boton { background: var(--tinta); color: #f7eedb; }
+#esquina summary { cursor: pointer; font-variant: small-caps; letter-spacing: .1em; }
+.ancla.tu-esquina { z-index: 9999 !important; }
+.ancla.tu-esquina > .label.lugar { background: var(--rojo); border-color: var(--rojo); color: #fff6e2; font-size: 14px; }
+.ancla.tu-esquina > .palo, .ancla.tu-esquina > .palo::after { background: var(--rojo); }
+body.con-esquina .label.lugar:not(.tu-esquina *) { opacity: .75; }
+#modal .empezar-pie .boton + .boton { width: 100%; margin-top: 8px; padding: 10px; }
+@media (max-width: 640px) {
+  #esquina { top: auto; left: var(--g); right: var(--g); bottom: calc(var(--g) + var(--sb)); width: auto; max-height: 58vh; padding: 12px 16px; }
+  #esquina:not(:has(.titular)) { top: calc(var(--g) + var(--st)); bottom: auto; }
+  #esquina h2 { font-size: 19px; margin-bottom: 8px; }
+  #botones .panel { padding: 8px 7px; min-width: 38px; }
+  #botones, #botones .grupo { gap: 4px; }
+}

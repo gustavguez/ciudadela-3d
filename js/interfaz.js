@@ -109,7 +109,7 @@ export function crearInterfaz(app) {
     const n = norm(q); if (n.length < 2) return [];
     // «Sarandí y Treinta y Tres», «San Carlos esquina San Juan»
     const partes = q.split(/\s+(?:y|and|&|esq\.?|esquina|corner|e)\s+(?=[^y])/i);   // v54: también en inglés
-    const res = [];
+    const res = (app.buscarDireccion?.(q) || []);   // «Sarandí 650»: abre «Tu esquina en 1810» (js/esquina.js)
     if (partes.length >= 2) {
       for (let k = 1; k < partes.length; k++) {
         const a = calleDe(partes.slice(0, k).join(' y ')), b = calleDe(partes.slice(k).join(' y '));
@@ -136,6 +136,7 @@ export function crearInterfaz(app) {
   // y al elegir un resultado del buscador la cámara saltaba a una parada del paseo (o fallaba).
   function irResultado(r) {
     if (!r) return;
+    if (r.dir) { caja.value = ''; res = []; pintarLista(); caja.blur(); app.verEsquina(r.dir); return; }
     caja.value = ''; res = []; pintarLista(); caja.blur();
     if (acostada) ponerPlano(false);
     if (app.modo() !== 'aereo') app.setMode('aereo');
