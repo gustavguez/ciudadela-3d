@@ -89,6 +89,7 @@ function recorrer(o, alt = alturaEn) {
     if (c.userData.sinRelieve) continue;   // ya levantado al construirlo (los edificios de hoy, uno por uno)
     // lo que debe subir entero (un puente: pilares, tablero y barandas juntos) a la altura de un punto dado
     if (c.userData.entero) { const [ex, ez] = c.userData.entero; c.updateMatrixWorld(); const w = c.localToWorld(new THREE.Vector3(ex, 0, ez)); subir(c, alt(w.x, w.z)); continue; }
+    if (c.userData.deformar) { deformar(c, null, alt); continue; }   // un tramo corto de muro que tiene que seguir la pendiente de sus vecinos
     const ancho = anchoEnPlanta(c);
     if (ancho < 30) {                 // chico: entero, a la altura de su centro
       caja.setFromObject(c); const cx = (caja.min.x + caja.max.x) / 2, cz = (caja.min.z + caja.max.z) / 2;

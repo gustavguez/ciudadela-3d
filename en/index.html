@@ -115,9 +115,12 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=57">
+  <!-- Los módulos con ?v= son los que cambiaron: Cloudflare guarda los .js 4 h y así no se mezcla uno nuevo con uno viejo -->
   <script type="importmap">
-  { "imports": { "three": "./vendor/three/three.module.min.js", "three/addons/": "./vendor/three/addons/" } }
+  { "imports": { "three": "./vendor/three/three.module.min.js", "three/addons/": "./vendor/three/addons/",
+    "./js/data.js": "./js/data.js?v=57", "./js/world.js": "./js/world.js?v=57", "./js/relieve.js": "./js/relieve.js?v=57",
+    "./js/interfaz.js": "./js/interfaz.js?v=57", "./js/i18n_en.js": "./js/i18n_en.js?v=57" } }
   </script>
 </head>
 <body data-modo="aereo">
@@ -158,6 +161,7 @@
     <button id="btn-mapa" type="button" title="Minimap (M)">Minimap</button>
     <button id="btn-fuentes" type="button">How it was made and sources</button>
     <a id="lnk-acerca" href="https://ciudadela.gustavguez.com/en/about/">About the project</a>
+    <button id="btn-asalto" type="button">The 1807 assault</button>
     <button id="btn-autor" type="button">About the author and contact</button>
     <button id="btn-contacto" type="button">Report a mistake or suggest something</button>
   </div>
@@ -205,6 +209,6 @@
   <div id="toast"></div>
   <div id="cargando"><div class="cargando-caja"><b>Walled Montevideo</b><span>Getting ready…</span><i></i></div></div>
 
-  <script type="module" src="js/main.js?v=55"></script>
+  <script type="module" src="js/main.js?v=57"></script>
 </body>
 </html>

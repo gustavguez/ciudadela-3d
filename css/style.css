@@ -105,6 +105,13 @@ body.hoy #leyenda-hoy { opacity: 1; }
 #paseo #pz-salir { margin-left: auto; }
 #paseo .barra { height: 2px; margin-top: 10px; background: color-mix(in srgb, var(--tinta) 15%, transparent); }
 #paseo .barra i { display: block; height: 100%; background: var(--tinta); transition: width .3s linear; }
+/* el asalto de 1807 (js/asalto.js): la noche y el amanecer son un filtro sobre el dibujo */
+#paseo .supuesto { margin: 7px 0 0; font-size: 12.5px; line-height: 1.4; font-style: italic; opacity: .8; }
+#paseo button:disabled { opacity: .35; cursor: default; }
+#app canvas { transition: filter 1.8s; }
+body.asalto-noche #app canvas { filter: grayscale(.7) sepia(.4) hue-rotate(182deg) saturate(1.1) brightness(.56) contrast(1.08); }
+body.asalto-alba #app canvas { filter: sepia(.3) saturate(1.1) brightness(.82); }
+body.asalto #mas, body.asalto #busca, body.asalto #donde, body.asalto #botones .panel:not(#btn-color) { display: none; }
 body.paseo #minimapa, body.paseo #tiempo, body.paseo #leyenda-hoy { display: none !important; }
 
 /* ---------- etiquetas sobre la ciudad ---------- */
@@ -327,3 +334,4 @@ body.con-tiempo #toast { top: calc(var(--g) + var(--st) + 120px); }
 .idioma.completo button { font-size: 14px; padding: 4px 12px; letter-spacing: .02em; }
 @media (max-width: 640px) { #cartela > .idioma { top: 7px; right: 9px; } .idioma button { padding: 2px 6px; font-size: 11px; } }
 body.tactil[data-modo="caminar"] #cartela > .idioma { display: none; }
+#modal #empezar-asalto { display: block; width: 100%; margin: 8px 0 0; text-align: center; }

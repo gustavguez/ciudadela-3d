@@ -9,6 +9,7 @@ import {
 import * as TX from './textures.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { fachada } from './casas.js';
+import { buildAsalto } from './asalto.js';
 import { buildHoy2026 } from './hoy2026.js';
 import { buildPlaza2026 } from './plaza2026.js';
 import { buildEdificiosCentro } from './edificiosCentro.js';
@@ -179,6 +180,7 @@ export function buildWorld(scene, extra = {}) {
   // ---------------- TEJIDO URBANO ----------------
   buildCiudad();
   buildBarcos();
+  buildAsalto({ group, add, M, W, makeCannon });   // el asalto de 1807: sólo se ve en su recorrido
   // ---------------- HOY (2026) ----------------
   // v0.9: con los edificios de OpenStreetMap cargados, las casas de 1810 y de 1867 se van en 2026 y entran
   // los de hoy; no se levanta nada de OSM sobre lo que sigue en pie (js/hoy2026.js).
@@ -664,8 +666,9 @@ export function buildWorld(scene, extra = {}) {
     const { altura, ancho, parapeto } = MURALLAS;
     const tramos = [...MURALLAS.norte, ...MURALLAS.sur];
     for (const t of tramos) {
-      add(g, extrude(bandPolygon(t, ancho), 0, altura, M.stone), { solid: true, walk: true });
-      add(g, extrude(bandPolygon(t, 1.1, -(ancho / 2 - 0.55)), altura, altura + parapeto, M.stone), { solid: true });
+      const muro = add(g, extrude(bandPolygon(t, ancho), 0, altura, M.stone), { solid: true, walk: true });
+      const pret = add(g, extrude(bandPolygon(t, 1.1, -(ancho / 2 - 0.55)), altura, altura + parapeto, M.stone), { solid: true });
+      if (t === MURALLAS.sur[1]) W.tramoBrecha = [muro, pret];   // js/asalto.js lo cambia por el tramo con la brecha
       // escalinata interior en cada tramo (para subir al adarve) — CONJETURAL
     }
     // Foso seco del frente norte (v0.6): fondo, escarpa bajo el terreno y contraescarpa

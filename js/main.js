@@ -9,6 +9,7 @@ import { cargarRelieve, aplicarRelieve, alturaEn } from './relieve.js';
 import { sembrarPatios } from './patios.js';
 import { PERSONAJES, cuadro } from './personajes.js';
 import { crearJuego } from './juego.js';
+import { crearAsalto } from './asalto.js';
 import { LUGARES } from './data.js';
 import { FOTOS_EPOCA } from './fotosEpoca.js';
 import { computeBoundsTree, acceleratedRaycast } from '../vendor/three-mesh-bvh/index.module.js';
@@ -242,6 +243,7 @@ $('#btn-caminar').onclick = () => startWalk();
 $('#btn-certeza').onclick = () => toggleCerteza();
 $('#btn-fuentes').onclick = () => showFuentes();
 $('#btn-contacto').onclick = () => { $('#mas').hidden = true; $('#btn-mas').classList.remove('on'); showContacto(); };
+$('#btn-asalto').onclick = () => { $('#mas').hidden = true; $('#btn-mas').classList.remove('on'); asalto.empezar(); };
 $('#btn-autor').onclick = () => { $('#mas').hidden = true; $('#btn-mas').classList.remove('on'); showBienvenida(); };
 const alternarMapa = () => { const m = $('#minimapa'); const on = isTouch || innerWidth <= 640 ? document.body.classList.toggle('mapa-abierto') : !m.classList.toggle('oculto'); $('#btn-mapa').classList.toggle('activo', on); };
 $('#btn-mapa').onclick = alternarMapa;
@@ -384,9 +386,10 @@ const AUTOR_HTML = () => `
     <p class="autor-links"><button type="button" class="boton" data-contacto>${t('Escribime')}</button> <a class="boton" href="https://gustavguez.com" target="_blank" rel="noopener">gustavguez.com</a></p>`;
 function showBienvenida() {
   // v54: el selector de idioma va arriba de todo (Gus: «en la bienvenida y en la UI un switch a inglés»)
-  $('#modal-cuerpo').innerHTML = `${selectorIdioma({ completo: true, enBienvenida: true })}<h2>${t('Montevideo amurallado')}</h2>${AUTOR_HTML()}<p class="credito">${t('El dibujo a tinta, la línea de tiempo y buena parte del método vienen del <a href="https://baires.mormon.garden" target="_blank" rel="noopener">visor de Buenos Aires de 1867</a> de @mormonnegro (<a href="https://github.com/mormonnegro/baires-interactivo" target="_blank" rel="noopener">código MIT</a>).')}</p><div class="empezar-pie"><button type="button" id="empezar" class="boton lleno">${t('Entrar al mapa')}</button></div>`;   // v52: fijo al pie (Gus: en el celular no se veía)
+  $('#modal-cuerpo').innerHTML = `${selectorIdioma({ completo: true, enBienvenida: true })}<h2>${t('Montevideo amurallado')}</h2>${AUTOR_HTML()}<p class="credito">${t('El dibujo a tinta, la línea de tiempo y buena parte del método vienen del <a href="https://baires.mormon.garden" target="_blank" rel="noopener">visor de Buenos Aires de 1867</a> de @mormonnegro (<a href="https://github.com/mormonnegro/baires-interactivo" target="_blank" rel="noopener">código MIT</a>).')}</p><div class="empezar-pie"><button type="button" id="empezar" class="boton lleno">${t('Entrar al mapa')}</button> <button type="button" id="empezar-asalto" class="boton">${t('El asalto de 1807')}</button></div>`;   // v52: fijo al pie (Gus: en el celular no se veía)
   $('#modal').classList.add('abierto', 'bienvenida');
   // v47-49 (Gus): al entrar, la cámara gira y se acerca hasta quedar de frente a la Puerta de la Ciudadela
+  $('#empezar-asalto').onclick = () => asalto.empezar();
   $('#empezar').onclick = () => { $('#modal').classList.remove('abierto', 'bienvenida'); if (mode === 'aereo') irAPuerta(); };
 }
 
@@ -1140,7 +1143,7 @@ function drawPoly(pts, fill, stroke, close = true, lw = 1) {
   if (stroke) { mctx.strokeStyle = stroke; mctx.lineWidth = lw; mctx.stroke(); }
 }
 const mmLugares = Object.entries(W.groups)
-  .filter(([id, g]) => !skipLabels.has(id) && id !== 'murallas' && g.userData.info)
+  .filter(([id, g]) => !skipLabels.has(id) && !g.userData.recorrido && id !== 'cubo_sur_viejo' && id !== 'murallas' && g.userData.info)
   .map(([id, g]) => {
     const i = g.userData.info;
     const c = i.pos ? { x: i.pos[0], z: i.pos[1] } : new THREE.Box3().setFromObject(g).getCenter(new THREE.Vector3());
@@ -1322,11 +1325,14 @@ function replanoPorAnio(a) {
 const app = { irALugar, alCambiarAnio: replanoPorAnio, W, tinta, grabado, camera, map, scene, labels, player, flyTo, toast, showInfo, pedirDibujo, setMode, escalaPlano,
   animators: W.animators, modo: () => mode, volando: () => !!fly, lienzo: labelRenderer.domElement, dentro: (p) => inPoly(p, W.intramuros), sombra: (k) => { sun.shadow.intensity = k; } };
 const interfaz = { app, ...crearInterfaz(app) };
+const asalto = app.asalto = crearAsalto(app, interfaz);   // el asalto inglés de 1807 (js/asalto.js)
 W.ocupado = () => app.ocupado?.();
 setMode('aereo');
 $('#cargando').classList.add('oculto');
 // v46 (Gus: «en los 3 … tendría que haber una forma de reverlo»): «Sobre el autor y contacto» en el menú ⋯
 // v45 (Gus: «no aparece la ventana»): se muestra cada vez que se abre el mapa, no una sola vez por visitante
-if (!new URLSearchParams(location.search).has('sinbienvenida') && !saltarBienvenidaUnaVez()) showBienvenida();   // v54: no se repite al cambiar de idioma desde la interfaz
+const pideAsalto = new URLSearchParams(location.search).get('recorrido') === '1807';   // enlace directo: ?recorrido=1807
+if (pideAsalto) { saltarBienvenidaUnaVez(); asalto.empezar(); }
+else if (!new URLSearchParams(location.search).has('sinbienvenida') && !saltarBienvenidaUnaVez()) showBienvenida();   // v54: no se repite al cambiar de idioma desde la interfaz
 tick();
-window.__app = { irAPuerta, W, tinta, grabado, scene, Raycaster: THREE.Raycaster, interfaz, alturaEn, ir: (x, z, yaw = 0, pitch = 0.05) => { startWalk(false, new THREE.Vector3(x, 0, z)); player.yaw = yaw; player.pitch = pitch; }, camera, player, setMode, startWalk, flyTo, map, keys, step: (dt) => { for (const a of [...W.animators]) a(dt, 0); scene.updateMatrixWorld(); updateWalk(dt); }, act: () => doAction(), escondidos, juego, personajes: () => updatePersonajes(), prompt: () => currentAction && currentAction.etiqueta() };
+window.__app = { asalto, irAPuerta, W, tinta, grabado, scene, Raycaster: THREE.Raycaster, interfaz, alturaEn, ir: (x, z, yaw = 0, pitch = 0.05) => { startWalk(false, new THREE.Vector3(x, 0, z)); player.yaw = yaw; player.pitch = pitch; }, camera, player, setMode, startWalk, flyTo, map, keys, step: (dt) => { for (const a of [...W.animators]) a(dt, 0); scene.updateMatrixWorld(); updateWalk(dt); }, act: () => doAction(), escondidos, juego, personajes: () => updatePersonajes(), prompt: () => currentAction && currentAction.etiqueta() };

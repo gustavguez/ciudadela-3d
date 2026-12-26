@@ -128,6 +128,12 @@ export const FUENTES = {
   S70: { titulo: 'Puerto de Montevideo (artículo, copia de Wikipedia en español)', autor: 'Wikipedia en español (vía Hispanopedia)', url: 'https://es.hispanopedia.com/wiki/Puerto_de_Montevideo', tipo: 'texto', nota: 'Consultado el 25/11/2026. Primera piedra de las obras del puerto moderno el 18/7/1901; inauguración el 25/8/1909.' },
   S71: { titulo: 'OpenStreetMap: el puerto de Montevideo (grúas, tanques, escollera, muelle, cinta y vías)', autor: 'Colaboradores de OpenStreetMap (licencia ODbL)', url: 'https://www.openstreetmap.org/relation/2747806', tipo: 'datos', nota: 'API 0.6 (map.json) bajada el 26/11/2026; filtrado en data/fuentes/osm_puerto_2026-11-26.json y pasado al modelo con tools/puerto.mjs. OSM da el lugar de cada grúa (no el tipo ni el tamaño), la planta de tanques, escollera y muelle, y el trazado de las vías.' },
   S72: { titulo: 'Fotografías y grabados de época de Montevideo (1857-1954), en las fichas de los lugares', autor: 'Centro de Fotografía de Montevideo (CdF) y Biblioteca Nacional, vía Wikimedia Commons', url: 'https://commons.wikimedia.org/wiki/Category:Images_from_Centro_de_Fotograf%C3%ADa_de_Montevideo', tipo: 'foto', nota: 'Dominio público. Cada imagen lleva en la ficha su fecha según la fuente, su enlace a Commons y, si es del CdF, a su catálogo. Se eligen según el año de la línea de tiempo (js/fotosEpoca.js).' },
+  // --- el asalto de 1807 (S73 queda para «Tu esquina en 1810», que va en otra rama) ---
+  S74: { titulo: 'London Gazette Extraordinary n.º 16019 (13 abr. 1807): partes de Auchmuty y Stirling, con las listas de bajas', autor: 'Samuel Auchmuty y Charles Stirling (Montevideo, febrero de 1807)', url: 'https://www.thegazette.co.uk/London/issue/16019/data.pdf', tipo: 'texto', nota: 'Fuente primaria británica. La copia digital se lee mal en algunas cifras; las bajas del asalto se controlaron sumándolas contra el total impreso.' },
+  S75: { titulo: 'The Autobiography of Lieutenant-General Sir Harry Smith, cap. I', autor: 'Harry Smith, oficial del 95 (ed. 1902; Project Gutenberg)', url: 'https://gutenberg.org/files/57094/57094-h/57094-h.htm', tipo: 'texto', nota: 'Testigo del asalto. Escribió sus memorias años después. Por la brecha entraban sólo tres hombres a la par.' },
+  S76: { titulo: 'La toma de Montevideo por los británicos (ponencia, III Seminario de Ciudades Fortificadas, 2007)', autor: 'Carlos A. Bauzá Araújo', url: 'https://cidadesfortificadas.paginas.ufsc.br/files/2011/03/2007_3sem_palestra_La-toma-de-Montevideo-por-los-britanicos.pdf', tipo: 'texto', nota: 'Traduce los partes y las crónicas de The Times de abril de 1807.' },
+  S77: { titulo: 'En los 200 años de la invasión inglesa al Plata (Humanidades, año VI, n.º 1, 2006)', autor: 'Oscar Abadie-Aicardi', url: 'https://dialnet.unirioja.es/descarga/articulo/2943678.pdf', tipo: 'texto', nota: 'Cita a Francisco Bauzá y a Pérez Castellano, que no se consultaron en forma directa.' },
+  S78: { titulo: 'Battle of Montevideo (1807)', autor: 'Wikipedia en inglés', url: 'https://en.wikipedia.org/wiki/Battle_of_Montevideo_(1807)', tipo: 'texto', nota: 'Consultada el 26/12/2026: la muerte del capitán Renny y el fin de la ocupación en septiembre de 1807.' },
   S31: { titulo: 'Montevideo antiguo. Tradiciones y recuerdos (t. 1)', autor: 'Isidoro De María (1887-95; ed. 1957)', url: 'https://archive.org/stream/montevideo-antiguo-tomo-1-isidoro-de-maria-1957/MONTEVIDEO%20ANTIGUO%20TOMO%201%20%20Isidoro%20de%20Maria%201957_djvu.txt', tipo: 'texto', nota: 'Dominio público. ~300 casas de azotea de un piso y ~60 de alto hacia 1800; feria en la plaza; calles de tierra.' },
   S32: { titulo: 'Memoria histórica del Hospital de Caridad de Montevideo', autor: 'Comisión del Hospital (s. XIX)', url: 'https://archive.org/stream/b30471059/b30471059_djvu.txt', tipo: 'texto', nota: 'Lote de media cuadra al N con 50 varas de fondo; capilla iniciada en 1796.' },
   // --- v0.5 ---
@@ -373,6 +379,13 @@ export const LUGARES = [
     descripcion: 'Remate sur del frente de tierra, sobre el Río de la Plata, en la Rambla Gran Bretaña y Treinta y Tres. Hoy hay una reconstrucción sobre restos originales (S13). En 1810 estaba en obra.',
   },
   {
+    // Diámetro: 18 m, el único publicado (del cubo de hoy, que del Pozo levantó sobre éste). Alto: SUPUESTO, menor que
+    // el del nuevo (7,5 m) porque en 1770 ya lo juzgaban demasiado bajo.
+    id: 'cubo_sur_viejo', anios: [1761, 1808], nombre: 'Cubo del Sur viejo', tipo: 'cubo', pos: [-388, 355.8], forma: 'redondo', radio: 9, altura: 5.5,
+    fechas: 'Empezado en 1761 y modificado en 1770; en 1807 amenazaba ruina.', certeza: 'conjetural', fuentes: ['S42', 'S9'],
+    descripcion: 'El cubo anterior al que levantó José del Pozo desde 1808 sobre el mismo lugar. El plano de Luffman de 1807 (S42) dibuja ahí un cubo redondo. Medidas supuestas.',
+  },
+  {
     id: 'bovedas', anios: [1794, null], nombre: 'Las Bóvedas', tipo: 'bovedas', desde: [-119.9, -444.6], hasta: [-306.8, -460.6], cantidad: 34, profundidad: 14, altura: 8,
     fechas: '1794-1806. Dos explotaron en 1815; desaparecieron a inicios del s. XX; quedan dos en la Rambla 25 de Agosto y J. C. Gómez.', certeza: 'aproximado', fuentes: ['S3', 'S9', 'S13', 'S26'],
     descripcion: '34 casamatas a prueba de bomba en línea sobre la bahía, desde el Cubo del Norte hacia el oeste unas "dos cuadras" (S26). Cada una de ~16 × 6 × 4 varas (≈13,5 × 5 × 3,5 m) con muros de 3 varas; muro exterior de ~8 m y cubierta en terraza artillada (S9, S26). Usadas como cuarteles y depósitos.',
@@ -538,4 +551,78 @@ export const PASEO = {
     { id: 'porton_san_juan', t: [-284, 221], az: 60, dist: 110, alto: 50 },
     { id: 'parque_artilleria', t: [-178, 199], az: 70, dist: 110, alto: 50 },
   ],
+};
+
+// ---------------------------------------------------------------------
+// EL ASALTO DE 1807 (js/asalto.js). Guion aprobado por Gus el 26/12/2026, para los 220 años (3/2/2027).
+// Las piezas se ven sólo durante el recorrido (en 1807), y nunca en la línea de tiempo.
+//  - Distancias: del parte de Auchmuty (S74): 600 yardas ≈ 549 m del muro y 1.000 yardas ≈ 914 m del
+//    baluarte sureste de la Ciudadela. Direcciones: del plano de Luffman (S42), que es esquemático.
+//  - La brecha: en el tramo de MURALLAS.sur que va del Portón de San Juan al río (S74, S42); el punto es aproximado.
+//  - No se dibujan soldados ni recorridos por las calles: ninguna fuente consultada da las calles.
+// camaras: p = cámara y t = punto que se mira (metros, la altura se cuenta desde el suelo del blanco); vuelo y
+// espera en segundos. `anio` cambia la línea de tiempo en ese tramo.
+// ---------------------------------------------------------------------
+export const ASALTO = {
+  anio: 1807,
+  brecha: { desde: 28, pie: 4.7, ancho: 3 },   // desde: metros desde el Portón de San Juan (SUPUESTO, mitad del tramo). pie: 15-16 pies de salto hacia adentro (S76). ancho: tres hombres a la par (S75), unos 3 m
+  bateriaSur: [215, 400],          // a 549 m de la brecha; Luffman la pone unos 6° más al sur, que en el modelo es la orilla
+  bateriaCiudadela: [1028, 90],    // a 914 m del baluarte sureste
+  calleBrecha: [-248.7, 178.2],    // un punto de la calle Brecha de hoy (OSM, data/calles_osm.json)
+  // Barcos: a unas dos millas de la ciudad (S74). El lugar exacto, el número y el dibujo son SUPUESTOS.
+  barcos: [[900, 2560, 1.3, 2.7], [1090, 2690, 1.35, 2.9], [1290, 2600, 1.3, 2.6], [1180, 2440, 1.0, 2.8], [1480, 2720, 1.35, 3.0], [1420, 2480, 1.0, 2.7], [760, 2700, 1.0, 2.8]],
+  paradas: [
+    { titulo: 'La flota', fecha: 'Desde el 18 de enero de 1807', ficha: 'asalto_flota', carteles: ['asalto_flota'], ver: ['flota'],
+      texto: 'Los británicos desembarcaron el 18 de enero cerca de Punta Carretas. La escuadra de Stirling fondeó a unas dos millas de la ciudad. El agua era poca y los barcos no podían acercarse lo suficiente para batir las murallas: el sitio se hizo desde tierra.',
+      supuesto: 'El lugar exacto, la cantidad y el dibujo de los barcos.',
+      camaras: [{ p: [1560, 95, 3010], t: [900, 0, 2150], vuelo: 5, espera: 15 }] },
+    { titulo: 'Los cañones contra la Ciudadela', fecha: '25 al 28 de enero', ficha: 'asalto_bateria_ciudadela', carteles: ['asalto_bateria_ciudadela', 'ciudadela'], ver: ['bateriaCiudadela'], fuego: 'bateriaCiudadela',
+      texto: 'El 25 abrieron fuego cuatro cañones de 24 libras y dos morteros. El 28 se sumó una batería de seis cañones, a unos 900 metros del baluarte sureste de la Ciudadela. El parapeto cayó, pero la muralla casi no sufrió.',
+      supuesto: 'La forma de la batería y su punto exacto. La del 25 no se dibuja: el parte no dice dónde estaba.',
+      camaras: [{ p: [1072, 17, 128], t: [990, 0, 86], vuelo: 5, espera: 8 }, { p: [420, 85, 190], t: [90, 0, 50], vuelo: 5, espera: 7 }] },
+    { titulo: 'El punto débil', fecha: 'Fines de enero y comienzos de febrero', ficha: 'asalto_bateria_sur', carteles: ['asalto_bateria_sur', 'asalto_brecha', 'porton_san_juan', 'cubo_sur_viejo'], ver: ['bateriaSur'], fuego: 'bateriaSur', abre: true,
+      texto: 'Entonces cambiaron de blanco. Seis cañones, a unos 550 metros, apuntaron al tramo de muralla que iba del Portón de San Juan al río. Ahí se abrió la brecha.',
+      supuesto: 'El punto exacto de la batería y de la brecha.',
+      camaras: [{ p: [262, 17, 432], t: [180, 0, 390], vuelo: 5, espera: 6 }, { p: [-215, 48, 345], t: [-305, 3, 246], vuelo: 6, espera: 7 }] },
+    { titulo: 'La noche del 2 de febrero', fecha: '2 de febrero', ficha: 'asalto_cueros', carteles: ['asalto_cueros'], ver: ['bateriaSur', 'brecha', 'cueros'], luz: 'noche',
+      texto: 'El gobernador Pascual Ruiz Huidobro no contestó la intimación a rendirse. Durante la noche, los defensores taparon la brecha con cueros.',
+      supuesto: 'La forma de la barrera de cueros.',
+      camaras: [{ p: [-279, 13, 272], t: [-312, 4, 242], vuelo: 3.5, espera: 13 }] },
+    { titulo: 'El asalto', fecha: '3 de febrero, antes de que aclarara', ficha: 'asalto_brecha', carteles: ['asalto_brecha'], ver: ['bateriaSur', 'brecha', 'cueros'], luz: 'noche', sinCuerosDesde: 1,
+      texto: 'Atacaron antes de que aclarara. En la oscuridad confundieron los cueros con la muralla y pasaron un cuarto de hora bajo fuego, hasta que el capitán Renny encontró la brecha. Murió al subirla. Harry Smith, que estuvo ahí, contó que sólo entraban tres hombres a la par.',
+      supuesto: 'La forma de la brecha y de los escombros.',
+      camaras: [{ p: [-240, 24, 320], t: [-309, 4, 245], vuelo: 3, espera: 8 }, { p: [-303, 12, 251], t: [-322, 3, 230], vuelo: 5, espera: 2 }, { p: [-341, 17, 209], t: [-312, 4, 241], vuelo: 5, espera: 6 }] },
+    { titulo: 'El Portón de San Pedro', fecha: '3 de febrero, antes de que aclarara', ficha: 'asalto_san_pedro', carteles: ['porton_san_pedro'], ver: ['brecha'], luz: 'noche',
+      texto: 'En la otra punta de la muralla, el regimiento 87 tenía que esperar a que le abrieran el portón desde adentro. No esperó: escaló el muro.',
+      supuesto: 'La forma del portón y el lugar por donde escalaron.',
+      camaras: [{ p: [330, 130, 90], t: [60, 0, -40], vuelo: 5, espera: 0 }, { p: [55, 38, -245], t: [-58, 2, -199], vuelo: 5, espera: 9 }] },
+    { titulo: 'El amanecer', fecha: '3 de febrero de 1807', ficha: 'asalto_amanecer', carteles: ['matriz', 'ciudadela'], ver: ['brecha'], luz: 'alba',
+      texto: 'Los rifleros subieron al techo de la iglesia y desde ahí tiraron sobre la Ciudadela, que se rindió poco después de aclarar. El asalto les costó a los británicos 118 muertos y unos 280 heridos. Auchmuty calculó unos 800 muertos y 500 heridos entre los defensores. La ocupación duró hasta septiembre. En la Ciudad Vieja, una calle todavía se llama Brecha.',
+      supuesto: 'En 1807 la iglesia estaba en obra: se ve como la muestra el mapa hacia 1810.',
+      camaras: [{ p: [-415, 62, -5], t: [-300, 14, -40], vuelo: 6, espera: 8 }, { p: [-140, 70, 60], t: [40, 0, 0], vuelo: 6, espera: 8 }, { p: [-338, 88, 262], t: [-240, 0, 170], vuelo: 5, espera: 10, anio: 2026, rotulo: 'La calle Brecha, hoy' }] },
+  ],
+  fichas: {
+    asalto_flota: { nombre: 'La escuadra de Stirling', certeza: 'conjetural', fuentes: ['S74', 'S76'], fechas: 'Enero y febrero de 1807.',
+      descripcion: 'El parte del contralmirante Charles Stirling dice que fondeó frente a la bahía Chico, a unas dos millas de la ciudad. La lista de bajas nombra, entre otros, al Diadem, Ardent, Raisonable, Lancaster, Unicorn, Medusa, Daphne, Howe, Charwell, Pheasant, Encounter y Staunch. Desembarcaron cañones y unos 800 marineros e infantes de marina.',
+      nota: 'Los barcos dibujados son genéricos: su lugar exacto, su número y su forma son supuestos. No llevan bandera porque ninguna fuente consultada describe cuál izaban.' },
+    asalto_bateria_ciudadela: { nombre: 'Batería contra la Ciudadela', certeza: 'aproximado', fuentes: ['S74', 'S76', 'S42'], fechas: '28 de enero de 1807.',
+      descripcion: 'Seis cañones de 24 libras a mil yardas (unos 914 metros) del baluarte sureste de la Ciudadela, según el parte de Auchmuty. La dirección sale del plano de Luffman, que es un esquema.',
+      nota: 'El parapeto de tierra, los cestones y las plataformas son supuestos. Las líneas de tiro repiten las que dibuja Luffman.' },
+    asalto_bateria_sur: { nombre: 'Batería que abrió la brecha', certeza: 'aproximado', fuentes: ['S74', 'S76', 'S42'], fechas: 'Fines de enero o comienzos de febrero de 1807.',
+      descripcion: 'Seis cañones a seiscientas yardas (unos 549 metros) del muro que unía el portón del sur con el río, según el parte de Auchmuty. Luffman la dibuja con sus líneas de tiro hasta la brecha.',
+      nota: 'El plano de Luffman la pone un poco más al sur, en lo que acá es la orilla: se la corrió hasta tierra firme, a la misma distancia. La forma de la batería es supuesta.' },
+    asalto_brecha: { nombre: 'La brecha', certeza: 'aproximado', fuentes: ['S74', 'S42', 'S75', 'S76', 'S9'], fechas: '3 de febrero de 1807.',
+      descripcion: 'Estaba en el muro entre el Portón de San Juan y el río: el tramo lo dan el parte de Auchmuty y el plano de Luffman. Harry Smith contó que entraban sólo tres hombres a la par. Un corresponsal escribió que, después de trepar, había que saltar de 15 a 16 pies (unos 4,7 metros) hacia adentro.',
+      nota: 'El punto exacto dentro del tramo, el contorno y los escombros son supuestos. El título del plano de Luffman pone 20 de enero; los partes dan el 3 de febrero, que es la fecha que se usa.' },
+    asalto_cueros: { nombre: 'La barrera de cueros', certeza: 'conjetural', fuentes: ['S74', 'S76'], fechas: 'Noche del 2 al 3 de febrero de 1807.',
+      descripcion: 'El parte de Auchmuty dice que los defensores taparon la brecha con cueros durante la noche, y que en la oscuridad los atacantes la confundieron con la muralla sana.',
+      nota: 'Que existió está documentado. Cómo estaba armada no: acá son cueros apilados, por suposición.' },
+    asalto_san_pedro: { nombre: 'El regimiento 87 en el Portón de San Pedro', certeza: 'aproximado', fuentes: ['S74', 'S76'], fechas: '3 de febrero de 1807.',
+      descripcion: 'El 87 esperaba junto al portón del norte a que las tropas de la brecha se lo abrieran. Escaló las murallas y entró antes. El portón del norte se identifica acá con el de San Pedro.',
+      nota: 'Las fuentes no dicen por qué punto del muro subieron: no se dibuja.' },
+    asalto_amanecer: { nombre: 'La rendición y las bajas', certeza: 'documentado', fuentes: ['S74', 'S76', 'S77', 'S78'], fechas: '3 de febrero de 1807.',
+      descripcion: 'La lista británica del asalto suma 118 muertos y unos 280 heridos. Para los defensores, Auchmuty calculó 800 muertos y 500 heridos; Francisco Bauzá da 400 muertos y más de 300 heridos, y Pérez Castellano también da 400 muertos. Bauzá cuenta 560 muertos británicos.',
+      nota: 'Las cifras no coinciden: el recorrido usa las del parte. A Bauzá y a Pérez Castellano se los cita a través de Abadie-Aicardi (S77).' },
+  },
+  plano: { archivo: 'fotos/luffman_1807.jpg', pie: 'Plano de John Luffman con las baterías, sus líneas de tiro y la brecha.', autor: 'John Luffman, Londres, 17 de abril de 1807', licencia: 'Dominio público; imagen de la Biblioteca Nacional de Uruguay', url: 'https://bibliotecadigital.bibna.gub.uy/jspui/handle/123456789/5577' },
 };
