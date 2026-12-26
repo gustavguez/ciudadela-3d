@@ -44,6 +44,7 @@ SOFTWARE.
 - **S34**, calles de la Intendencia de Montevideo (vía github.com/maxm/mvdgis): `fuentes/hoy/`, `data/hoy.json`.
 - **S35**, curvas de nivel (github.com/liber-dovat/mapa-topologico): `fuentes/relieve/`, `data/relieve.json`.
 - **S56**, edificios de OpenStreetMap, © colaboradores de OpenStreetMap, licencia ODbL 1.0 (https://www.openstreetmap.org/copyright): `data/fuentes/osm_edificios_2026-11-25.json`, `data/osm2026.json`. Se usan sólo para el año 2026 de la línea de tiempo.
+- **S73**, números de puerta de Montevideo: Intendencia de Montevideo e IDE Uruguay, Licencia de Datos Abiertos del Uruguay (con atribución), vía OpenAddresses y Overture Maps (release 2026-12-16.0): `data/fuentes/overture_direcciones_2026-12-16.json`, `data/direcciones.json`.
 - Las fotos de `fotos/` llevan cada una su licencia en su `.json`.
 
 

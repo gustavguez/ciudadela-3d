@@ -226,6 +226,19 @@ Gus revisa caminando con el celular y ve todo. Antes de publicar, recorrer de ce
   `css/acerca.css`); si cambia un dato que dicen (fechas, fuentes), corregirlas también. `robots.txt` y
   `sitemap.xml` en la raíz: sumar ahí cada página nueva.
 
+- **«Tu esquina en 1810» (v56, 26/12/2026, Gus: «ese sí lo vamos a mergear y promocionar»):** `js/esquina.js`. Se pone una
+  dirección o una esquina de Ciudad Vieja, el mapa vuela ahí, dice qué había hacia 1810 (cada frase con su certeza) y arma una
+  imagen de 1080 × 1350 con la misma vista en 1810 y en 2026 para descargar o compartir.
+  - Direcciones: `data/direcciones.json` (S73; `tools/direcciones_bajar.py` → `tools/direcciones.mjs`), con la dirección hacia adentro
+    del lote. El número que no figura se cambia por el más cercano de la misma vereda, y se avisa.
+  - `queHabia()` sale de js/data.js. NUNCA dice qué casa había en un número: no hay registro casa por casa de 1810. Las
+    direcciones con restos de muralla (S13, `RESTOS`) mandan sobre el trazado del modelo; a menos de 40 m de la muralla dice «el borde
+    de la ciudad», porque el trazado puede errar unas decenas de metros.
+  - `foto()` en main.js dibuja la escena desde otra cámara y tamaño sin tocar la vista. La cámara se elige en 2026, donde una
+    torre puede tapar el lugar.
+  - Links: `/#esquina=sarandi-650` abre el mapa ahí. Lo que se comparte es `/esquina/#sarandi-650` (en inglés `/en/your-corner/`), que
+    tiene su propia vista previa en las redes (`img/og-esquina.jpg`) y pasa al mapa. Las dos páginas se editan a mano.
+
 ## 4. Publicar
 
 Se publica como Artifact (https://claude.ai/artifact/26gTs2uiDTLYcDdiVtcDTx), desde una copia en el scratchpad:
