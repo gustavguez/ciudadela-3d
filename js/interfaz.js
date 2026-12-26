@@ -88,7 +88,7 @@ export function crearInterfaz(app) {
   { const ya = new Set(entradas.map((e) => e.id));
     for (const l of app.labels) {
       if (l.kind !== 'lugar' || ya.has(l.grupo)) continue; ya.add(l.grupo);
-      const g = W.groups[l.grupo], I = g?.userData.info; if (!I?.nombre) continue;
+      const g = W.groups[l.grupo], I = g?.userData.info; if (!I?.nombre || g.userData.recorrido) continue;
       entradas.push({ tipo: 'lugar', id: l.grupo, n: t(I.nombre), sub: t(I.fechas || ''), c: [l.o.position.x, l.o.position.z], texto: norm(I.nombre + ' ' + t(I.nombre) + ' ' + (I.otrosNombres || []).join(' ')) });
     } }
   const calles = [];
@@ -208,6 +208,7 @@ export function crearInterfaz(app) {
     rotulo.textContent = a;
     const fuera = [];
     for (const [id, g] of Object.entries(W.groups)) {
+      if (g.userData.recorrido) { g.visible = false; continue; }   // piezas de un recorrido (js/asalto.js): las prende él
       const an = g.userData.info?.anios; if (!an) continue;
       // anios: [desde, hasta] o una lista de tramos [[desde, hasta], …] (la Puerta se fue y volvió)
       const tramos = Array.isArray(an[0]) ? an : [an];
@@ -288,6 +289,7 @@ export function crearInterfaz(app) {
     PZ.fase = 'vuelo'; PZ.t = 0; mostrar();
   }
   function empezar() {
+    app.asalto?.salir();
     if (app.modo() !== 'aereo') app.setMode('aereo');
     if (acostada) ponerPlano(false);
     PZ.on = true; PZ.pausa = false;
@@ -326,5 +328,5 @@ export function crearInterfaz(app) {
 
   // dónde está el centro de la vista, en latitud y longitud (para el pie de «Fuentes»)
   app.latLonVista = () => aLatLon(map.target.x, map.target.z);
-  return { ponerColor, ponerHoy, ponerPlano, ponerAnio, paseo: PZ };
+  return { ponerColor, ponerHoy, ponerPlano, ponerAnio, paseo: PZ, salirPaseo: () => PZ.on && salir() };
 }

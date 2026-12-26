@@ -22,6 +22,9 @@ U = {
 'Misiones: el modo juego': 'Missions: the game mode',
 'Misiones': 'Missions',
 'Paseo: un vuelo por los lugares importantes': 'Tour: a flight over the main places',
+'El asalto de 1807': 'The 1807 assault',
+'Supuesto:': 'Assumed:', 'Salir': 'Exit',
+'La calle Brecha, hoy': 'Calle Brecha today',
 'Paseo': 'Tour',
 'Ver en color (K)': 'See in colour (K)',
 'Ver en color': 'See in colour',
@@ -225,7 +228,7 @@ U.update({
 
 # Nombres propios que quedan en español a propósito (regla de Gus: «ojo con los nombres históricos»).
 # No se traducen y no figuran como «falta traducir».
-NOMBRES = ['Ciudadela de Montevideo', 'Puerta de la Ciudadela', 'Batería de San Juan', 'Batería de San Rafael',
+NOMBRES = ['Cubo del Sur viejo', 'Ciudadela de Montevideo', 'Puerta de la Ciudadela', 'Batería de San Juan', 'Batería de San Rafael',
   'Batería de Santo Tomás', 'Batería de San Joaquín', 'Batería de Nuestra Señora del Carmen', 'Batería de San Carlos',
   'Batería de San Ruperto', 'Batería de San Francisco', 'Batería de San Antonio', 'Portón de San Pedro', 'Portón de San Juan',
   'Baluarte de San Pascual', 'Baluarte de San Luis', 'Baluarte de San Sebastián', 'Parque de Artillería (Batería de N. S. del Rosario)',

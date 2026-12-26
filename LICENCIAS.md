@@ -50,3 +50,8 @@ SOFTWARE.
 ## Imágenes de época (fotos/epoca/, v51)
 
 51 fotografías y grabados de Montevideo (1857-1954) bajados de Wikimedia Commons, todos marcados como dominio público; la mayoría son digitalizaciones del Centro de Fotografía de Montevideo (CdF). La lista con el enlace de cada una está en `js/fotosEpoca.js` (campos `url` y `catalogo`). Fuente S72.
+
+## Plano de Luffman (fotos/luffman_1807.jpg, v57)
+
+Plano de Montevideo de John Luffman, Londres, 1807. Dominio público; la imagen digital es de la Biblioteca Nacional de
+Uruguay (fuente S42 en `js/data.js`). Se muestra reducida en las fichas del recorrido del asalto de 1807.

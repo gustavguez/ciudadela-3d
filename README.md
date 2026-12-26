@@ -31,6 +31,9 @@ y **de dónde sale**.
   Fuerte de San José y de vuelta por el sur), da una vuelta lenta y cuenta qué era. Se puede pausar, saltar, abrir la
   ficha o bajarse. Si se arrastra la vista, se pausa. Las paradas están en `PASEO` de `js/data.js`. Reemplaza al juego
   «¿Dónde queda?» de la v0.5.
+- **El asalto de 1807** (v57, en el menú ⋯ o con `?recorrido=1807`): siete paradas sobre el sitio y el asalto británico a
+  Montevideo, del 18 de enero al 3 de febrero de 1807. Cada parada dice qué es supuesto. Los datos están en `ASALTO` de
+  `js/data.js` y el recorrido en `js/asalto.js`.
 - **⋯**: ir a un lugar, la capa **Qué es dato y qué supuesto** (`C`), el minimapa (`M`) y **Cómo está hecho y fuentes**.
 - Interacciones a pie: la Puerta de la Ciudadela, el puente levadizo, los portones de San Pedro y San Juan, el cañonazo
   de cierre y las fichas de la capilla, los aljibes, la Matriz, el Cabildo y otros.
