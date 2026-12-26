@@ -9,7 +9,7 @@ import { cargarRelieve, aplicarRelieve, alturaEn } from './relieve.js';
 import { sembrarPatios } from './patios.js';
 import { PERSONAJES, cuadro } from './personajes.js';
 import { crearJuego } from './juego.js';
-import { crearEsquina } from './esquina.js';
+import { crearEsquina } from './esquina.js?v=57';
 import { LUGARES } from './data.js';
 import { FOTOS_EPOCA } from './fotosEpoca.js';
 import { computeBoundsTree, acceleratedRaycast } from '../vendor/three-mesh-bvh/index.module.js';
@@ -1311,6 +1311,9 @@ addEventListener('resize', () => {
 
 // la interfaz de la v0.5 (js/interfaz.js)
 // El plano que calca el suelo se redibuja cuando cambia lo que estaba (después de 1833 sin murallas, etc.)
+// v57: el iPhone tiene un tope de memoria para los canvas y tarda en liberarlos solo: el que ya no se usa se achica a 0
+// (el plano viejo, ~32 MB, antes de dibujar el nuevo)
+function soltarLienzo(c) { if (c?.getContext) c.width = c.height = 0; }
 let _clavePlano = '', _tPlano = null;
 function replanoPorAnio(a) {
   anioVista = a;
@@ -1319,18 +1322,19 @@ function replanoPorAnio(a) {
   const primera = !_clavePlano; _clavePlano = clave;
   if (primera) return;   // el de arranque ya está dibujado
   clearTimeout(_tPlano);
-  _tPlano = setTimeout(() => { _tPlano = null; const viejo = tinta.U.tPlano.value; tinta.ponerPlano(dibujarPlano(W, escalaPlano, { anio: a }), AREA); viejo?.dispose(); pedirDibujo(); }, 250);
+  _tPlano = setTimeout(() => { _tPlano = null; const viejo = tinta.U.tPlano.value; soltarLienzo(viejo?.image); viejo?.dispose(); tinta.ponerPlano(dibujarPlano(W, escalaPlano, { anio: a }), AREA); pedirDibujo(); }, 250);
 }
 // ---------------------------------------------------------------- UNA FOTO DEL MAPA («Tu esquina en 1810», js/esquina.js)
 // Dibuja la escena desde otra cámara, con el tamaño pedido y siempre pintada y levantada, y la devuelve en un canvas.
 // La vista de la pantalla queda como estaba.
-function foto({ w, h, pos, mira, fov = 36 }) {
+function foto({ w, h, pos, mira, fov = 36, nitidez = isTouch ? 1.25 : 2 }) {
   const c = camera.clone(), d = pos.distanceTo(mira), U = tinta.U, antes = [U.uColor.value, U.uAcostar.value, grabado.U.uColor.value], sombra = shadowSize, pr = renderer.getPixelRatio();
+  if (renderer.getContext().isContextLost()) throw new Error('WebGL en pausa');   // (si no, saldría una imagen vacía sin aviso)
   c.fov = fov; c.aspect = w / h; c.near = Math.max(1, d * 0.02); c.position.copy(pos); c.lookAt(mira); c.updateProjectionMatrix(); c.updateMatrixWorld();
   U.uColor.value = 1; U.uAcostar.value = 0; grabado.U.uColor.value = 1;
   orientarSol(1); medirLuz(); setShadowExtent(THREE.MathUtils.clamp(d * 0.9, 60, 700)); correrSuelo(THREE.MathUtils.clamp(140 / d, 0.08, 1));
   sun.position.copy(mira).addScaledVector(sunDir, 900); sun.target.position.copy(mira);
-  renderer.setPixelRatio(isTouch ? 1.25 : 2); renderer.setSize(w, h, false); grabado.resize();
+  renderer.setPixelRatio(nitidez); renderer.setSize(w, h, false); grabado.resize();
   grabado.render(scene, c);
   const out = document.createElement('canvas'); out.width = w; out.height = h;
   const g = out.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(renderer.domElement, 0, 0, w, h);
@@ -1345,7 +1349,7 @@ function rayoVisible(desde, dir, largo = 2000) {
   ray.set(desde, dir); ray.far = largo;
   return ray.intersectObjects(mallasHover.filter(seVe), false)[0] ?? null;
 }
-const app = { foto, rayoVisible, alturaEn, capurro, fuentesHTML, anioVista: () => anioVista, planoListo: () => !_tPlano, cerrarInfo: () => $('#cerrar-info').onclick(),
+const app = { foto, soltarLienzo, rayoVisible, alturaEn, capurro, fuentesHTML, anioVista: () => anioVista, planoListo: () => !_tPlano, cerrarInfo: () => $('#cerrar-info').onclick(),
   caminarEn: (x, z, yaw) => { startWalk(false, new THREE.Vector3(x, 0, z)); player.yaw = yaw; player.pitch = 0.08; },
   irALugar, alCambiarAnio: replanoPorAnio, W, tinta, grabado, camera, map, scene, labels, player, flyTo, toast, showInfo, pedirDibujo, setMode, escalaPlano,
   animators: W.animators, modo: () => mode, volando: () => !!fly, lienzo: labelRenderer.domElement, dentro: (p) => inPoly(p, W.intramuros), sombra: (k) => { sun.shadow.intensity = k; } };

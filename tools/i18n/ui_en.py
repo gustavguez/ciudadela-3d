@@ -282,7 +282,7 @@ U.update({
 'El {n} no figura entre los números de hoy: te mostramos el más cercano.': '{n} is not among today\'s numbers: we show you the nearest one.',
 'Dibujando el antes y el ahora…': 'Drawing the before and after…',
 'Qué quedaba cerca': 'What was nearby',
-'No se pudo dibujar la imagen en este equipo.': 'The image could not be drawn on this device.',
+'Probar de nuevo': 'Try again', 'No se pudo dibujar la imagen en este equipo.': 'The image could not be drawn on this device.',
 '{lugar}: arriba, hacia 1810; abajo, hoy': '{lugar}: above, around 1810; below, today',
 'Compartir': 'Share', 'Descargar imagen': 'Download image', 'Copiar link': 'Copy link', 'Copiá el link:': 'Copy the link:', 'Link copiado.': 'Link copied.',
 'Ver en 2026': 'See in 2026', 'Ver en 1810': 'See in 1810', 'Caminar ahí': 'Walk there',

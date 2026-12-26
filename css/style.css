@@ -355,6 +355,8 @@ body.tactil[data-modo="caminar"] #cartela > .idioma { display: none; }
 #esquina .lamina { aspect-ratio: 1080 / 1350; display: grid; place-items: center; background: #e9dcc0; border: 1px solid var(--tinta); }
 #esquina .lamina img { display: block; width: 100%; height: auto; }
 #esquina .espera { font-style: italic; padding: 0 20px; text-align: center; }
+#esquina .espera small { display: block; margin-top: 10px; font-size: 12px; opacity: .7; }
+#esquina .cabeza { position: sticky; top: -16px; margin: -16px -20px 0; padding: 16px 20px 8px; background: var(--papel); z-index: 3; }
 #esquina .acciones { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
 #esquina .acciones[hidden] { display: none; }
 #esquina .boton { display: inline-block; padding: 9px 14px; min-height: 42px; border: 1px solid var(--tinta); background: var(--papel-claro); color: var(--tinta); text-decoration: none; font: inherit; font-size: 15px; cursor: pointer; }
@@ -369,6 +371,17 @@ body.con-esquina .label.lugar:not(.tu-esquina *) { opacity: .75; }
   #esquina { top: auto; left: var(--g); right: var(--g); bottom: calc(var(--g) + var(--sb)); width: auto; max-height: 58vh; padding: 12px 16px; }
   #esquina:not(:has(.titular)) { top: calc(var(--g) + var(--st)); bottom: auto; }
   #esquina h2 { font-size: 19px; margin-bottom: 8px; }
+  #esquina .cabeza { top: -12px; margin: -12px -16px 0; padding: 12px 16px 8px; }
+  /* v57 (Gus, desde el iPhone): con un lugar elegido, la ficha ocupa media pantalla y el buscador de arriba y la botonera se
+     guardan (la ficha ya tiene el suyo): queda más mapa a la vista. `dvh` descuenta la barra del navegador */
+  #esquina:has(.titular) { max-height: 50vh; max-height: 50dvh; }
+  #esquina:has(.titular) h2 { display: none; }
+  #esquina:has(.titular) form { margin-right: 32px; }
+  #esquina:has(.titular) .cerrar { right: 6px; top: 12px; }
+  #esquina h3 { margin-top: 6px; font-size: 21px; }
+  #esquina .titular { font-size: 15.5px; margin-bottom: 8px; }
+  #esquina .lamina:not(.lista) { aspect-ratio: auto; min-height: 88px; padding: 10px 0; }
+  body.con-esquina:has(#esquina .titular) :is(#busca, #donde, #botones) { display: none; }
   #botones .panel { padding: 8px 7px; min-width: 38px; }
   #botones, #botones .grupo { gap: 4px; }
 }
