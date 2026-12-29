@@ -313,6 +313,7 @@ Se publica como Artifact (https://claude.ai/artifact/26gTs2uiDTLYcDdiVtcDTx), de
     `userData.quieto`, aparece cuando llega la onda, sin crecer. Con prefers-reduced-motion no hay animación.
     Gus: «hacerlo para cada cambio de año, no solo en 2026»: la onda sale siempre (aro claro, y `saltito` en lo que sigue en pie). Los controles de la
     línea de tiempo pasan por `pedirAnio` (js/interfaz.js), que espera a que la onda llegue; `ponerAnio` cambia en el momento.
+    Gus: «cuando se mueve, quiero 1 onda sola, no varias»: al arrastrar cambian sólo el año y el hito escritos, y la ciudad cambia al soltar.
   - Falta: probar en un teléfono real; fechas con fuente firme para la Aduana y el Templo Inglés.
 - Caché: Cloudflare guarda los .js 4 horas. Si se cambian js/main.js y js/tinta.js a la vez, subir el `?v=` en index.html, en/index.html, artifact.html y en el import de tinta.js, para que no se mezcle uno nuevo con uno viejo.
 - Puerto (Gus: «del puerto usá Google también»): los depósitos ya vienen de Google Open Buildings; grúas y muelles necesitan Overpass por el navegador de Gus (el dispositivo estaba desconectado el 25/11 a las 17:40).
