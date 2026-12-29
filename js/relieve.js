@@ -53,6 +53,14 @@ function grilla(G, H, x, z, tope = Infinity) {
   return ((a * (1 - u) + b * u) * (1 - v) + (c * (1 - u) + d * u) * v) / 10 * K;
 }
 
+/** El suelo de hoy como textura (metros), para el dibujo: { tex, area: x0, z0, 1/ancho, 1/alto }, o null sin relieve. */
+export function texturaAltura() {
+  const g = G2 || G, h = H2 || H; if (!g) return null;
+  const d = new Uint16Array(g.nx * g.nz); for (let i = 0; i < d.length; i++) d[i] = THREE.DataUtils.toHalfFloat(h[i] / 10 * K);
+  const tex = new THREE.DataTexture(d, g.nx, g.nz, THREE.RedFormat, THREE.HalfFloatType); tex.minFilter = tex.magFilter = THREE.LinearFilter; tex.unpackAlignment = 1; tex.needsUpdate = true;
+  return { tex, area: [g.x0 - g.paso / 2, g.z0 - g.paso / 2, 1 / (g.nx * g.paso), 1 / (g.nz * g.paso)] };
+}
+
 const caja = new THREE.Box3(), tam = new THREE.Vector3();
 function anchoEnPlanta(o) { caja.setFromObject(o); if (caja.isEmpty()) return 0; caja.getSize(tam); return Math.hypot(tam.x, tam.z); }
 
@@ -94,6 +102,7 @@ function recorrer(o, alt = alturaEn) {
     if (c.userData.sinRelieve) continue;   // ya levantado al construirlo (los edificios de hoy, uno por uno)
     // lo que debe subir entero (un puente: pilares, tablero y barandas juntos) a la altura de un punto dado
     if (c.userData.entero) { const [ex, ez] = c.userData.entero; c.updateMatrixWorld(); const w = c.localToWorld(new THREE.Vector3(ex, 0, ez)); subir(c, alt(w.x, w.z)); continue; }
+    if (c.userData.seguir) { deformar(c, null, alt); continue; }   // chico, pero apoyado en la pendiente de punta a punta (la boca y las barandas del Mausoleo)
     const ancho = anchoEnPlanta(c);
     if (ancho < 30) {                 // chico: entero, a la altura de su centro
       caja.setFromObject(c); const cx = (caja.min.x + caja.max.x) / 2, cz = (caja.min.z + caja.max.z) / 2;

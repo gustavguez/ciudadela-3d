@@ -276,12 +276,14 @@ export const PUERTA = {
   anios: [[1746, 1877], [1959, null]],
   fechas: 'c. 1746-1760 (portada de la Ciudadela). Desmontada 1877; rearmada 1892 en la Escuela de Artes y Oficios; trasladada a Plaza Independencia 1959-1960.',
   certeza: 'documentado',
-  fuentes: ['S1', 'S4', 'S5', 'S8', 'S11'],
+  fuentes: ['S1', 'S4', 'S5', 'S8', 'S11', 'S16', 'S56'],
   descripcion:
     'Portada de piedra con vano de arco, dos columnas toscanas sobre pedestales, entablamento, ' +
     'frontón curvo con una pequeña abertura en arco en su cúspide, remate central y dos jarrones ' +
     'laterales. En el centro, la tarja con el escudo de armas de la Corona (sustituido por una ' +
-    'ventana en 1892 y hoy por una lápida lisa).',
+    'ventana en 1892 y hoy por una lápida lisa). Desde 1959 se dibuja donde la ubica OpenStreetMap (S56), entre las dos ' +
+    'calzadas de Juncal: una pasa por delante y la otra por detrás. En el modelo queda a unos 35 m de la de 1810, y las ' +
+    'fuentes hablan de pocos metros (S1, S16): alguna de las dos posiciones tiene ese error.',
   medidas: { anchoTotal: 9.0, vanoAncho: 3.6, vanoAlto: 4.8, entreEjesColumnas: 6.6, pedestal: 1.4, columnaTope: 7.8, entablamento: [7.8, 8.8], fronton: 10.8, remate: 12.2 },
   notasMedidas:
     'Medidas estimadas por proporciones en S4 (1868) y S5 (actual), usando personas como escala. ' +

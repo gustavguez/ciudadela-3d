@@ -60,6 +60,21 @@ const CIELO = /* glsl */ `
     return c;
   }`;
 
+// ---- Lo que aparece y lo que se va al cambiar de año (js/aparecer.js). `t` es el tiempo desde que la onda pasó por el punto.
+// uNace: 0 quieto · 1 llega (crece desde el suelo y rebota) · 2 se va (se hunde).
+export const VERTICE_NACE = /* glsl */ `
+  uniform float uNace; uniform float uReloj; uniform vec4 uOnda; uniform sampler2D tAlto; uniform vec4 uAlto;
+  float tNace(vec2 xz) { return uReloj - min(distance(xz, uOnda.xy) * uOnda.z, uOnda.w); }
+  vec4 nacer(vec4 w) {
+    if (uNace < 0.5) return w;
+    float t = tNace(w.xz), s;
+    if (uNace > 1.5) s = 1.0 - smoothstep(-0.32, 0.0, t);
+    else { float k = clamp(t / 1.15, 0.0, 1.0); s = k <= 0.0 ? 0.0 : mix(1.0 - exp(-6.8 * k) * cos(10.0 * k), 1.0, smoothstep(0.8, 1.0, k)); }
+    float g = texture2D(tAlto, (w.xz - uAlto.xy) * uAlto.zw).r, h = w.y - g;
+    if (h > 0.35) w.y = g + 0.35 * min(s, 1.0) + (h - 0.35) * s;   // el suelo y lo que está enterrado no se mueven
+    return w;
+  }`;
+
 const COMUN = /* glsl */ `
   uniform vec3 uPaper; uniform vec3 uInk; uniform vec3 uSombra; uniform float uColor; uniform float uFlat; uniform float uVerde;
   uniform sampler2D tPlano; uniform vec4 uArea; uniform float uAcostar; uniform float uTipo;
@@ -138,31 +153,35 @@ export function crearTinta() {
     uColor: { value: 0 }, uVerde: { value: 1 }, uFlat: { value: 0.6 }, tPlano: { value: null }, uArea: { value: new THREE.Vector4(0, 0, 1, 1) }, uAcostar: { value: 0 },
     tHoy: { value: null }, uHoy: { value: 0 }, uRojo: { value: new THREE.Color(0.66, 0.17, 0.1) },
     uSol: { value: new THREE.Vector3(0, 1, 0) }, uTiempo: { value: 0 }, tOrilla: { value: null }, uOrilla: { value: new THREE.Vector4(0, 0, 1, 1) },
+    uReloj: { value: 1e3 }, uOnda: { value: new THREE.Vector4() }, tAlto: { value: null }, uAlto: { value: new THREE.Vector4(0, 0, 1, 1) },
   };
   const hechos = new WeakSet();
 
-  function preparar(m) {
+  function preparar(m, nace = 0) {
     if (!m || hechos.has(m) || !m.isMeshLambertMaterial) return m;
     hechos.add(m);
     const tipo = TIPOS[m.userData.tipo] ?? (m.map ? TIPOS.pintado : TIPOS.crudo);
     m.onBeforeCompile = (sh) => {
-      Object.assign(sh.uniforms, U); sh.uniforms.uTipo = { value: tipo }; sh.uniforms.uSinPlano = { value: m.userData.sinPlano ? 1 : 0 };
+      Object.assign(sh.uniforms, U); sh.uniforms.uTipo = { value: tipo }; sh.uniforms.uNace = { value: nace }; sh.uniforms.uSinPlano = { value: m.userData.sinPlano ? 1 : 0 };
       sh.vertexShader = sh.vertexShader
-        .replace('#include <common>', `#include <common>\n${COMUN}`)
+        .replace('#include <common>', `#include <common>\n${COMUN}\n${VERTICE_NACE}\n varying float vNace;`)
         .replace('#include <project_vertex>', /* glsl */ `
           vec4 tw = vec4(transformed, 1.0);
           #ifdef USE_INSTANCING
             tw = instanceMatrix * tw;
           #endif
           tw = modelMatrix * tw;
+          vNace = uNace < 0.5 ? 1.0 : uNace > 1.5 ? -tNace(tw.xz) : tNace(tw.xz);
+          tw = nacer(tw);
           // acostada: la ciudad se aplasta sobre el plano (modo «Plano»). El suelo queda apenas debajo.
           if (uAcostar > 0.0) { float suelo = (uTipo > 3.5 && uTipo < 6.5) || uTipo > 7.5 && uTipo < 8.5 ? 1.0 : 0.0; tw.y = mix(tw.y, suelo > 0.5 ? -0.3 : max(tw.y * 0.01, 0.0), uAcostar); }
           vMundo = tw.xyz;
           vec4 mvPosition = viewMatrix * tw;
           gl_Position = projectionMatrix * mvPosition;`);
       sh.fragmentShader = sh.fragmentShader
-        .replace('#include <common>', `#include <common>\n${COMUN}\n${FRAG}\nuniform float uSinPlano;`)
+        .replace('#include <common>', `#include <common>\n${COMUN}\n${FRAG}\nuniform float uSinPlano; varying float vNace;`)
         .replace('#include <opaque_fragment>', /* glsl */ `
+          if (vNace < 0.0) discard;   // la onda todavía no llegó (o ya pasó, para lo que se va)
           // acostada del todo, sólo queda el plano
           if (uAcostar > 0.97 && !((uTipo > 3.5 && uTipo < 6.5) || (uTipo > 7.5 && uTipo < 8.5))) discard;
           float base = max(dot(diffuseColor.rgb, vec3(0.3333)), 0.03);

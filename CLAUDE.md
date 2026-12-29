@@ -304,6 +304,13 @@ Se publica como Artifact (https://claude.ai/artifact/26gTs2uiDTLYcDdiVtcDTx), de
   - **Licencia de S80 SIN CONFIRMAR:** no se encontró escrita. Preguntarla a la Intendencia antes de publicar.
   - Relieve: `relieve_hoy.json` llegaba a x = 1600 y caía a cero en x = 1477 (el borde de la consulta de OSM): un barranco de hasta 45 m, los «picos». Ahora llega a x = 2450, con suelo (`ESTE_HOY` en js/data.js). De 1860 a 2025 la altura sigue cortada ahí (`alturaSiglo` en js/relieve.js), porque en esos años no hay suelo dibujado más al este. La grilla de 1810 no cambió.
   - S74 a S78 están reservadas para el asalto de 1807 (PR 6): por eso las de acá empiezan en S79. Los módulos que cambian llevan `?v=` en el importmap de index.html.
+  - La Puerta de hoy (Gus: «pasan 2 calles, una por delante y otra por detrás»): desde 1959 `ubicarPuerta` (js/main.js) la pone donde la marca
+    OSM, en la isla entre las dos calzadas de Juncal (`isla` en suelo2026.json: ejes de OSM, borde SUPUESTO). Queda a 35 m de la de 1810 y las
+    fuentes dicen «pocos metros»: diferencia sin resolver, dicha en la ficha. Entre 1959 y 2025 se ve una sola calzada (S34 trae un solo eje).
+  - Mausoleo (Gus: «la escalera está en el aire»): ya no sube de una pieza. Lo que lleva `userData.seguir` se apoya en la pendiente de punta a punta.
+  - Lo nuevo aparece con rebote (Gus: «como de elástico… que no sea algo brusco»): js/aparecer.js y `uNace` en js/tinta.js. Una onda sale del
+    centro de la vista; lo que se va se hunde y lo que llega crece. Es sólo del dibujo. Un material que no pasa por la tinta, o una malla con
+    `userData.quieto`, aparece cuando llega la onda, sin crecer. Con prefers-reduced-motion no hay animación.
   - Falta: probar en un teléfono real; fechas con fuente firme para la Aduana y el Templo Inglés.
 - Caché: Cloudflare guarda los .js 4 horas. Si se cambian js/main.js y js/tinta.js a la vez, subir el `?v=` en index.html, en/index.html, artifact.html y en el import de tinta.js, para que no se mezcle uno nuevo con uno viejo.
 - Puerto (Gus: «del puerto usá Google también»): los depósitos ya vienen de Google Open Buildings; grúas y muelles necesitan Overpass por el navegador de Gus (el dispositivo estaba desconectado el 25/11 a las 17:40).

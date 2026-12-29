@@ -137,7 +137,7 @@ export function queHabia(P, W, capurro) {
 
   // qué quedaba cerca (en línea recta)
   const vecinos = cerca.filter((c) => c.L !== aca && c.L.certeza !== 'conjetural' && !DE_LA_MURALLA.has(c.L.id) && c.d > 2).map((c) => ({ n: t(FRASE[c.L.id]), d: c.d, c: c.L.certeza, f: c.L.fuentes }));
-  if (!['ciudadela', 'foso'].includes(tipo)) vecinos.push({ n: t(FRASE.puerta), d: Math.hypot(q[0], q[1]), c: 'documentado', f: PUERTA.fuentes });
+  if (!['ciudadela', 'foso'].includes(tipo)) vecinos.push({ n: t(FRASE.puerta), d: Math.hypot(q[0], q[1]), c: 'documentado', f: PUERTA.fuentes.filter((s) => s !== 'S56') });
   if (!['muralla', 'borde'].includes(tipo) && !(aca && DE_LA_MURALLA.has(aca.id))) vecinos.push({ n: t('la muralla'), d: muralla, c: 'aproximado', f: MURALLAS.fuentes });
   const lista = vecinos.sort((a, b) => a.d - b.d).slice(0, 3).filter((v) => v.d < 400);
   const metros = (d) => (d < 20 ? t('a pocos metros') : t('a unos {m} m', { m: Math.round(d / 10) * 10 }));

@@ -11,7 +11,7 @@
 // =====================================================================
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { flat, rng } from './geom.js';
+import { extrude, flat, rng } from './geom.js';
 import { alturaHoy } from './relieve.js';
 
 const mat = (tipo, opts) => { const m = new THREE.MeshLambertMaterial(opts); m.userData.tipo = tipo; return m; };
@@ -24,6 +24,8 @@ export function sueloMedido(data, g, add, calzada) {
     const gs = lista.map(([p, ...h]) => flat(p, y, m, h).geometry); if (!gs.length) continue;
     const me = new THREE.Mesh(mergeGeometries(gs), m); me.receiveShadow = true; add(g, me, { walk: true });
   }
+  // la isla de la Puerta, entre las dos calzadas de Juncal (tools/suelo2026.py): los ejes son de OSM; el borde y el cordón, SUPUESTOS
+  if (data.isla) { const i = extrude(data.isla, -0.5, 0.3, mat('piedra', { color: 0xdedad2 })); i.castShadow = false; add(g, i, { walk: true }); }
 }
 
 export function buildArbolado2026(data, { group }) {

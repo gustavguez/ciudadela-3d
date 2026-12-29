@@ -114,7 +114,7 @@ U = {
 'Abrir la puerta del balcón': 'Open the balcony door', 'Cerrar la puerta del balcón': 'Close the balcony door',
 'Toda la ciudad': 'The whole town',
 'No está en el modelo. Probá con una calle, una esquina («Sarandí y Ituzaingó») o un lugar.': 'Not in the model. Try a street, a corner («Sarandí and Ituzaingó») or a place.',
-'Dentro de la Ciudadela': 'Inside the Ciudadela',
+'Dentro de la Ciudadela': 'Inside the Ciudadela', 'Donde estaba la Ciudadela': 'Where the Ciudadela stood',
 'Junto a la Ciudadela, fuera de la muralla': 'Next to the Ciudadela, outside the wall',
 'Extramuros': 'Outside the walls',
 'Dentro de la manzana, cerca de {n} (hoy {hoy})': 'Inside the block, near {n} (today {hoy})',

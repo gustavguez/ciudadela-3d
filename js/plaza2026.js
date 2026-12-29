@@ -68,7 +68,7 @@ export function buildPlaza2026(data, { group, add, W }) {
   // alturas (m), de abajo arriba; suman 17 con la estatua. Reparto medido a ojo en fotos (S59): APROXIMADO.
   const H0 = 1.4, H1 = 2.6, H2 = 0.4, H3 = 2.3, H4 = 2.0, H5 = 1.9, HE = 5.8;
   let y = 0;
-  add(mon, box(10.0, H0, 6.4, granito, 0, y, 0), { solid: true }); y += H0;          // cimiento (desde 1977 queda dentro de las gradas)
+  add(mon, box(10.0, H0 + 1, 6.4, granito, 0, y - 1, 0), { solid: true }); y += H0;          // cimiento (desde 1977 queda dentro de las gradas)
   for (let k = 0; k < 3; k++) mon.add(box(10.6 - k * 0.3, 0.16, 7.0 - k * 0.3, granitoOsc, 0, y - 0.48 + k * 0.16, 0));   // escalones del zócalo
   add(mon, box(10.0, H1, 6.4, granito, 0, y, 0), { solid: true }); y += H1;          // zócalo
   mon.add(box(8.4, H2, 5.4, granitoOsc, 0, y, 0)); y += H2;                           // moldura
@@ -99,7 +99,9 @@ export function buildPlaza2026(data, { group, add, W }) {
   });
   const MM = new THREE.Group(); MM.position.set(cx, 0, cz); MM.rotation.y = -ang; gMau.add(MM);
   // gradas alrededor del monumento: 4 escalones de 0,35 m (fotos S59)
-  for (let i = 0; i < 4; i++) add(MM, box(16.6 - i * 1.4, 0.35, 12.6 - i * 1.4, granito, eu, i * 0.35, ev), { solid: i === 0, walk: true });
+  // (la plaza baja unos 2 m a lo largo del mausoleo: la primera grada, las barandas y la mastaba siguen bajo el piso
+  // para que del lado bajo no queden en el aire)
+  for (let i = 0; i < 4; i++) { const pie = i ? 0 : 1.6; add(MM, box(16.6 - i * 1.4, 0.35 + pie, 12.6 - i * 1.4, granito, eu, i * 0.35 - pie, ev), { solid: i === 0, walk: true }); }
   // escalinatas, una a cada lado del monumento: bajan de oeste a este hacia la cámara, bajo las gradas.
   // El terreno no se excava: la boca de cada escalinata es un «pozo» de stencil. Primero la boca marca
   // los píxeles donde se ve el piso de la plaza en esa abertura; después ahí se borra la profundidad y
@@ -116,13 +118,18 @@ export function buildPlaza2026(data, { group, add, W }) {
   const enPozo = (m) => Object.assign(m, { stencilWrite: true, stencilRef: 1, stencilFunc: THREE.EqualStencilFunc, stencilZPass: THREE.KeepStencilOp });
   const pPel = enPozo(mat('piedra', { color: 0xb2b0aa })), pCont = enPozo(mat('piedra', { color: 0x83817c })), pPared = enPozo(mat('piedra', { color: 0x96948f })),
     pOscuro = enPozo(mat('crudo', { color: 0x1d1b19 }));
-  const enPozoMesh = (o, orden) => { o.renderOrder = orden; o.castShadow = false; o.receiveShadow = false; o.frustumCulled = false; return o; };
+  // Gus, 29/12/2026: «la escalera está en el aire». Antes todo el mausoleo subía de una pieza a la altura del monumento. Ahora la boca,
+  // las paredes y las barandas siguen el piso de punta a punta (userData.seguir) y cada peldaño queda a nivel, a la altura de su lugar.
+  const sigue = (o) => { o.userData.seguir = true; return o; };
+  const tira = (w, h, d, m, x, y, z) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d, Math.max(1, Math.round(w / 3)), 1, Math.max(1, Math.round(d / 3))), m); b.position.set(x, y + h / 2, z); b.castShadow = b.receiveShadow = true; return sigue(b); };
+  const enPozoMesh = (o, orden) => { o.renderOrder = orden; o.castShadow = false; o.receiveShadow = false; o.frustumCulled = false; o.userData.quieto = true; return o; };
   for (const s of [-1, 1]) {
     const vc = s * (vi + vo) / 2, an = vo - vi;
     // la boca (y la misma forma para borrar la profundidad)
-    const gB = new THREE.PlaneGeometry(u1 - u0, an); gB.rotateX(-Math.PI / 2);
-    for (const [m, o] of [[mBoca, 20], [mBorra, 21]]) { const q = enPozoMesh(new THREE.Mesh(gB, m), o); q.position.set((u0 + u1) / 2, yB, vc); MM.add(q); }
+    const gB = new THREE.PlaneGeometry(u1 - u0, an, 10, 3); gB.rotateX(-Math.PI / 2);
+    for (const [m, o] of [[mBoca, 20], [mBorra, 21]]) { const q = sigue(enPozoMesh(new THREE.Mesh(gB.clone(), m), o)); q.position.set((u0 + u1) / 2, yB, vc); MM.add(q); }
     const pozo = (w, h, d, m, x, y, z) => { const b = enPozoMesh(new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m), 22); b.position.set(x, y + h / 2, z); MM.add(b); };
+    const pared = (w, h, d, m, x, y, z) => MM.add(enPozoMesh(tira(w, h, d, m, x, y, z), 22));
     // peldaños: cada uno es un bloque macizo hasta el fondo, con la contrahuella más oscura
     for (let k = 0; k < pasos; k++) {
       const a0 = u0 + k * huella, yT = yB - (k + 1) * sube;
@@ -132,25 +139,25 @@ export function buildPlaza2026(data, { group, add, W }) {
     pozo(desc, 0.4, an, pPel, u1 - desc / 2, yB - hondo - 0.4, vc);                    // descanso de abajo
     // paredes de granito a los dos lados y al fondo, desde la boca hasta abajo
     const fondo = yB - hondo - 0.4, altoP = yB - fondo + 0.02;
-    pozo(u1 - u0 + 0.6, altoP, 0.3, pPared, (u0 + u1) / 2, fondo, vc - an / 2 - 0.15);
-    pozo(u1 - u0 + 0.6, altoP, 0.3, pPared, (u0 + u1) / 2, fondo, vc + an / 2 + 0.15);
-    pozo(0.3, altoP, an, pPared, u1 + 0.15, fondo, vc);
-    pozo(0.3, altoP, an, pPared, u0 - 0.15, fondo, vc);
+    pared(u1 - u0 + 0.6, altoP, 0.3, pPared, (u0 + u1) / 2, fondo, vc - an / 2 - 0.15);
+    pared(u1 - u0 + 0.6, altoP, 0.3, pPared, (u0 + u1) / 2, fondo, vc + an / 2 + 0.15);
+    pared(0.3, altoP, an, pPared, u1 + 0.15, fondo, vc);
+    pared(0.3, altoP, an, pPared, u0 - 0.15, fondo, vc);
     // abajo, en el descanso: la entrada a la cámara, del lado del monumento (lugar y tamaño: SUPUESTOS)
     const ladoIn = vc - s * (an / 2 + 0.0) + s * 0.01;
     pozo(2.4, 2.6, 0.05, pOscuro, u1 - desc / 2, yB - hondo, ladoIn);
     // baranda de granito alrededor de la boca, del lado de afuera y en el fondo (fotos S59)
-    add(MM, box(u1 - u0 + 0.6, 0.95, 0.5, granito, (u0 + u1) / 2, 0, s * (vo + 0.25)), { solid: true });
-    add(MM, box(0.5, 0.95, an + 1.0, granito, u1 + 0.25, 0, vc), { solid: true });
-    add(MM, box(u1 - u0 + 0.6, 0.35, 0.4, granito, (u0 + u1) / 2, 0, s * (vi - 0.2)));   // cordón del lado del monumento
+    add(MM, tira(u1 - u0 + 0.6, 1.55, 0.5, granito, (u0 + u1) / 2, -0.6, s * (vo + 0.25)), { solid: true });
+    add(MM, tira(0.5, 1.55, an + 1.0, granito, u1 + 0.25, -0.6, vc), { solid: true });
+    add(MM, tira(u1 - u0 + 0.6, 0.95, 0.4, granito, (u0 + u1) / 2, -0.6, s * (vi - 0.2)));   // cordón del lado del monumento
   }
   // mastaba (lucernario): tronco de pirámide bajo, al oeste
   {
     const g = new THREE.CylinderGeometry(1, 1.35, 1, 4, 1); g.rotateY(Math.PI / 4);
     const m = new THREE.Mesh(g, granito); m.scale.set(4.2 / 1.9, 1.6, 9.0 / 1.9); m.position.set(-L / 2 + 3.2, 0.8, 0);
     m.castShadow = m.receiveShadow = true; add(MM, m, { solid: true });
+    add(MM, box(4.2, 1.5, 9, granito, -L / 2 + 3.2, -1.48, 0));   // el pie, bajo el piso
   }
-  MM.userData.entero = [eu, ev];
 
   // ---------- 3. La plaza, por etapas (v0.12, Gus: «entre 1877 y 2026 en la zona de la fortaleza no había nada?») ----------
   // 1877-1905 explanada vacía · 1905 en adelante el jardín de Thays (canteros, estanques, palmeras) · hasta 1923 el
