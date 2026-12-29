@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- SEO (5/12/2026): las 4 páginas, cada una con su par en el otro idioma. Al agregar una página, sumarla acá. -->
+<!-- SEO (5/12/2026): las 6 páginas, cada una con su par en el otro idioma. Al agregar una página, sumarla acá. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://ciudadela.gustavguez.com/</loc>
@@ -32,5 +32,21 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://ciudadela.gustavguez.com/acerca/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ciudadela.gustavguez.com/en/about/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ciudadela.gustavguez.com/acerca/"/>
+  </url>
+  <url>
+    <loc>https://ciudadela.gustavguez.com/esquina/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ciudadela.gustavguez.com/esquina/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ciudadela.gustavguez.com/en/your-corner/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ciudadela.gustavguez.com/esquina/"/>
+  </url>
+  <url>
+    <loc>https://ciudadela.gustavguez.com/en/your-corner/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ciudadela.gustavguez.com/esquina/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ciudadela.gustavguez.com/en/your-corner/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ciudadela.gustavguez.com/esquina/"/>
   </url>
 </urlset>

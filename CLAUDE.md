@@ -100,7 +100,7 @@ Gus revisa caminando con el celular y ve todo. Antes de publicar, recorrer de ce
   da qué estaba hecho (rosa) y qué era proyecto (amarillo), y los nombres y el orden de las 22 baterías.
   Sus calles calzan a 3 m, pero las obras de afuera están dibujadas de forma esquemática (hasta 60 m de
   corrimiento): sirve para nombres, orden y existencia, no para medidas.
-- **Hoy (2026):** `js/hoy2026.js` levanta los edificios de OpenStreetMap (S56). El archivo bajado está en
+- **Hoy (2026):** (desde v59, en la Ciudad Vieja y el Centro mandan los datos medidos: ver v59 en la sección 5.) `js/hoy2026.js` levanta los edificios de OpenStreetMap (S56). El archivo bajado está en
   `data/fuentes/osm_edificios_2026-11-25.json` y `tools/osm.mjs` lo pasa a `data/osm2026.json`. Altura:
   `height`, o `building:levels` × 3,2 m. Sin dato en OSM, la altura es supuesta según el tipo y el edificio va
   al grupo `hoy2026_supuestos` (aproximado). Las fachadas son genéricas: ventanas por piso, y vidrio en
@@ -226,6 +226,25 @@ Gus revisa caminando con el celular y ve todo. Antes de publicar, recorrer de ce
   `css/acerca.css`); si cambia un dato que dicen (fechas, fuentes), corregirlas también. `robots.txt` y
   `sitemap.xml` en la raíz: sumar ahí cada página nueva.
 
+- **«Tu esquina en 1810» (v56, 26/12/2026, Gus: «ese sí lo vamos a mergear y promocionar»):** `js/esquina.js`. Se pone una
+  dirección o una esquina de Ciudad Vieja, el mapa vuela ahí, dice qué había hacia 1810 (cada frase con su certeza) y arma una
+  imagen de 1080 × 1350 con la misma vista en 1810 y en 2026 para descargar o compartir.
+  - Direcciones: `data/direcciones.json` (S73; `tools/direcciones_bajar.py` → `tools/direcciones.mjs`), con la dirección hacia adentro
+    del lote. El número que no figura se cambia por el más cercano de la misma vereda, y se avisa.
+  - `queHabia()` sale de js/data.js. NUNCA dice qué casa había en un número: no hay registro casa por casa de 1810. Las
+    direcciones con restos de muralla (S13, `RESTOS`) mandan sobre el trazado del modelo; a menos de 40 m de la muralla dice «el borde
+    de la ciudad», porque el trazado puede errar unas decenas de metros.
+  - `foto()` en main.js dibuja la escena desde otra cámara y tamaño sin tocar la vista. La cámara se elige en 2026, donde una
+    torre puede tapar el lugar.
+  - Links: `/#esquina=sarandi-650` abre el mapa ahí. Lo que se comparte es `/esquina/#sarandi-650` (en inglés `/en/your-corner/`), que
+    tiene su propia vista previa en las redes (`img/og-esquina.jpg`) y pasa al mapa. Las dos páginas se editan a mano.
+  - v57 (Gus, desde el iPhone: «No se pudo dibujar la imagen en este equipo»): no se reprodujo en Chromium ni en WebKitGTK; la
+    causa es SUPUESTA (tope de memoria de canvas del iPhone). El plano viejo y las fotos se sueltan con `soltarLienzo` (de ~126 a
+    ~53 MB), si falla se prueba otra vez al 60 %, y si vuelve a fallar aparece «Probar de nuevo» con el motivo en letra chica. En el
+    celular la ficha ocupa media pantalla y se guardan el buscador de arriba y la botonera.
+  - v58 (Gus: «agregar la esquina en google view tmb»): botón «Ver en Street View» (`streetView(P)`): link de Maps URLs, sin clave,
+    con el punto en la calle y el rumbo hacia la fachada. Las fotos de Google no se incrustan ni entran en la imagen.
+
 ## 4. Publicar
 
 Se publica como Artifact (https://claude.ai/artifact/26gTs2uiDTLYcDdiVtcDTx), desde una copia en el scratchpad:
@@ -279,13 +298,30 @@ Se publica como Artifact (https://claude.ai/artifact/26gTs2uiDTLYcDdiVtcDTx), de
 - v52 (Gus: «el Entrar dejarlo fijo, si no en el celular no se ve»): el botón «Entrar al mapa» va en `.empezar-pie`, pegado al pie de la ventana de bienvenida (position: sticky); el texto se desplaza por encima.
 - v53 (Gus: «el buscador, al clickear un resultado, tiene que ir hasta el edificio, hacer zoom y dejarlo abierto»): BUG de fondo: en js/interfaz.js había dos `function ir` en el mismo ámbito (buscador y paseo) y ganaba la del paseo, así que elegir un resultado llevaba a una parada del paseo o fallaba; la del buscador ahora es `irResultado`. Para un lugar llama a `app.irALugar(id)` (js/main.js): vuela al grupo con distancia según su tamaño, corre el blanco para que la ficha no lo tape (izquierda en la compu, arriba en el celular), lo deja resaltado (`resaltadoFijo`, se suelta al cerrar la ficha) y abre la ficha; si el lugar no existía en el año elegido, `app.irAlAnio` prende la línea de tiempo en su primer año. El buscador indexa también todos los grupos con cartel (Solís, Salvo, Catedral, puerto…). `flyTo` usa reloj real. OJO pruebas: en Chromium sin GPU, con la ficha abierta en el celular, el lienzo sale en blanco arriba de la ficha (no se reproduce al ocultarla); falta confirmar en un teléfono real.
 - v55 (Gus: «mejorar la parte gráfica del mapa, que tenga más impacto»): sólo el modo pintado; la tinta conserva su estilo. En js/tinta.js: `CIELO` (cielo con nubes, compartido por el agua y la página), `rio()` (olas, reflejo, sol y orilla con la distancia a la costa de 1810, textura que arma main.js), sillares y manchas en la piedra, pasto pajizo por manchones, sombras de nube; en la página, bruma según la distancia, sombra de rincones (`rincones`, 8 pares, 4 en el celular) y el este del modelo que se pierde en la bruma. El sol baja a 26° pintado y sigue a 36° en tinta (`orientarSol`). Cielo, nubes, reflejos y despiezo de la piedra son AMBIENTACIÓN (dicho en «Fuentes y método»). BUG corregido: el `polygonOffset` de la tierra, de lejos y de costado, tapaba las casas bajas de media ciudad en la vista de apertura; ahora se afloja con la distancia (`correrSuelo` en main.js) y el plano cercano de la cámara se aleja con la altura. Falta medir la fluidez en un teléfono real.
-- v57, el asalto de 1807 (Gus, 26/12/2026: «Si y no Mergear dejarlo en un pr»; se publica el 3/2/2027, a los 220 años): recorrido de siete paradas en js/asalto.js, con los datos en `ASALTO` de js/data.js (S42, S74 a S78). Se abre desde el menú ⋯, desde la bienvenida o con `?recorrido=1807`. Usa el año 1807 y, al final, 2026; al salir vuelve al año de antes.
-  - Las piezas van en grupos con `userData.recorrido = 'asalto'`: no salen en el buscador ni en la línea de tiempo, sólo en el recorrido. `W.tramoBrecha` es el muro sano que se esconde al abrirse la brecha. `userData.deformar` hace que el relieve suba cada vértice y no el objeto entero.
+- v59, 2026 con datos medidos (29/12/2026, Gus: datos de Uruguay 3D, sólo 2026, Ciudad Vieja y Centro; «los comercios van como un edificio más, sin destacar marcas»):
+  - `data/medidos2026.json` (`tools/medidos.mjs`; S79 siluetas, S80 alturas de 2024): 10.543 cuerpos que en su zona (`areas`) reemplazan a OSM y Overture. `data/suelo2026.json` (`tools/suelo2026.py`, S81; js/calles2026.js): calzadas, pasto, árboles y faroles. `data/comercios2026.json` (`tools/comercios2026.mjs`, S82): sólo el lugar de cada local, sin nombre ni rubro; el frente es genérico (`buildComercios` en js/hoy2026.js). Las tres herramientas leen la carpeta `data` del proyecto uruguay-3d de la Mac de Gus.
+  - js/lugares2026.js: Mercado del Puerto, Aduana y Templo Inglés, con altura de 2024 y detalles a ojo de fotos (S84). Sólo en 2026, por pedido: antes de ese año sigue el relleno genérico. Las medidas a mano están en metros de Uruguay 3D y `U()` las pasa al modelo.
+  - **Licencia de S80 SIN CONFIRMAR:** no se encontró escrita. Preguntarla a la Intendencia antes de publicar.
+  - Relieve: `relieve_hoy.json` llegaba a x = 1600 y caía a cero en x = 1477 (el borde de la consulta de OSM): un barranco de hasta 45 m, los «picos». Ahora llega a x = 2450, con suelo (`ESTE_HOY` en js/data.js). De 1860 a 2025 la altura sigue cortada ahí (`alturaSiglo` en js/relieve.js), porque en esos años no hay suelo dibujado más al este. La grilla de 1810 no cambió.
+  - S74 a S78 están reservadas para el asalto de 1807 (PR 6): por eso las de acá empiezan en S79. Los módulos que cambian llevan `?v=` en el importmap de index.html.
+  - La Puerta de hoy (Gus: «pasan 2 calles, una por delante y otra por detrás»): desde 1959 `ubicarPuerta` (js/main.js) la pone donde la marca
+    OSM, en la isla entre las dos calzadas de Juncal (`isla` en suelo2026.json: ejes de OSM, borde SUPUESTO). Queda a 35 m de la de 1810 y las
+    fuentes dicen «pocos metros»: diferencia sin resolver, dicha en la ficha. Entre 1959 y 2025 se ve una sola calzada (S34 trae un solo eje).
+  - Mausoleo (Gus: «la escalera está en el aire»): ya no sube de una pieza. Lo que lleva `userData.seguir` se apoya en la pendiente de punta a punta.
+  - Lo nuevo aparece con rebote (Gus: «como de elástico… que no sea algo brusco»): js/aparecer.js y `uNace` en js/tinta.js. Una onda sale del
+    centro de la vista; lo que se va se hunde y lo que llega crece. Es sólo del dibujo. Un material que no pasa por la tinta, o una malla con
+    `userData.quieto`, aparece cuando llega la onda, sin crecer. Con prefers-reduced-motion no hay animación.
+    Gus: «hacerlo para cada cambio de año, no solo en 2026»: la onda sale siempre (aro claro, y `saltito` en lo que sigue en pie). Los controles de la
+    línea de tiempo pasan por `pedirAnio` (js/interfaz.js), que espera a que la onda llegue; `ponerAnio` cambia en el momento.
+  - Falta: probar en un teléfono real; fechas con fuente firme para la Aduana y el Templo Inglés.
+- v60, el asalto de 1807 (Gus, 26/12/2026: «Si y no Mergear dejarlo en un pr»; se publica el 3/2/2027, a los 220 años): recorrido de siete paradas en js/asalto.js, con los datos en `ASALTO` de js/data.js (S42, S74 a S78). Se abre desde el menú ⋯, desde la bienvenida o con `?recorrido=1807`. Usa el año 1807 y, al final, 2026; al salir vuelve al año de antes.
+  - Las piezas van en grupos con `userData.recorrido = 'asalto'`: no salen en el buscador ni en la línea de tiempo, sólo en el recorrido. `W.tramoBrecha` es el muro sano que se esconde al abrirse la brecha. `userData.seguir` hace que el relieve suba cada vértice y no el objeto entero.
   - DOCUMENTADO: cantidad y distancia de los cañones, el tramo de la brecha, los cueros, las bajas del parte. SUPUESTO (lo dice cada parada): el punto exacto de baterías y brecha, la forma de todo, el lugar y el dibujo de los barcos. La flota NO bombardeó la muralla: el agua era poca y el sitio se hizo desde tierra. No se dibujan soldados ni banderas británicas.
   - `cubo_sur_viejo` (1761 a 1808) tapa el hueco anterior al Cubo del Sur de del Pozo. Las bajas españolas no coinciden entre fuentes: van las del parte y las otras quedan en la ficha.
-  - Falta: cotejar las cifras de la London Gazette 16019 con la imagen de la página (se leyó por OCR) y una fuente española directa. S73 queda para «Tu esquina en 1810».
+  - Falta: cotejar las cifras de la London Gazette 16019 con la imagen de la página (se leyó por OCR) y una fuente española directa.
   - Pruebas sin GPU: el reloj avanza a lo sumo 0,05 s por cuadro, así que el recorrido va lentísimo; conviene llamar a mano a `W.animators` o a `__app.asalto.saltar(parada, toma)`.
-- Caché: Cloudflare guarda los .js 4 horas. Los módulos que no son main.js ni tinta.js llevan su `?v=` en el importmap de index.html (en/index.html lo copia): si cambia uno, subirlo o sumarlo ahí. Si se cambian js/main.js y js/tinta.js a la vez, subir el `?v=` en index.html, en/index.html, artifact.html y en el import de tinta.js, para que no se mezcle uno nuevo con uno viejo.
+  - «Tu esquina» y el recorrido no conviven: abrir uno cierra el otro. Los cambios de año del recorrido llaman a `ponerAnio`, así que también hacen la onda de js/aparecer.js.
+- Caché: Cloudflare guarda los .js 4 horas. Los demás módulos llevan su `?v=` en el importmap de index.html (en/index.html lo copia): si cambia uno, subirlo o sumarlo ahí. Si se cambian js/main.js y js/tinta.js a la vez, subir el `?v=` en index.html, en/index.html, artifact.html y en el import de tinta.js, para que no se mezcle uno nuevo con uno viejo.
 - Puerto (Gus: «del puerto usá Google también»): los depósitos ya vienen de Google Open Buildings; grúas y muelles necesitan Overpass por el navegador de Gus (el dispositivo estaba desconectado el 25/11 a las 17:40).
 - Que el mapa arranque pintado (en color) por defecto, y poder apuntar el cañón: cerca de uno, la cureña gira (±35°) y el tubo se eleva (-3° a 20°) adonde mirás; E dispara (`W.apuntar` en world.js) (25/11/2026).
 - Retratos reales en la ficha de cada personaje y la figura más realista; caminar sin trancarse; las piezas

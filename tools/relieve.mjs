@@ -6,12 +6,12 @@
 // y fuera de la costa de 1810 la altura es cero (allí había agua).
 import fs from 'node:fs';
 import { aModelo } from '../js/geo.js';
-import { COSTA } from '../js/data.js';
+import { COSTA, ESTE_HOY } from '../js/data.js';
 
 const geo = JSON.parse(fs.readFileSync(new URL('../fuentes/relieve/montevideo_a2mts.geojson', import.meta.url), 'utf8'));
 const G = { x0: -1500, z0: -800, paso: 10, nx: 311, nz: 171 };   // cubre x -1500..1600, z -800..900
 // v0.13: la grilla «de hoy» (data/relieve_hoy.json) cubre también la tierra ganada (puerto, Rambla Sur) y el este
-const G2 = { x0: -2200, z0: -2000, paso: 10, nx: 381, nz: 291 };   // x -2200..1600, z -2000..900
+const G2 = { x0: -2200, z0: -2000, paso: 10, nx: 466, nz: 291 };   // x -2200..2450 (29/12/2026: antes 1600), z -2000..900
 // puntos de las curvas, densificados cada ~10 m
 const pts = [];
 for (const f of geo.features) {
@@ -89,7 +89,8 @@ console.log('máximo', max.toFixed(1), 'm · Puerta', at(0, 0), '· Plaza Matriz
 {
   const osm = JSON.parse(fs.readFileSync(new URL('../data/osm2026.json', import.meta.url), 'utf8'));
   let puerto = null; try { puerto = JSON.parse(fs.readFileSync(new URL('../data/puerto2026.json', import.meta.url), 'utf8')); } catch {}
-  const anillos = [tierra, osm.costaHoy, ...(puerto?.tierraNorte ? [puerto.tierraNorte] : [])];
+  const { x0: ex0, x1: ex1, z0: ez0, z1: ez1 } = ESTE_HOY;   // sin esto la altura caía a cero en x = 1477: un barranco de hasta 45 m
+  const anillos = [tierra, osm.costaHoy, [[ex0, ez0], [ex1, ez0], [ex1, ez1], [ex0, ez1]], ...(puerto?.tierraNorte ? [puerto.tierraNorte] : [])];
   const enAnillo = (x, z, p) => { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const [xi, zi] = p[i], [xj, zj] = p[j]; if ((zi > z) !== (zj > z) && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi) c = !c; } return c; };
   const enTierra = (x, z) => anillos.some((p) => enAnillo(x, z, p));
   // costa de hoy: los bordes de costaHoy y de la tierra del norte que no son el cierre de la consulta (rectas

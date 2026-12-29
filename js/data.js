@@ -128,12 +128,20 @@ export const FUENTES = {
   S70: { titulo: 'Puerto de Montevideo (artículo, copia de Wikipedia en español)', autor: 'Wikipedia en español (vía Hispanopedia)', url: 'https://es.hispanopedia.com/wiki/Puerto_de_Montevideo', tipo: 'texto', nota: 'Consultado el 25/11/2026. Primera piedra de las obras del puerto moderno el 18/7/1901; inauguración el 25/8/1909.' },
   S71: { titulo: 'OpenStreetMap: el puerto de Montevideo (grúas, tanques, escollera, muelle, cinta y vías)', autor: 'Colaboradores de OpenStreetMap (licencia ODbL)', url: 'https://www.openstreetmap.org/relation/2747806', tipo: 'datos', nota: 'API 0.6 (map.json) bajada el 26/11/2026; filtrado en data/fuentes/osm_puerto_2026-11-26.json y pasado al modelo con tools/puerto.mjs. OSM da el lugar de cada grúa (no el tipo ni el tamaño), la planta de tanques, escollera y muelle, y el trazado de las vías.' },
   S72: { titulo: 'Fotografías y grabados de época de Montevideo (1857-1954), en las fichas de los lugares', autor: 'Centro de Fotografía de Montevideo (CdF) y Biblioteca Nacional, vía Wikimedia Commons', url: 'https://commons.wikimedia.org/wiki/Category:Images_from_Centro_de_Fotograf%C3%ADa_de_Montevideo', tipo: 'foto', nota: 'Dominio público. Cada imagen lleva en la ficha su fecha según la fuente, su enlace a Commons y, si es del CdF, a su catálogo. Se eligen según el año de la línea de tiempo (js/fotosEpoca.js).' },
-  // --- el asalto de 1807 (S73 queda para «Tu esquina en 1810», que va en otra rama) ---
+  S73: { titulo: 'Direcciones oficiales de Montevideo (números de puerta)', autor: 'Intendencia de Montevideo e Infraestructura de Datos Espaciales del Uruguay, vía OpenAddresses y Overture Maps (release 2026-12-16.0)', url: 'https://catalogodatos.gub.uy/dataset/ide-direcciones-geograficas-del-uruguay', licencia: 'Licencia de Datos Abiertos del Uruguay (con atribución)', archivo: 'data/fuentes/overture_direcciones_2026-12-16.json', tipo: 'datos', nota: 'Dónde está hoy cada número de puerta, para «Tu esquina en 1810» (tools/direcciones.mjs). Son las direcciones de hoy: no dicen nada de la numeración de 1810.' },
+  // --- el asalto de 1807 (js/asalto.js) ---
   S74: { titulo: 'London Gazette Extraordinary n.º 16019 (13 abr. 1807): partes de Auchmuty y Stirling, con las listas de bajas', autor: 'Samuel Auchmuty y Charles Stirling (Montevideo, febrero de 1807)', url: 'https://www.thegazette.co.uk/London/issue/16019/data.pdf', tipo: 'texto', nota: 'Fuente primaria británica. La copia digital se lee mal en algunas cifras; las bajas del asalto se controlaron sumándolas contra el total impreso.' },
   S75: { titulo: 'The Autobiography of Lieutenant-General Sir Harry Smith, cap. I', autor: 'Harry Smith, oficial del 95 (ed. 1902; Project Gutenberg)', url: 'https://gutenberg.org/files/57094/57094-h/57094-h.htm', tipo: 'texto', nota: 'Testigo del asalto. Escribió sus memorias años después. Por la brecha entraban sólo tres hombres a la par.' },
   S76: { titulo: 'La toma de Montevideo por los británicos (ponencia, III Seminario de Ciudades Fortificadas, 2007)', autor: 'Carlos A. Bauzá Araújo', url: 'https://cidadesfortificadas.paginas.ufsc.br/files/2011/03/2007_3sem_palestra_La-toma-de-Montevideo-por-los-britanicos.pdf', tipo: 'texto', nota: 'Traduce los partes y las crónicas de The Times de abril de 1807.' },
   S77: { titulo: 'En los 200 años de la invasión inglesa al Plata (Humanidades, año VI, n.º 1, 2006)', autor: 'Oscar Abadie-Aicardi', url: 'https://dialnet.unirioja.es/descarga/articulo/2943678.pdf', tipo: 'texto', nota: 'Cita a Francisco Bauzá y a Pérez Castellano, que no se consultaron en forma directa.' },
   S78: { titulo: 'Battle of Montevideo (1807)', autor: 'Wikipedia en inglés', url: 'https://en.wikipedia.org/wiki/Battle_of_Montevideo_(1807)', tipo: 'texto', nota: 'Consultada el 26/12/2026: la muerte del capitán Renny y el fin de la ocupación en septiembre de 1807.' },
+  S79: { titulo: 'Siluetas de edificios (consulta del 29/12/2026)', autor: 'Intendencia de Montevideo, Servicio de Geomática', url: 'https://montevideo.gub.uy/app/geoserver/ows?service=WFS&version=1.1.0&request=GetCapabilities', licencia: 'Licencia de Datos Abiertos del Uruguay (con atribución)', archivo: 'data/medidos2026.json (tools/medidos.mjs)', tipo: 'datos', nota: 'La planta de casi todos los edificios de la Ciudad Vieja y el Centro. Se usa sólo para el año 2026.' },
+  S80: { titulo: 'Modelo Digital de Superficie 2024, hojas K-29-D-6-O y P', autor: 'Intendencia de Montevideo', url: 'https://imnube.montevideo.gub.uy/share/s/fIPLluw1TRuBoBCLJHNhBQ', archivo: 'data/medidos2026.json (tools/medidos.mjs)', tipo: 'datos', nota: 'La altura de los edificios de 2026 en la Ciudad Vieja y el Centro, medida desde un avión con una medida cada 10 centímetros. No se encontró escrita la licencia de estas hojas: falta confirmarla con la Intendencia.' },
+  S81: { titulo: 'Aceras, espacios públicos, árboles y luminarias (consulta del 29/12/2026)', autor: 'Intendencia de Montevideo', url: 'https://montevideo.gub.uy/app/geoserver/ows?service=WFS&version=1.1.0&request=GetCapabilities', licencia: 'Licencia de Datos Abiertos del Uruguay (con atribución)', archivo: 'data/suelo2026.json (tools/suelo2026.py)', tipo: 'datos', nota: 'El borde de las veredas, el pasto de las plazas y el lugar de cada árbol y farol en la Ciudad Vieja y el Centro. Se usa sólo para el año 2026. Los que caían sobre la calzada se corrieron a la vereda más cercana.' },
+  S82: { titulo: 'OpenStreetMap: comercios de la Ciudad Vieja y el Centro (consulta del 29/12/2026)', autor: 'Colaboradores de OpenStreetMap (licencia ODbL)', url: 'https://www.openstreetmap.org/copyright', licencia: 'ODbL 1.0', archivo: 'data/comercios2026.json (tools/comercios2026.mjs)', tipo: 'datos', nota: 'Sólo dónde hay un local con puerta a la calle. El nombre y el rubro no se guardan ni se muestran.' },
+  S83: { titulo: 'Mercado del Puerto', autor: 'Wikipedia en inglés', url: 'https://en.wikipedia.org/wiki/Mercado_del_Puerto', tipo: 'texto', nota: 'Consultada el 29/12/2026: la inauguración del 10 de octubre de 1868 y las piezas de hierro hechas en Liverpool.' },
+  S84: { titulo: 'Fotos del Mercado del Puerto (2016), la Aduana (2016 y 2023) y el Templo Inglés', autor: 'Felipe Restrepo Acosta (CC BY-SA 4.0), JacobinoWunsh (CC BY-SA 4.0) y Hoverfish (CC BY-SA 3.0), en Wikimedia Commons', url: 'https://commons.wikimedia.org/wiki/File:2016_Mercado_del_Puerto_de_Montevideo.jpg', tipo: 'foto', nota: 'Se usaron para mirar arcos, ventanas, columnas y colores. No se muestran en el visor. Los otros archivos: 2016_Aduana_de_Montevideo.jpg, Edificio_de_Aduanas_-_Montevideo.jpg y Anglican_Church,_Montevideo.jpg.' },
+  S85: { titulo: 'Aduanas: 243 años de historia', autor: 'Ministerio de Economía y Finanzas del Uruguay', url: 'https://www.gub.uy/ministerio-economia-finanzas/comunicacion/noticias/aduanas-243-anos-historia', tipo: 'texto', nota: 'El concurso del edificio, que ganó Jorge Herrán. No da el año de la obra.' },
   S31: { titulo: 'Montevideo antiguo. Tradiciones y recuerdos (t. 1)', autor: 'Isidoro De María (1887-95; ed. 1957)', url: 'https://archive.org/stream/montevideo-antiguo-tomo-1-isidoro-de-maria-1957/MONTEVIDEO%20ANTIGUO%20TOMO%201%20%20Isidoro%20de%20Maria%201957_djvu.txt', tipo: 'texto', nota: 'Dominio público. ~300 casas de azotea de un piso y ~60 de alto hacia 1800; feria en la plaza; calles de tierra.' },
   S32: { titulo: 'Memoria histórica del Hospital de Caridad de Montevideo', autor: 'Comisión del Hospital (s. XIX)', url: 'https://archive.org/stream/b30471059/b30471059_djvu.txt', tipo: 'texto', nota: 'Lote de media cuadra al N con 50 varas de fondo; capilla iniciada en 1796.' },
   // --- v0.5 ---
@@ -148,6 +156,9 @@ export const FUENTES = {
 //  TERRITORIO (trazado sobre S2, convertido a metros)
 // ---------------------------------------------------------------------
 // Costa norte (bahía), de oeste a este, y costa sur (Río de la Plata), de este a oeste.
+// La ciudad de hoy al este de lo que cubría la consulta de OSM (que cierra en x = 1477): un rectángulo de tierra firme hasta
+// donde llegan los edificios de Overture (x 2425). Sólo da suelo y altura en 2026 (js/hoy2026.js, tools/relieve.mjs).
+export const ESTE_HOY = { x0: 1470, x1: 2450, z0: -1459.5, z1: 1497.8 };
 export const COSTA = {
   certeza: 'aproximado',
   fuentes: ['S2', 'S13'],
@@ -271,12 +282,14 @@ export const PUERTA = {
   anios: [[1746, 1877], [1959, null]],
   fechas: 'c. 1746-1760 (portada de la Ciudadela). Desmontada 1877; rearmada 1892 en la Escuela de Artes y Oficios; trasladada a Plaza Independencia 1959-1960.',
   certeza: 'documentado',
-  fuentes: ['S1', 'S4', 'S5', 'S8', 'S11'],
+  fuentes: ['S1', 'S4', 'S5', 'S8', 'S11', 'S16', 'S56'],
   descripcion:
     'Portada de piedra con vano de arco, dos columnas toscanas sobre pedestales, entablamento, ' +
     'frontón curvo con una pequeña abertura en arco en su cúspide, remate central y dos jarrones ' +
     'laterales. En el centro, la tarja con el escudo de armas de la Corona (sustituido por una ' +
-    'ventana en 1892 y hoy por una lápida lisa).',
+    'ventana en 1892 y hoy por una lápida lisa). Desde 1959 se dibuja donde la ubica OpenStreetMap (S56), entre las dos ' +
+    'calzadas de Juncal: una pasa por delante y la otra por detrás. En el modelo queda a unos 35 m de la de 1810, y las ' +
+    'fuentes hablan de pocos metros (S1, S16): alguna de las dos posiciones tiene ese error.',
   medidas: { anchoTotal: 9.0, vanoAncho: 3.6, vanoAlto: 4.8, entreEjesColumnas: 6.6, pedestal: 1.4, columnaTope: 7.8, entablamento: [7.8, 8.8], fronton: 10.8, remate: 12.2 },
   notasMedidas:
     'Medidas estimadas por proporciones en S4 (1868) y S5 (actual), usando personas como escala. ' +
@@ -518,7 +531,7 @@ export const LINEA_DE_TIEMPO = {
     { anio: 1923, texto: 'Se inaugura en la Plaza Independencia el Monumento a Artigas, de Angelo Zanelli (S57).' },
     { anio: 1959, texto: 'La Puerta vuelve a la Plaza Independencia, a pocos metros de su lugar original (S1, S16).' },
     { anio: 1977, texto: 'Se inaugura el Mausoleo de Artigas, bajo el monumento (S58).' },
-    { anio: 2026, texto: 'Hoy. Quedan la Matriz, el Cabildo, la Puerta, el Cubo del Sur y parte de las Bóvedas. Las casas de 1810 y 1867 dejan lugar a los edificios de hoy según OpenStreetMap (S56), con su planta y su altura en pisos; las manzanas que OSM todavía no tiene cargadas quedan vacías.' },
+    { anio: 2026, texto: 'Hoy. Quedan la Matriz, el Cabildo, la Puerta, el Cubo del Sur y parte de las Bóvedas. Las casas de 1810 y 1867 dejan lugar a los edificios de hoy con su planta y con la altura medida en 2024 (S79, S80).' },
   ],
 };
 

@@ -95,12 +95,12 @@ export function buildAsalto({ group, add, M, W, makeCannon }) {
   {
     const g = pieza('asalto_brecha'), T = MURALLAS.sur[1], { altura: H, ancho, parapeto } = MURALLAS, s0 = A.brecha.desde, MED = 8;
     for (const tramo of [[T[0], B.en(s0 - MED)], [B.en(s0 + MED), ...T.slice(1)]]) {
-      for (const m of [extrude(bandPolygon(tramo, ancho), 0, H, M.stone), extrude(bandPolygon(tramo, 1.1, -(ancho / 2 - 0.55)), H, H + parapeto, M.stone)]) { m.userData.deformar = true; add(g, m); }
+      for (const m of [extrude(bandPolygon(tramo, ancho), 0, H, M.stone), extrude(bandPolygon(tramo, 1.1, -(ancho / 2 - 0.55)), H, H + parapeto, M.stone)]) { m.userData.seguir = true; add(g, m); }
     }
     const giro = Math.atan2(-B.u[1], B.u[0]), pie = A.brecha.pie, a = A.brecha.ancho / 2;   // local: x a lo largo del muro, -z hacia el campo
     const borde = [[-MED, 0], [MED, 0], [MED, H], [5.2, H], [4.7, 6.9], [3.5, 6.7], [3, 5.8], [a + 0.3, 5.4], [a, pie], [0.4, pie - 0.15], [-a, pie], [-a - 0.3, 5.5], [-2.8, 5.8], [-3.3, 6.8], [-4.7, 7], [-5, H], [-MED, H]];
     const roto = new THREE.Mesh(new THREE.ExtrudeGeometry(new THREE.Shape(borde.map(([p, q]) => new THREE.Vector2(p, q))), { depth: ancho, bevelEnabled: false }).translate(0, 0, -ancho / 2), M.stone);
-    roto.position.set(B.c[0], 0, B.c[1]); roto.rotation.y = giro; roto.castShadow = roto.receiveShadow = true; roto.userData.deformar = true; add(g, roto);
+    roto.position.set(B.c[0], 0, B.c[1]); roto.rotation.y = giro; roto.castShadow = roto.receiveShadow = true; roto.userData.seguir = true; add(g, roto);
     // escombros: una rampa del lado del campo, por donde se trepaba, y casi nada adentro, donde había que saltar
     const E = new THREE.Group(); E.position.copy(roto.position); E.rotation.y = giro; E.userData.entero = [0, 0]; g.add(E);
     const alto = (x, d) => (pie + 0.1) * Math.max(0, 1 - d / 11) * Math.exp(-((x / (3.2 + d * 0.28)) ** 2));   // d: metros desde la cara del muro
@@ -217,7 +217,7 @@ export function crearAsalto(app, interfaz) {
     poner(false); mostrar(); volar();
   }
   function empezar() {
-    interfaz.salirPaseo();
+    interfaz.salirPaseo(); if (document.body.classList.contains('con-esquina')) app.esquina.cerrar();
     if (E.on) return ir(0);
     if (app.modo() !== 'aereo') app.setMode('aereo');
     $('#modal').classList.remove('abierto', 'bienvenida');

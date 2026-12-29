@@ -44,6 +44,11 @@ SOFTWARE.
 - **S34**, calles de la Intendencia de Montevideo (vía github.com/maxm/mvdgis): `fuentes/hoy/`, `data/hoy.json`.
 - **S35**, curvas de nivel (github.com/liber-dovat/mapa-topologico): `fuentes/relieve/`, `data/relieve.json`.
 - **S56**, edificios de OpenStreetMap, © colaboradores de OpenStreetMap, licencia ODbL 1.0 (https://www.openstreetmap.org/copyright): `data/fuentes/osm_edificios_2026-11-25.json`, `data/osm2026.json`. Se usan sólo para el año 2026 de la línea de tiempo.
+- **S73**, números de puerta de Montevideo: Intendencia de Montevideo e IDE Uruguay, Licencia de Datos Abiertos del Uruguay (con atribución), vía OpenAddresses y Overture Maps (release 2026-12-16.0): `data/fuentes/overture_direcciones_2026-12-16.json`, `data/direcciones.json`.
+- **S79 y S81**, siluetas de edificios, aceras, espacios públicos, árboles y luminarias: Intendencia de Montevideo, Licencia de Datos Abiertos del Uruguay (con atribución), consulta del 29/12/2026: `data/medidos2026.json` y `data/suelo2026.json`. Parte de las plantas es de OpenStreetMap (ODbL 1.0). Se usan sólo para 2026.
+- **S80**, alturas del Modelo Digital de Superficie 2024 de la Intendencia de Montevideo: `data/medidos2026.json`. **Licencia SIN CONFIRMAR: no se encontró escrita en ningún lado (buscado el 29/12/2026). Preguntarla a la Intendencia antes de publicar.** Son de esa fuente todas las alturas de los edificios, las de los tres lugares de `js/lugares2026.js` y las de algunos árboles.
+- **S82**, comercios de OpenStreetMap, © colaboradores de OpenStreetMap, ODbL 1.0, consulta del 29/12/2026: `data/comercios2026.json` (sólo el lugar, sin nombres).
+- **S84**, fotos de Wikimedia Commons usadas para mirar (CC BY-SA): no están incluidas en el sitio.
 - Las fotos de `fotos/` llevan cada una su licencia en su `.json`.
 
 
@@ -51,7 +56,7 @@ SOFTWARE.
 
 51 fotografías y grabados de Montevideo (1857-1954) bajados de Wikimedia Commons, todos marcados como dominio público; la mayoría son digitalizaciones del Centro de Fotografía de Montevideo (CdF). La lista con el enlace de cada una está en `js/fotosEpoca.js` (campos `url` y `catalogo`). Fuente S72.
 
-## Plano de Luffman (fotos/luffman_1807.jpg, v57)
+## Plano de Luffman (fotos/luffman_1807.jpg, v60)
 
 Plano de Montevideo de John Luffman, Londres, 1807. Dominio público; la imagen digital es de la Biblioteca Nacional de
 Uruguay (fuente S42 en `js/data.js`). Se muestra reducida en las fichas del recorrido del asalto de 1807.
