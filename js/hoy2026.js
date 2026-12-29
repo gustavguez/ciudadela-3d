@@ -11,6 +11,8 @@
 //  OSM no tiene todavía todos los edificios: desde v0.12 los que faltan salen
 //  de Overture Maps (data/overture2026.json, tools/overture.mjs; S64), con
 //  huellas detectadas en fotos satelitales y altura SUPUESTA.
+//  Desde el 29/12/2026, en la Ciudad Vieja y el Centro van los cuerpos con altura medida en 2024
+//  (data/medidos2026.json, tools/medidos.mjs; S74 y S75) en lugar de los de OSM y Overture.
 //  No se levantan los edificios de OSM que caen sobre los lugares del modelo
 //  que siguen en pie (Matriz, Cabildo, Puerta, Cubo del Sur, Bóvedas).
 // =====================================================================
@@ -34,12 +36,12 @@ const area = (p) => { let a = 0; for (let i = 0; i < p.length; i++) { const [x1,
  * @param ctx    { group, add, pbr, W } de world.js
  * @param quedan cajas [x0, z0, x1, z1] de lo que sigue en pie y no se tapa
  */
-export function buildHoy2026(data, { group, add, pbr, W, hoy = null, tierraNueva = [] }, quedan = []) {
+export function buildHoy2026(data, { group, add, pbr, W, medidos = null, hoy = null, tierraNueva = [] }, quedan = []) {
   if (!data?.edificios?.length) return null;
   const g = group('hoy2026', 'documentado', {
-    id: 'hoy2026', nombre: 'Edificios de hoy (OpenStreetMap)', certeza: 'documentado', fuentes: ['S56'], anios: [2026, null],
-    fechas: 'Estado de OpenStreetMap al 25 de noviembre de 2026.',
-    descripcion: 'La ciudad de hoy: cada edificio con su planta según OpenStreetMap. La altura es la que OSM registra (metros, o pisos de 3,2 m); donde OSM no la tiene se usa una por defecto, que es SUPUESTA. Las fachadas son genéricas (ventanas por piso, vidrio en oficinas), no las reales, y los techos son azoteas planas en grises de hormigón o membrana (color supuesto). OSM todavía no tiene cargados todos los edificios del Centro y la Ciudad Vieja: las manzanas o partes de manzana que faltan quedan vacías a propósito, para no inventar. Datos © colaboradores de OpenStreetMap, licencia ODbL.',
+    id: 'hoy2026', nombre: 'Edificios de hoy', certeza: 'documentado', fuentes: ['S74', 'S75', 'S56'], anios: [2026, null],
+    fechas: 'Alturas de 2024; plantas consultadas el 29 de diciembre de 2026 (afuera de la zona medida, OpenStreetMap al 25 de noviembre de 2026).',
+    descripcion: 'La ciudad de hoy, edificio por edificio. En la Ciudad Vieja y el Centro, la planta sale de las siluetas de la Intendencia (S74) y de OpenStreetMap, y la altura se midió en su relevamiento aéreo de 2024 (S75). Un edificio con partes de distinta altura va en varios cuerpos. La cantidad de pisos se calcula con la altura, salvo donde OSM la da. Afuera de esa zona están los edificios de OSM que tienen altura registrada. Las fachadas son genéricas (ventanas por piso, vidrio en oficinas), no las reales, y los techos son azoteas planas en grises de hormigón o membrana (color supuesto). Datos © colaboradores de OpenStreetMap, licencia ODbL, e Intendencia de Montevideo.',
   });
   const gS = group('hoy2026_supuestos', 'aproximado', {
     id: 'hoy2026_supuestos', nombre: 'Edificios de hoy sin altura conocida', certeza: 'aproximado', fuentes: ['S56', 'S64'], anios: [2026, null],
@@ -60,13 +62,16 @@ export function buildHoy2026(data, { group, add, pbr, W, hoy = null, tierraNueva
   const zona = (x, z, s) => { const k = `${s ? 's' : ''}${Math.floor(x / CEL)},${Math.floor(z / CEL)}`; if (!zonas.has(k)) zonas.set(k, { muro: new QuadBuilder(), vidrio: new QuadBuilder(), ciego: new QuadBuilder(), techo: new QuadBuilder() }); return zonas.get(k); };
   const r = rng(2026);
   let n = 0, supuestas = 0, tapados = 0;
-  for (const e of data.edificios) {
+  // donde hay altura medida (Ciudad Vieja y Centro) van esos cuerpos y no los de OSM y Overture; afuera siguen los de antes
+  const medio = (p) => p.reduce((a, q) => [a[0] + q[0] / p.length, a[1] + q[1] / p.length], [0, 0]);
+  const lista = medidos ? [...medidos.edificios, ...data.edificios.filter((e) => { const c = medio(e.p); return !medidos.areas.some((a) => pointInPoly(c, a)); })] : data.edificios;
+  for (const e of lista) {
     const p = e.p.slice(); if (p.length < 3) continue;
     let cx = 0, cz = 0; for (const [x, z] of p) { cx += x; cz += z; } cx /= p.length; cz /= p.length;
     if (quedan.some(([x0, z0, x1, z1]) => cx > x0 && cx < x1 && cz > z0 && cz < z1)) { tapados++; (W.hoy2026tapados ||= []).push(e.nombre || e.id); continue; }
     if (e.tipo === 'bridge' || e.tipo === 'construction') continue;
-    const sup = e.alto == null;
-    let alto = e.alto; if (sup) { alto = POR_DEFECTO[e.tipo] ?? DEF; supuestas++; }
+    const sup = e.alto == null || !!e.sup, piso = e.pisos && e.alto ? e.alto / e.pisos : PISO;
+    let alto = e.alto; if (sup) supuestas++; if (alto == null) { alto = POR_DEFECTO[e.tipo] ?? DEF; }
     const base = e.base || 0; if (alto - base < 0.5) continue;
     const huecos = (e.h || []).map((q) => q.slice());
     if (area(p) < 0) p.reverse();                 // exterior en sentido antihorario (en x, z)
@@ -86,7 +91,7 @@ export function buildHoy2026(data, { group, add, pbr, W, hoy = null, tierraNueva
         const [x1, z1] = anillo[i], [x2, z2] = anillo[(i + 1) % anillo.length];
         const L = Math.hypot(x2 - x1, z2 - z1); if (L < 0.05) continue;
         const nx = (z2 - z1) / L, nz = -(x2 - x1) / L;   // a la derecha del sentido antihorario = afuera
-        const u = Math.max(1, Math.round(L / VANO)), v0 = (y0 - hb) / PISO, v1 = alto / PISO;
+        const u = Math.max(1, Math.round(L / VANO)), v0 = (y0 - hb) / piso, v1 = alto / piso;
         pared.quad([[x1, y0, z1], [x2, y0, z2], [x2, yT, z2], [x1, yT, z1]], [[0, v0], [u, v0], [u, v1], [0, v1]], col, [nx, 0, nz]);
       }
     }

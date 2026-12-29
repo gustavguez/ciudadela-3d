@@ -100,6 +100,8 @@ const osm = await fetch('data/osm2026.json').then((r) => r.json()).catch(() => n
 // OSM fuera de la consulta original, de Microsoft ML Buildings y de Google Open Buildings (licencias abiertas).
 const FUENTES_EXTRA = { osm: true, microsoft: true, google: true };
 if (osm) { const ov = await fetch('data/overture2026.json').then((r) => r.json()).catch(() => null); if (ov) osm.edificios.push(...ov.edificios.filter((e) => FUENTES_EXTRA[e.fuente])); }
+// plantas de la Intendencia y de OSM con la altura medida en 2024 (S74, S75), sólo para 2026 (tools/medidos.mjs)
+const medidos = osm ? await fetch('data/medidos2026.json').then((r) => r.json()).catch(() => null) : null;
 // la Ciudad Nueva de 1867 (libros 5 a 8 de Capurro), si está
 const capurroCN = await fetch('data/capurro_cn.json').then((r) => r.json()).catch(() => null);
 // las calles de hoy (S34), para el suelo de 2026
@@ -114,11 +116,12 @@ const plazaMatriz = await fetch('data/plazamatriz2026.json').then((r) => r.json(
 if (osm) {
   const plazas = [plaza?.plaza?.p, plazaMatriz?.plaza?.p].filter(Boolean);
   const dentro = ([x, z], p) => { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const [xi, zi] = p[i], [xj, zj] = p[j]; if ((zi > z) !== (zj > z) && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi) c = !c; } return c; };
+  if (medidos) medidos.edificios = medidos.edificios.filter((e) => { if (!e.id.startsWith('i')) return true; const c = e.p.reduce((a, q) => [a[0] + q[0] / e.p.length, a[1] + q[1] / e.p.length], [0, 0]); return !plazas.some((p) => dentro(c, p)); });
   osm.edificios = osm.edificios.filter((e) => { if (!e.fuente || e.fuente === 'osm') return true; const c = e.p.reduce((a, q) => [a[0] + q[0] / e.p.length, a[1] + q[1] / e.p.length], [0, 0]); return !plazas.some((p) => dentro(c, p)); });
 }
 // el puerto de hoy: grúas, tanques, escollera, muelle y vías (OSM, tools/puerto.mjs)
 const puerto = osm ? await fetch('data/puerto2026.json').then((r) => r.json()).catch(() => null) : null;
-const W = buildWorld(scene, { capurro, capurroCN, osm, hoy, plaza, plazaMatriz, puerto });
+const W = buildWorld(scene, { capurro, capurroCN, osm, medidos, hoy, plaza, plazaMatriz, puerto });
 // los edificios con nombre suben enteros; el resto sigue la pendiente punto por punto
 const _ids = new Set(LUGARES.filter((L) => ['iglesia', 'cabildo', 'casaGobierno', 'galpon', 'edificio', 'fuerte', 'cubo', 'bovedas'].includes(L.tipo)).map((L) => L.id));
 aplicarRelieve(W, _ids);

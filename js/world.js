@@ -196,7 +196,7 @@ export function buildWorld(scene, extra = {}) {
     // v0.13: el puerto (js/puerto2026.js): donde hay tanques no se levanta la huella de Overture, y la tierra al
     // norte del puerto (costa de OSM) entra en el suelo de hoy
     quedan.push(...cajasPuerto(extra.puerto));
-    if (buildHoy2026(extra.osm, { group, add, pbr, W, hoy: extra.hoy, tierraNueva: [...(extra.osm.costaHoy ? [extra.osm.costaHoy] : []), ...tierraPuerto(extra.puerto)] }, quedan)) {
+    if (buildHoy2026(extra.osm, { group, add, pbr, W, medidos: extra.medidos, hoy: extra.hoy, tierraNueva: [...(extra.osm.costaHoy ? [extra.osm.costaHoy] : []), ...tierraPuerto(extra.puerto)] }, quedan)) {
       for (const id of ['tejido', 'capurro']) { const i = W.groups[id]?.userData.info; if (i) i.anios = [null, 2026]; }
       { const i = W.groups.ciudad_nueva?.userData.info; if (i) i.anios = [1867, 2026]; }
     }
