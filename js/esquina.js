@@ -245,6 +245,7 @@ export function crearEsquina(app, interfaz) {
   }
 
   function abrir(enfocar = true) {
+    app.asalto?.salir();   // el recorrido de 1807 y esta ficha no conviven
     if (app.modo() !== 'aereo') app.setMode('aereo');
     if (interfaz.paseo.on) $('#btn-paseo').click();
     if (document.body.classList.contains('con-tiempo')) $('#btn-tiempo').click();
