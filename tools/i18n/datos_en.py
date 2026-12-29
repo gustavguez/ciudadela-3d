@@ -76,7 +76,7 @@ D = {
 'hito.1923': 'The Monumento a Artigas, by Angelo Zanelli, is unveiled in the Plaza Independencia (S57).',
 'hito.1959': 'The Puerta returns to the Plaza Independencia, a few metres from its original site (S1, S16).',
 'hito.1977': 'The Mausoleo de Artigas is opened, beneath the monument (S58).',
-'hito.2026': 'Today. The Matriz, the Cabildo, the Puerta, the Cubo del Sur and part of the Bóvedas remain. The houses of 1810 and 1867 give way to today\'s buildings according to OpenStreetMap (S56), with their footprint and their height in floors; the blocks that OSM does not have yet are left empty.',
+'hito.2026': 'Today. The Matriz, the Cabildo, the Puerta, the Cubo del Sur and part of the Bóvedas remain. The houses of 1810 and 1867 give way to today\'s buildings, with their footprint and the height measured in 2024 (S79, S80).',
 'paseo.ciudad': 'A town of about ten thousand people on a peninsula, closed by a wall on the countryside side. To the east, the Ciudadela; to the north, the bay and the harbour; to the south, the open river. The tour visits its main places from east to west and comes back along the south shore.',
 'paseo.n': 'Walled Montevideo, c. 1810',
 }

@@ -2,7 +2,7 @@
 #
 #   python3 tools/suelo2026.py <carpeta data de uruguay-3d>        (necesita shapely)
 #
-# De dónde sale: aceras, espacios públicos, árboles y luminarias de la Intendencia (S76), ya pasados a metros por
+# De dónde sale: aceras, espacios públicos, árboles y luminarias de la Intendencia (S81), ya pasados a metros por
 # tools/preparar.py de Uruguay 3D (29/12/2026). La calzada es lo que queda de la zona al sacarle el agua, las veredas y el pasto.
 # Las cuentas de aModelo() son las de js/geo.js: si cambia el ajuste de js/data.js (GEO), volver a correrlo.
 import json, math, re, sys, pathlib

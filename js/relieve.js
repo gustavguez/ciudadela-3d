@@ -39,12 +39,17 @@ export async function cargarRelieve() {
 export function alturaEn(x, z) { return grilla(G, H, x, z); }
 // el suelo de hoy, con la tierra ganada al río: lo que se construyó desde 1860 sigue a éste
 export function alturaHoy(x, z) { return G2 ? grilla(G2, H2, x, z) : grilla(G, H, x, z); }
-function grilla(G, H, x, z) {
+// Entre 1860 y 2025 no hay suelo dibujado al este de x = 1477: ahí la altura sigue cayendo a cero, como antes de sumar
+// ESTE_HOY (js/data.js), para que las calles de esos años no queden en el aire.
+const TOPE = 1480;
+function alturaSiglo(x, z) { return G2 ? grilla(G2, H2, x, z, TOPE) : grilla(G, H, x, z); }
+function grilla(G, H, x, z, tope = Infinity) {
   if (!G) return 0;
   const fx = (x - G.x0) / G.paso, fz = (z - G.z0) / G.paso;
   const i = Math.max(0, Math.min(G.nx - 2, Math.floor(fx))), j = Math.max(0, Math.min(G.nz - 2, Math.floor(fz)));
   const u = Math.max(0, Math.min(1, fx - i)), v = Math.max(0, Math.min(1, fz - j));
-  const a = H[j * G.nx + i], b = H[j * G.nx + i + 1], c = H[(j + 1) * G.nx + i], d = H[(j + 1) * G.nx + i + 1];
+  const e0 = G.x0 + i * G.paso < tope ? 1 : 0, e1 = G.x0 + (i + 1) * G.paso < tope ? 1 : 0;
+  const a = H[j * G.nx + i] * e0, b = H[j * G.nx + i + 1] * e1, c = H[(j + 1) * G.nx + i] * e0, d = H[(j + 1) * G.nx + i + 1] * e1;
   return ((a * (1 - u) + b * u) * (1 - v) + (c * (1 - u) + d * u) * v) / 10 * K;
 }
 
@@ -100,7 +105,7 @@ function recorrer(o, alt = alturaEn) {
   }
 }
 // lo que empieza desde 1860 sigue el suelo de hoy (con la tierra ganada); lo anterior, el de 1810
-const deHoy = (g) => { const an = g.userData.info?.anios; if (!an) return false; const t0 = Array.isArray(an[0]) ? an[0][0] : an[0]; return t0 != null && t0 >= 1860; };
+const deHoy = (g) => { const an = g.userData.info?.anios; if (!an) return false; const t0 = Array.isArray(an[0]) ? an[0][0] : an[0]; return t0 != null && t0 >= 1860 && (t0 >= 2026 ? alturaHoy : alturaSiglo); };
 
 // Aplica el relieve a todo el mundo ya construido.
 export function aplicarRelieve(W, idsEnteros) {
@@ -120,7 +125,7 @@ export function aplicarRelieve(W, idsEnteros) {
       g.position.y += h; g.updateMatrixWorld(true);
       continue;
     }
-    const alt = deHoy(g) ? alturaHoy : alturaEn;
+    const alt = deHoy(g) || alturaEn;
     if (g.isMesh) deformar(g, null, alt);
     recorrer(g, alt);
     g.updateMatrixWorld(true);

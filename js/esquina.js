@@ -428,7 +428,7 @@ export function crearEsquina(app, interfaz) {
     texto('ciudadela.gustavguez.com/esquina', 40, 1230, 34);
     texto(t('Buscá tu esquina de Ciudad Vieja'), 1040, 1230, 27, { estilo: 'italic', alinear: 'right', ancho: 440 });
     texto(t('Reconstrucción 3D con fuentes. Las casas de 1810 y las fachadas de 2026 son supuestas.'), 40, 1278, 23, { color: '#2a221bcc' });
-    texto(t('Ciudadela 3D, de Gustavo Rodríguez. Edificios de hoy: © colaboradores de OpenStreetMap y Overture Maps.'), 40, 1312, 21, { color: '#2a221bcc' });
+    texto(t('Ciudadela 3D, de Gustavo Rodríguez. Edificios de hoy: © OpenStreetMap, Overture Maps e Intendencia de Montevideo.'), 40, 1312, 21, { color: '#2a221bcc' });
     return c;
   }
 

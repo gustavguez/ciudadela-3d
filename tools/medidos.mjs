@@ -3,7 +3,7 @@
 //   node tools/medidos.mjs <carpeta data de uruguay-3d>
 //
 // De dónde salen: siluetas de la Intendencia de Montevideo y plantas de OpenStreetMap, con la altura medida en el
-// Modelo Digital de Superficie 2024 de la Intendencia (S74, S75). Los armó tools/preparar.py de Uruguay 3D el 29/12/2026.
+// Modelo Digital de Superficie 2024 de la Intendencia (S79, S80). Los armó tools/preparar.py de Uruguay 3D el 29/12/2026.
 // Sólo se usan para 2026. `areas` es la zona que cubren: ahí reemplazan a OSM y Overture; afuera siguen los de antes.
 import fs from 'node:fs'; import path from 'node:path';
 import { aModelo } from '../js/geo.js';

@@ -2,7 +2,7 @@
 //  Calzadas, pasto, árboles y faroles de 2026 (Ciudad Vieja y Centro)
 // ---------------------------------------------------------------------
 //  DÓNDE va cada cosa es DATO: aceras, espacios públicos, árboles y luminarias
-//  de la Intendencia (S76; data/suelo2026.json, tools/suelo2026.py). El alto de
+//  de la Intendencia (S81; data/suelo2026.json, tools/suelo2026.py). El alto de
 //  cada árbol también, salvo los que no lo tienen (6,5 m, SUPUESTO).
 //  CÓMO es cada cosa es genérico: la copa, la palmera y el farol no copian la
 //  especie ni el modelo real. Las plazas Independencia y Matriz tienen sus
@@ -15,7 +15,7 @@ import { flat, rng } from './geom.js';
 import { alturaHoy } from './relieve.js';
 
 const mat = (tipo, opts) => { const m = new THREE.MeshLambertMaterial(opts); m.userData.tipo = tipo; return m; };
-const FUENTES_HOY = ['S76'], ANIOS = [2026, null];
+const FUENTES_HOY = ['S81'], ANIOS = [2026, null];
 
 /** Las calzadas y el pasto, como polígonos. `calzada` es el material de las calles de js/hoy2026.js. */
 export function sueloMedido(data, g, add, calzada) {
@@ -28,7 +28,7 @@ export function sueloMedido(data, g, add, calzada) {
 
 export function buildArbolado2026(data, { group }) {
   const gA = group('arbolado2026', 'ambientacion', { id: 'arbolado2026', nombre: 'Árboles y faroles de hoy', certeza: 'ambientacion', fuentes: FUENTES_HOY, anios: ANIOS, fechas: 'Registros de la Intendencia al 29 de diciembre de 2026.',
-    descripcion: 'Cada árbol y cada farol está donde lo ubica el registro de la Intendencia de Montevideo (S76), y el alto de los árboles sale del mismo registro o del relevamiento de 2024. La forma es genérica: no copia la especie ni el modelo de farol.' });
+    descripcion: 'Cada árbol y cada farol está donde lo ubica el registro de la Intendencia de Montevideo (S81), y el alto de los árboles sale del mismo registro o del relevamiento de 2024. La forma es genérica: no copia la especie ni el modelo de farol.' });
   const r = rng(76), d = new THREE.Object3D(), CEL = 380;
   const poner = (geo, m, lista, fn, tono) => {
     const zonas = new Map(); for (const it of lista) { const k = `${Math.floor(it[0] / CEL)},${Math.floor(it[1] / CEL)}`; if (!zonas.has(k)) zonas.set(k, []); zonas.get(k).push(it); }
