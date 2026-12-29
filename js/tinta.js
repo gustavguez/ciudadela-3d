@@ -73,6 +73,14 @@ export const VERTICE_NACE = /* glsl */ `
     float g = texture2D(tAlto, (w.xz - uAlto.xy) * uAlto.zw).r, h = w.y - g;
     if (h > 0.35) w.y = g + 0.35 * min(s, 1.0) + (h - 0.35) * s;   // el suelo y lo que está enterrado no se mueven
     return w;
+  }
+  /** Lo que sigue en pie da un saltito cuando le pasa la onda: así se ve en todos los años, también en los que nada cambia. */
+  vec4 saltito(vec4 w) {
+    if (uNace > 0.5 || uReloj > 50.0) return w;
+    float k = tNace(w.xz) / 0.9; if (k <= 0.0 || k >= 1.0) return w;
+    float h = w.y - texture2D(tAlto, (w.xz - uAlto.xy) * uAlto.zw).r;
+    if (h > 0.35) w.y += min(h - 0.35, 22.0) * 0.28 * exp(-4.5 * k) * sin(12.566 * k) * (1.0 - k);
+    return w;
   }`;
 
 const COMUN = /* glsl */ `
@@ -173,13 +181,14 @@ export function crearTinta() {
           tw = modelMatrix * tw;
           vNace = uNace < 0.5 ? 1.0 : uNace > 1.5 ? -tNace(tw.xz) : tNace(tw.xz);
           tw = nacer(tw);
+          if (!((uTipo > 3.5 && uTipo < 6.5) || (uTipo > 7.5 && uTipo < 8.5))) tw = saltito(tw);
           // acostada: la ciudad se aplasta sobre el plano (modo «Plano»). El suelo queda apenas debajo.
           if (uAcostar > 0.0) { float suelo = (uTipo > 3.5 && uTipo < 6.5) || uTipo > 7.5 && uTipo < 8.5 ? 1.0 : 0.0; tw.y = mix(tw.y, suelo > 0.5 ? -0.3 : max(tw.y * 0.01, 0.0), uAcostar); }
           vMundo = tw.xyz;
           vec4 mvPosition = viewMatrix * tw;
           gl_Position = projectionMatrix * mvPosition;`);
       sh.fragmentShader = sh.fragmentShader
-        .replace('#include <common>', `#include <common>\n${COMUN}\n${FRAG}\nuniform float uSinPlano; varying float vNace;`)
+        .replace('#include <common>', `#include <common>\n${COMUN}\n${FRAG}\nuniform float uSinPlano; varying float vNace; uniform float uReloj; uniform vec4 uOnda;`)
         .replace('#include <opaque_fragment>', /* glsl */ `
           if (vNace < 0.0) discard;   // la onda todavía no llegó (o ya pasó, para lo que se va)
           // acostada del todo, sólo queda el plano
@@ -289,6 +298,11 @@ export function crearTinta() {
             col = mix(col, col * aguada, uVerde * (1.0 - uColor));
           }
           if (T == 3 || T == 4 || T == 5 || T == 6) col = hoy(col, xz);
+          // el frente de la onda del cambio de año: un aro claro que se apaga al alejarse
+          if (uReloj > 0.0 && uReloj < 2.0) {
+            float viaje = distance(xz, uOnda.xy) * uOnda.z, tr = uReloj - viaje;
+            col = mix(col, uPaper, 0.55 * smoothstep(0.0, 0.006, tr) * (1.0 - smoothstep(0.006, 0.07, tr)) * (1.0 - smoothstep(0.55, 1.0, viaje / uOnda.w)));
+          }
           outgoingLight = col;
           #include <opaque_fragment>`);
     };

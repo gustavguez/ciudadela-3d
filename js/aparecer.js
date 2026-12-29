@@ -2,7 +2,7 @@
 //  Lo nuevo aparece creciendo del suelo, con un rebote de elástico (Gus, 29/12/2026: «que no sea algo brusco»)
 // ---------------------------------------------------------------------
 //  Cuando cambia el año, una onda sale del centro de la vista: a su paso lo que se va se hunde en el suelo y lo que
-//  llega crece, se pasa un poco y se acomoda. Es sólo una transición: no dice cómo ni en cuánto tiempo se construyó nada.
+//  llega crece, se pasa un poco y se acomoda. Lo que sigue en pie da un saltito: la onda se ve en todos los cambios de año. Es sólo una transición: no dice cómo ni en cuánto tiempo se construyó nada.
 //  Lo hace el dibujo (js/tinta.js, uNace): el modelo no se mueve, así que caminar y chocar andan igual desde el primer cuadro.
 //   - lo que llega usa, mientras dura, un gemelo de su material con uNace = 1 (mismo programa: no se compila de nuevo);
 //   - lo que se va ya está apagado: se dibujan copias que comparten la geometría, con uNace = 2, y al final se sacan.
@@ -44,7 +44,7 @@ export function crearAparecer({ scene, tinta, sinRelieve }) {
   /** `salen`, `entran`: grupos. `foco`: de dónde sale la onda. `radio`: hasta dónde viaja. `medio`: qué correr entre uno y otro. */
   function cambiar({ salen, entran, foco, radio, medio }) {
     terminar();
-    if (quieto.matches || sinRelieve || !(salen.length + entran.length)) { medio?.(); return; }
+    if (quieto.matches || sinRelieve) { medio?.(); return; }
     fantasmas = new THREE.Group();
     for (const g of salen) {
       const antes = g.visible; g.visible = true; g.updateMatrixWorld();
@@ -74,6 +74,8 @@ export function crearAparecer({ scene, tinta, sinRelieve }) {
     U.uReloj.value = -SALE;
   }
   const activo = () => fantasmas !== null;
+  /** La onda ya llegó a todos lados y sólo queda el final del rebote: se puede empezar otra sin que se note el corte. */
+  const libre = () => !activo() || U.uReloj.value > VIAJE + 0.5;
   /** Un cuadro. Devuelve true mientras dura. */
   function avanzar(dt) {
     if (!activo()) return false;
@@ -82,5 +84,5 @@ export function crearAparecer({ scene, tinta, sinRelieve }) {
     if (r >= VIAJE + DURA) terminar();
     return true;
   }
-  return { cambiar, terminar, avanzar, activo };
+  return { cambiar, terminar, avanzar, activo, libre };
 }

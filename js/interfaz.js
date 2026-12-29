@@ -204,8 +204,17 @@ export function crearInterfaz(app) {
     const x = ((h.anio - LT.desde) / (LT.hasta - LT.desde)) * 100, ve = x - ultimoX > 9 || h.anio === LT.inicial; if (ve) ultimoX = x;
     return `<button data-a="${h.anio}" class="${ve ? '' : 'sin'}" style="left:${x}%" title="${h.anio}: ${esc(t(h.texto))}" aria-label="${h.anio}">${h.anio}</button>`;
   }).join('');
-  $('#tiempo-marcas').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { rango.value = b.dataset.a; ponerAnio(+b.dataset.a, true); } });
+  $('#tiempo-marcas').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { rango.value = b.dataset.a; pedirAnio(+b.dataset.a, true); } });
+  // Al arrastrar la barra llegan muchos años seguidos: cada onda termina su viaje y recién ahí sale la del último año pedido
+  // (si no, cada paso cortaba la anterior y sólo se veía la del final).
+  let pedido = null;
+  function pedirAnio(a, contar = false) {
+    rotulo.textContent = a;
+    if (app.ondaLibre()) ponerAnio(a, contar); else pedido = [a, contar];
+  }
+  app.animators.push(() => { if (pedido && app.ondaLibre()) ponerAnio(...pedido); });
   function ponerAnio(a, contar = false) {
+    pedido = null;
     rotulo.textContent = a;
     const fuera = [], salen = [], entran = [];
     for (const [id, g] of Object.entries(W.groups)) {
@@ -236,8 +245,8 @@ export function crearInterfaz(app) {
     $('#modal').classList.add('abierto');
   }
   $('#ver-eventos').onclick = verEventos;
-  $('#modal-cuerpo').addEventListener('click', (e) => { const b = e.target.closest('.hitos button'); if (!b) return; rango.value = b.dataset.a; ponerAnio(+b.dataset.a, true); $('#modal').classList.remove('abierto'); });
-  rango.addEventListener('input', () => ponerAnio(+rango.value));
+  $('#modal-cuerpo').addEventListener('click', (e) => { const b = e.target.closest('.hitos button'); if (!b) return; rango.value = b.dataset.a; pedirAnio(+b.dataset.a, true); $('#modal').classList.remove('abierto'); });
+  rango.addEventListener('input', () => pedirAnio(+rango.value));
   rango.addEventListener('keydown', (e) => e.stopPropagation());
   ponerAnio(LT.inicial);
   // v53: el buscador lleva a un lugar que en el año elegido no existía: se prende la línea de tiempo en un año en que sí

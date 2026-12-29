@@ -1343,10 +1343,10 @@ function ubicarPuerta(a) {
   const l = labels.find((q) => q.grupo === 'puerta'); if (l) mover(l.o.position);
 }
 function replanoPorAnio(a, cambio) {
-  anioVista = a;
+  const otro = a !== anioVista; anioVista = a;
   const p = W.groups.puerta, seMuda = p.visible && !!PUERTA_HOY && (a >= 1959) !== puertaMovida && !cambio.entran.includes(p);
   if (!_clavePlano) ubicarPuerta(a);   // el arranque no se anima
-  else {
+  else if (otro) {   // (el mismo año otra vez no hace onda)
     const foco = mode === 'aereo' ? map.target : player.pos, radio = THREE.MathUtils.clamp(mode === 'aereo' ? camera.position.distanceTo(map.target) * 1.3 : 250, 200, 1800);
     aparecer.cambiar({ salen: seMuda ? [...cambio.salen, p] : cambio.salen, entran: seMuda ? [...cambio.entran, p] : cambio.entran, foco, radio, medio: () => ubicarPuerta(a) });
   }
@@ -1383,7 +1383,7 @@ function rayoVisible(desde, dir, largo = 2000) {
   ray.set(desde, dir); ray.far = largo;
   return ray.intersectObjects(mallasHover.filter(seVe), false)[0] ?? null;
 }
-const app = { puertaAhora, foto, soltarLienzo, rayoVisible, alturaEn, capurro, fuentesHTML, anioVista: () => anioVista, planoListo: () => !_tPlano, cerrarInfo: () => $('#cerrar-info').onclick(),
+const app = { puertaAhora, ondaLibre: aparecer.libre, foto, soltarLienzo, rayoVisible, alturaEn, capurro, fuentesHTML, anioVista: () => anioVista, planoListo: () => !_tPlano, cerrarInfo: () => $('#cerrar-info').onclick(),
   caminarEn: (x, z, yaw) => { startWalk(false, new THREE.Vector3(x, 0, z)); player.yaw = yaw; player.pitch = 0.08; },
   irALugar, alCambiarAnio: replanoPorAnio, W, tinta, grabado, camera, map, scene, labels, player, flyTo, toast, showInfo, pedirDibujo, setMode, escalaPlano,
   animators: W.animators, modo: () => mode, volando: () => !!fly, lienzo: labelRenderer.domElement, dentro: (p) => inPoly(p, W.intramuros), sombra: (k) => { sun.shadow.intensity = k; } };
