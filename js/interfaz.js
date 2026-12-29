@@ -165,10 +165,10 @@ export function crearInterfaz(app) {
   function dondeEstas() {
     const p = app.modo() === 'caminar' ? app.player.pos : map.target;
     const x = p.x, z = p.z;
-    if (Math.abs(x - W.ciudadela.cx) < CIUDADELA.ladoExterior / 2 && Math.abs(z) < CIUDADELA.ladoExterior / 2) return `<b>${t('Dentro de la Ciudadela')}</b>`;
+    if (Math.abs(x - W.ciudadela.cx) < CIUDADELA.ladoExterior / 2 && Math.abs(z) < CIUDADELA.ladoExterior / 2) return `<b>${t(W.groups.ciudadela.visible ? 'Dentro de la Ciudadela' : 'Donde estaba la Ciudadela')}</b>`;   // (demolida en 1877)
     if (!app.dentro([x, z])) {
       const d = Math.hypot(x - W.ciudadela.cx, z);
-      return d < 260 ? t('Junto a la Ciudadela, fuera de la muralla') : t('Extramuros');
+      return d < 260 && W.groups.ciudadela.visible ? t('Junto a la Ciudadela, fuera de la muralla') : t('Extramuros');
     }
     // la calle más cercana y entre qué calles
     let mejor = null;
@@ -204,15 +204,25 @@ export function crearInterfaz(app) {
     const x = ((h.anio - LT.desde) / (LT.hasta - LT.desde)) * 100, ve = x - ultimoX > 9 || h.anio === LT.inicial; if (ve) ultimoX = x;
     return `<button data-a="${h.anio}" class="${ve ? '' : 'sin'}" style="left:${x}%" title="${h.anio}: ${esc(t(h.texto))}" aria-label="${h.anio}">${h.anio}</button>`;
   }).join('');
-  $('#tiempo-marcas').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { rango.value = b.dataset.a; ponerAnio(+b.dataset.a, true); } });
-  function ponerAnio(a, contar = false) {
+  $('#tiempo-marcas').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { rango.value = b.dataset.a; pedirAnio(+b.dataset.a, true); } });
+  // Al arrastrar la barra llegan muchos años seguidos: cada onda termina su viaje y recién ahí sale la del último año pedido
+  // (si no, cada paso cortaba la anterior y sólo se veía la del final).
+  let pedido = null;
+  function pedirAnio(a, contar = false) {
     rotulo.textContent = a;
-    const fuera = [];
+    if (app.ondaLibre()) ponerAnio(a, contar); else pedido = [a, contar];
+  }
+  app.animators.push(() => { if (pedido && app.ondaLibre()) ponerAnio(...pedido); });
+  function ponerAnio(a, contar = false) {
+    pedido = null;
+    rotulo.textContent = a;
+    const fuera = [], salen = [], entran = [];
     for (const [id, g] of Object.entries(W.groups)) {
       const an = g.userData.info?.anios; if (!an) continue;
       // anios: [desde, hasta] o una lista de tramos [[desde, hasta], …] (la Puerta se fue y volvió)
       const tramos = Array.isArray(an[0]) ? an : [an];
       const esta = tramos.some((t) => (t[0] == null || a >= t[0]) && (t[1] == null || a < t[1]));
+      if (g.visible !== esta) (esta ? entran : salen).push(g);
       g.visible = esta; if (!esta) fuera.push(t(g.userData.info.nombre));
     }
     for (const l of app.labels) if (l.grupo) l.oculto = !W.groups[l.grupo].visible;
@@ -223,7 +233,7 @@ export function crearInterfaz(app) {
     pie.title = h ? `${h.anio}: ${t(h.texto)}` : '';
     estadoAnio = { a, h, fuera };
     if (contar && fuera.length) toast(`${a}: ${fuera.length} ${fuera.length === 1 ? t('lugar no estaba') : t('lugares no estaban')}.`);
-    app.alCambiarAnio?.(a);
+    app.alCambiarAnio?.(a, { salen, entran });
     pedirDibujo();
   }
   let estadoAnio = null;
@@ -235,8 +245,8 @@ export function crearInterfaz(app) {
     $('#modal').classList.add('abierto');
   }
   $('#ver-eventos').onclick = verEventos;
-  $('#modal-cuerpo').addEventListener('click', (e) => { const b = e.target.closest('.hitos button'); if (!b) return; rango.value = b.dataset.a; ponerAnio(+b.dataset.a, true); $('#modal').classList.remove('abierto'); });
-  rango.addEventListener('input', () => ponerAnio(+rango.value));
+  $('#modal-cuerpo').addEventListener('click', (e) => { const b = e.target.closest('.hitos button'); if (!b) return; rango.value = b.dataset.a; pedirAnio(+b.dataset.a, true); $('#modal').classList.remove('abierto'); });
+  rango.addEventListener('input', () => pedirAnio(+rango.value));
   rango.addEventListener('keydown', (e) => e.stopPropagation());
   ponerAnio(LT.inicial);
   // v53: el buscador lleva a un lugar que en el año elegido no existía: se prende la línea de tiempo en un año en que sí
@@ -263,6 +273,7 @@ export function crearInterfaz(app) {
   };
   const paradas = PASEO.paradas.filter((P) => P.id === 'ciudad' || porId[P.id]);
   function camaraDe(P) {
+    if (P.id === 'puerta') { const [px, py, pz] = app.puertaAhora(P.p), [tx, , tz] = app.puertaAhora([P.t[0], 0, P.t[1]]); return { p: [px, py, pz], t: [tx, P.ty ?? 0, tz] }; }   // (desde 1959, en su lugar de hoy)
     const [x, z] = P.t, a = THREE.MathUtils.degToRad(P.az ?? 210), d = P.dist ?? 120;
     return { p: P.p || [x + Math.sin(a) * d, P.alto ?? 70, z + Math.cos(a) * d], t: [x, P.ty ?? 0, z] };
   }

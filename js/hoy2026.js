@@ -11,14 +11,18 @@
 //  OSM no tiene todavía todos los edificios: desde v0.12 los que faltan salen
 //  de Overture Maps (data/overture2026.json, tools/overture.mjs; S64), con
 //  huellas detectadas en fotos satelitales y altura SUPUESTA.
+//  Desde el 29/12/2026, en la Ciudad Vieja y el Centro van los cuerpos con altura medida en 2024
+//  (data/medidos2026.json, tools/medidos.mjs; S79 y S80) en lugar de los de OSM y Overture.
 //  No se levantan los edificios de OSM que caen sobre los lugares del modelo
 //  que siguen en pie (Matriz, Cabildo, Puerta, Cubo del Sur, Bóvedas).
 // =====================================================================
 import * as THREE from 'three';
 import { QuadBuilder, pointInPoly } from './geom.js';
 import { alturaHoy } from './relieve.js';
-import { COSTA } from './data.js';
+import { COSTA, ESTE_HOY } from './data.js';
 import * as TX from './textures.js';
+import { sueloMedido, buildArbolado2026 } from './calles2026.js';
+import { buildLugares2026, tapadoPorLugar } from './lugares2026.js';
 
 const PISO = 3.2, VANO = 3.6;
 // altura por defecto (m) cuando OSM no la da: SUPUESTA
@@ -34,12 +38,12 @@ const area = (p) => { let a = 0; for (let i = 0; i < p.length; i++) { const [x1,
  * @param ctx    { group, add, pbr, W } de world.js
  * @param quedan cajas [x0, z0, x1, z1] de lo que sigue en pie y no se tapa
  */
-export function buildHoy2026(data, { group, add, pbr, W, hoy = null, tierraNueva = [] }, quedan = []) {
+export function buildHoy2026(data, { group, add, pbr, W, medidos = null, suelo = null, comercios = null, hoy = null, tierraNueva = [] }, quedan = []) {
   if (!data?.edificios?.length) return null;
   const g = group('hoy2026', 'documentado', {
-    id: 'hoy2026', nombre: 'Edificios de hoy (OpenStreetMap)', certeza: 'documentado', fuentes: ['S56'], anios: [2026, null],
-    fechas: 'Estado de OpenStreetMap al 25 de noviembre de 2026.',
-    descripcion: 'La ciudad de hoy: cada edificio con su planta según OpenStreetMap. La altura es la que OSM registra (metros, o pisos de 3,2 m); donde OSM no la tiene se usa una por defecto, que es SUPUESTA. Las fachadas son genéricas (ventanas por piso, vidrio en oficinas), no las reales, y los techos son azoteas planas en grises de hormigón o membrana (color supuesto). OSM todavía no tiene cargados todos los edificios del Centro y la Ciudad Vieja: las manzanas o partes de manzana que faltan quedan vacías a propósito, para no inventar. Datos © colaboradores de OpenStreetMap, licencia ODbL.',
+    id: 'hoy2026', nombre: 'Edificios de hoy', certeza: 'documentado', fuentes: ['S79', 'S80', 'S56'], anios: [2026, null],
+    fechas: 'Alturas de 2024; plantas consultadas el 29 de diciembre de 2026 (afuera de la zona medida, OpenStreetMap al 25 de noviembre de 2026).',
+    descripcion: 'La ciudad de hoy, edificio por edificio. En la Ciudad Vieja y el Centro, la planta sale de las siluetas de la Intendencia (S79) y de OpenStreetMap, y la altura se midió en su relevamiento aéreo de 2024 (S80). Un edificio con partes de distinta altura va en varios cuerpos. La cantidad de pisos se calcula con la altura, salvo donde OSM la da. Afuera de esa zona están los edificios de OSM que tienen altura registrada. Las fachadas son genéricas (ventanas por piso, vidrio en oficinas), no las reales, y los techos son azoteas planas en grises de hormigón o membrana (color supuesto). Datos © colaboradores de OpenStreetMap, licencia ODbL, e Intendencia de Montevideo.',
   });
   const gS = group('hoy2026_supuestos', 'aproximado', {
     id: 'hoy2026_supuestos', nombre: 'Edificios de hoy sin altura conocida', certeza: 'aproximado', fuentes: ['S56', 'S64'], anios: [2026, null],
@@ -60,13 +64,18 @@ export function buildHoy2026(data, { group, add, pbr, W, hoy = null, tierraNueva
   const zona = (x, z, s) => { const k = `${s ? 's' : ''}${Math.floor(x / CEL)},${Math.floor(z / CEL)}`; if (!zonas.has(k)) zonas.set(k, { muro: new QuadBuilder(), vidrio: new QuadBuilder(), ciego: new QuadBuilder(), techo: new QuadBuilder() }); return zonas.get(k); };
   const r = rng(2026);
   let n = 0, supuestas = 0, tapados = 0;
-  for (const e of data.edificios) {
+  // donde hay altura medida (Ciudad Vieja y Centro) van esos cuerpos y no los de OSM y Overture; afuera siguen los de antes
+  const medio = (p) => p.reduce((a, q) => [a[0] + q[0] / p.length, a[1] + q[1] / p.length], [0, 0]);
+  const lista = medidos ? [...medidos.edificios, ...data.edificios.filter((e) => { const c = medio(e.p); return !medidos.areas.some((a) => pointInPoly(c, a)); })] : data.edificios;
+  const esLugar = medidos ? tapadoPorLugar(medidos) : () => false, levantados = new Set();   // Mercado del Puerto, Aduana y Templo Inglés: js/lugares2026.js
+  for (const e of lista) {
+    if (esLugar(e)) continue;
     const p = e.p.slice(); if (p.length < 3) continue;
     let cx = 0, cz = 0; for (const [x, z] of p) { cx += x; cz += z; } cx /= p.length; cz /= p.length;
     if (quedan.some(([x0, z0, x1, z1]) => cx > x0 && cx < x1 && cz > z0 && cz < z1)) { tapados++; (W.hoy2026tapados ||= []).push(e.nombre || e.id); continue; }
     if (e.tipo === 'bridge' || e.tipo === 'construction') continue;
-    const sup = e.alto == null;
-    let alto = e.alto; if (sup) { alto = POR_DEFECTO[e.tipo] ?? DEF; supuestas++; }
+    const sup = e.alto == null || !!e.sup, piso = e.pisos && e.alto ? e.alto / e.pisos : PISO;
+    let alto = e.alto; if (sup) supuestas++; if (alto == null) { alto = POR_DEFECTO[e.tipo] ?? DEF; }
     const base = e.base || 0; if (alto - base < 0.5) continue;
     const huecos = (e.h || []).map((q) => q.slice());
     if (area(p) < 0) p.reverse();                 // exterior en sentido antihorario (en x, z)
@@ -86,7 +95,7 @@ export function buildHoy2026(data, { group, add, pbr, W, hoy = null, tierraNueva
         const [x1, z1] = anillo[i], [x2, z2] = anillo[(i + 1) % anillo.length];
         const L = Math.hypot(x2 - x1, z2 - z1); if (L < 0.05) continue;
         const nx = (z2 - z1) / L, nz = -(x2 - x1) / L;   // a la derecha del sentido antihorario = afuera
-        const u = Math.max(1, Math.round(L / VANO)), v0 = (y0 - hb) / PISO, v1 = alto / PISO;
+        const u = Math.max(1, Math.round(L / VANO)), v0 = (y0 - hb) / piso, v1 = alto / piso;
         pared.quad([[x1, y0, z1], [x2, y0, z2], [x2, yT, z2], [x1, yT, z1]], [[0, v0], [u, v0], [u, v1], [0, v1]], col, [nx, 0, nz]);
       }
     }
@@ -100,8 +109,10 @@ export function buildHoy2026(data, { group, add, pbr, W, hoy = null, tierraNueva
       const A = todos[a], B = todos[b], C = todos[c];
       Z.techo.tri([[A.x, yT, A.y], [B.x, yT, B.y], [C.x, yT, C.y]], [[A.x / 4, A.y / 4], [B.x / 4, B.y / 4], [C.x / 4, C.y / 4]], tcol, [0, 1, 0]);
     }
-    n++;
+    n++; levantados.add(e.id);
   }
+  if (medidos) { buildLugares2026(medidos, { group, add }); levantados.add('i185680921'); }   // los locales del Mercado del Puerto que dan a la calle van sobre su muro
+  if (comercios) buildComercios(comercios, levantados, { group, add });
   for (const [k, Z] of zonas) {
     for (const [qb, mat] of [[Z.muro, muro], [Z.vidrio, vidrio], [Z.ciego, ciego], [Z.techo, techo]]) {
       if (!qb.pos.length) continue;
@@ -112,7 +123,7 @@ export function buildHoy2026(data, { group, add, pbr, W, hoy = null, tierraNueva
     }
   }
   W.hoy2026 = { edificios: n, alturasSupuestas: supuestas, tapadosPorLugares: tapados };
-  if (hoy?.calles) { buildSuelo(hoy, { group, add, pbr }, tierraNueva); buildCallesPorEpoca(hoy, { group, add, pbr, W }); }
+  if (hoy?.calles) { buildSuelo(hoy, { group, add, pbr }, tierraNueva, suelo); if (suelo) buildArbolado2026(suelo, { group }); buildCallesPorEpoca(hoy, { group, add, pbr, W }); }
   return g;
 }
 
@@ -123,11 +134,11 @@ export function buildHoy2026(data, { group, add, pbr, W, hoy = null, tierraNueva
 //  edificación está a unos 7,5 m del eje, medido sobre OSM). `tierraNueva`: polígonos de la tierra
 //  ganada al río después de 1810 (puerto, Rambla Sur), si están cargados.
 // ---------------------------------------------------------------------
-function buildSuelo(hoy, { group, add, pbr }, tierraNueva) {
+function buildSuelo(hoy, { group, add, pbr }, tierraNueva, suelo) {
   const g = group('hoy2026_suelo', 'aproximado', {
-    id: 'hoy2026_suelo', nombre: 'Calles y veredas de hoy', certeza: 'aproximado', fuentes: ['S34', 'S56'], anios: [2026, null],
-    fechas: 'Calles de la Intendencia de Montevideo (2010).',
-    descripcion: 'El suelo de hoy: calzadas sobre el eje de cada calle según la Intendencia de Montevideo, con un ancho aproximado (9 m; 15 m en 18 de Julio; 18 m en avenidas y ramblas), y el resto de la península pavimentado.',
+    id: 'hoy2026_suelo', nombre: 'Calles y veredas de hoy', certeza: 'aproximado', fuentes: ['S81', 'S34', 'S56'], anios: [2026, null],
+    fechas: 'Aceras de la Intendencia de Montevideo al 29 de diciembre de 2026; afuera de la Ciudad Vieja y el Centro, calles de 2010.',
+    descripcion: 'El suelo de hoy. En la Ciudad Vieja y el Centro, el borde de cada vereda y el pasto de las plazas son los de la Intendencia (S81). Afuera de esa zona: calzadas sobre el eje de cada calle según la Intendencia de Montevideo, con un ancho aproximado (9 m; 15 m en 18 de Julio; 18 m en avenidas y ramblas), y el resto de la península pavimentado.',
   });
   const vereda = pbr('piedra', { color: 0xdedad2 });
   const calzada = pbr('roca', { color: 0x8a8782 });
@@ -142,6 +153,13 @@ function buildSuelo(hoy, { group, add, pbr }, tierraNueva) {
       qbV.tri(t.map((v) => [v.x, 0.1, v.y]), t.map((v) => [v.x / 3, v.y / 3]), blanco, [0, 1, 0]);
     }
   }
+  // al este de la consulta de OSM (x = 1477) no había suelo: los edificios quedaban sobre el agua. En cuadros de 39,2 m,
+  // que js/relieve.js parte y sube con la pendiente
+  const E = ESTE_HOY, PASO = 39.2;
+  for (let x = E.x0; x < E.x1; x += PASO) for (let z = E.z0; z < E.z1; z += PASO) {
+    const xb = Math.min(x + PASO, E.x1), zb = Math.min(z + PASO, E.z1);
+    qbV.quad([[x, 0.1, z], [xb, 0.1, z], [xb, 0.1, zb], [x, 0.1, zb]], [[x / 3, z / 3], [xb / 3, z / 3], [xb / 3, zb / 3], [x / 3, zb / 3]], blanco, [0, 1, 0]);
+  }
   // calzadas: una cinta por tramo, alargada medio ancho en cada punta para que las esquinas cierren
   const qbC = new QuadBuilder();
   for (const c of hoy.calles) {
@@ -150,16 +168,51 @@ function buildSuelo(hoy, { group, add, pbr }, tierraNueva) {
     for (let i = 0; i + 1 < c.p.length; i++) {
       const [x1, z1] = c.p[i], [x2, z2] = c.p[i + 1];
       const L = Math.hypot(x2 - x1, z2 - z1); if (L < 0.2) continue;
+      if (suelo?.areas.some((q) => pointInPoly([(x1 + x2) / 2, (z1 + z2) / 2], q))) continue;   // ahí la calzada tiene su borde medido
       const ux = (x2 - x1) / L, uz = (z2 - z1) / L, nx = -uz * hw, nz = ux * hw;
       const a = [x1 - ux * hw * 0.5, z1 - uz * hw * 0.5], b = [x2 + ux * hw * 0.5, z2 + uz * hw * 0.5];
       qbC.quad([[a[0] + nx, 0.16, a[1] + nz], [b[0] + nx, 0.16, b[1] + nz], [b[0] - nx, 0.16, b[1] - nz], [a[0] - nx, 0.16, a[1] - nz]],
         [[0, 0], [L / 3, 0], [L / 3, hw / 1.5], [0, hw / 1.5]], blanco, [0, 1, 0]);
     }
   }
+  if (suelo) sueloMedido(suelo, g, add, calzada);
   for (const [qb, mat] of [[qbV, vereda], [qbC, calzada]]) {
     const m = new THREE.Mesh(qb.build(), mat); m.receiveShadow = true;
     add(g, m, { walk: true });
   }
+}
+
+// ---------------------------------------------------------------------
+//  Los comercios de hoy: van como un edificio más (Gus), sin nombre, rubro ni marca. DÓNDE hay uno es DATO
+//  (OpenStreetMap, S82; data/comercios2026.json, tools/comercios2026.mjs). El ancho del frente, la vidriera, la
+//  puerta y los colores son genéricos: SUPUESTOS.
+// ---------------------------------------------------------------------
+function buildComercios(data, levantados, { group, add }) {
+  const g = group('comercios2026', 'aproximado', { id: 'comercios2026', nombre: 'Comercios de hoy', certeza: 'aproximado', fuentes: ['S82'], anios: [2026, null], fechas: 'OpenStreetMap al 29 de diciembre de 2026.',
+    descripcion: 'Dónde hay un local con puerta a la calle sale de OpenStreetMap (S82). Se dibujan todos igual, sin nombre ni marca. El ancho del frente, la vidriera, la puerta y los colores son SUPUESTOS.' });
+  const mat = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }); mat.userData.tipo = 'crudo';
+  const c = (h) => new THREE.Color(h), PANO = c(0xe0d8c8), VIDRIO = c(0x4c5a62), PUERTA = c(0x3b3630), MARCOS = [0x6b6257, 0x7d6a55, 0x59636a, 0x8a8174].map(c);
+  const r = rng(82), CEL = 380, zonas = new Map(), uv = [[0, 0], [1, 0], [1, 1], [0, 1]];
+  for (const [id, frentes] of Object.entries(data.frentes)) {
+    if (!levantados.has(id)) continue;
+    for (const [x1, z1, x2, z2, puerta] of frentes) {
+      const L = Math.hypot(x2 - x1, z2 - z1), color = MARCOS[Math.floor(r() * MARCOS.length)], lado = r() < 0.5; if (L < 1) continue;
+      const ux = (x2 - x1) / L, uz = (z2 - z1) / L, nx = -uz, nz = ux;                        // n sale a la calle
+      const y = Math.max(alturaHoy(x1 + nx, z1 + nz), alturaHoy(x2 + nx, z2 + nz)) + 0.15;
+      const k = `${Math.floor(x1 / CEL)},${Math.floor(z1 / CEL)}`; if (!zonas.has(k)) zonas.set(k, new QuadBuilder()); const Q = zonas.get(k);
+      const P = (u, h, d) => [x1 + ux * u + nx * d, y + h, z1 + uz * u + nz * d];
+      const pano = (a, b, h0, h1, d, col) => Q.quad([P(a, h0, d), P(b, h0, d), P(b, h1, d), P(a, h1, d)], uv, col, [nx, 0, nz]);
+      pano(0, L, -0.7, 2.65, 0.05, PANO);
+      const wp = puerta ? Math.min(1.1, L * 0.4) : 0, a0 = lado ? 0.15 + (wp ? wp + 0.15 : 0) : 0.15, b0 = L - 0.15 - (!lado && wp ? wp + 0.15 : 0);
+      if (b0 - a0 > 0.4) { const m = Math.max(1, Math.round((b0 - a0) / 1.9)), w = (b0 - a0) / m; for (let i = 0; i < m; i++) pano(a0 + i * w + 0.05, a0 + (i + 1) * w - 0.05, 0.5, 2.45, 0.09, VIDRIO); }
+      if (wp) { const a = lado ? 0.15 : L - 0.15 - wp; pano(a, a + wp, 0, 2.3, 0.09, PUERTA); }
+      // la faja de arriba, lisa y sin letras, con 18 cm de vuelo
+      pano(0, L, 2.6, 3.2, 0.18, color);
+      Q.quad([P(0, 2.6, 0), P(L, 2.6, 0), P(L, 2.6, 0.18), P(0, 2.6, 0.18)], uv, color, [0, -1, 0]); Q.quad([P(0, 3.2, 0), P(L, 3.2, 0), P(L, 3.2, 0.18), P(0, 3.2, 0.18)], uv, color, [0, 1, 0]);
+      for (const [u, s] of [[0, -1], [L, 1]]) Q.quad([P(u, 2.6, 0), P(u, 2.6, 0.18), P(u, 3.2, 0.18), P(u, 3.2, 0)], uv, color, [ux * s, 0, uz * s]);
+    }
+  }
+  for (const Q of zonas.values()) { const m = new THREE.Mesh(Q.build(), mat); m.receiveShadow = true; m.userData.sinRelieve = true; add(g, m); }
 }
 
 // ---------------------------------------------------------------------

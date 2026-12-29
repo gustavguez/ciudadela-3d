@@ -2,14 +2,15 @@ import * as THREE from 'three';
 import { MapControls } from 'three/addons/controls/MapControls.js';
 import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 import { buildWorld } from './world.js';
-import { crearTinta, crearPagina } from './tinta.js?v=55';   // ?v: Cloudflare guarda los .js 4 h; así no se mezcla un main nuevo con una tinta vieja
+import { crearTinta, crearPagina } from './tinta.js?v=59';   // ?v: Cloudflare guarda los .js 4 h; así no se mezcla un main nuevo con una tinta vieja
 import { dibujarPlano, AREA, estaba } from './plano.js';
 import { crearInterfaz } from './interfaz.js';
-import { cargarRelieve, aplicarRelieve, alturaEn } from './relieve.js';
+import { cargarRelieve, aplicarRelieve, alturaEn, alturaHoy, texturaAltura } from './relieve.js';
+import { crearAparecer } from './aparecer.js';
 import { sembrarPatios } from './patios.js';
 import { PERSONAJES, cuadro } from './personajes.js';
 import { crearJuego } from './juego.js';
-import { crearEsquina } from './esquina.js?v=58';
+import { crearEsquina } from './esquina.js?v=59';
 import { LUGARES } from './data.js';
 import { FOTOS_EPOCA } from './fotosEpoca.js';
 import { computeBoundsTree, acceleratedRaycast } from '../vendor/three-mesh-bvh/index.module.js';
@@ -100,6 +101,12 @@ const osm = await fetch('data/osm2026.json').then((r) => r.json()).catch(() => n
 // OSM fuera de la consulta original, de Microsoft ML Buildings y de Google Open Buildings (licencias abiertas).
 const FUENTES_EXTRA = { osm: true, microsoft: true, google: true };
 if (osm) { const ov = await fetch('data/overture2026.json').then((r) => r.json()).catch(() => null); if (ov) osm.edificios.push(...ov.edificios.filter((e) => FUENTES_EXTRA[e.fuente])); }
+// plantas de la Intendencia y de OSM con la altura medida en 2024 (S79, S80), sólo para 2026 (tools/medidos.mjs)
+const medidos = osm ? await fetch('data/medidos2026.json').then((r) => r.json()).catch(() => null) : null;
+// calzadas, pasto, árboles y faroles de 2026 en esa zona (S81, tools/suelo2026.py)
+const suelo = osm ? await fetch('data/suelo2026.json').then((r) => r.json()).catch(() => null) : null;
+// dónde hay un comercio en 2026, sin nombre ni marca (S82, tools/comercios2026.mjs)
+const comercios = osm ? await fetch('data/comercios2026.json').then((r) => r.json()).catch(() => null) : null;
 // la Ciudad Nueva de 1867 (libros 5 a 8 de Capurro), si está
 const capurroCN = await fetch('data/capurro_cn.json').then((r) => r.json()).catch(() => null);
 // las calles de hoy (S34), para el suelo de 2026
@@ -114,11 +121,12 @@ const plazaMatriz = await fetch('data/plazamatriz2026.json').then((r) => r.json(
 if (osm) {
   const plazas = [plaza?.plaza?.p, plazaMatriz?.plaza?.p].filter(Boolean);
   const dentro = ([x, z], p) => { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const [xi, zi] = p[i], [xj, zj] = p[j]; if ((zi > z) !== (zj > z) && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi) c = !c; } return c; };
+  if (medidos) medidos.edificios = medidos.edificios.filter((e) => { if (!e.id.startsWith('i')) return true; const c = e.p.reduce((a, q) => [a[0] + q[0] / e.p.length, a[1] + q[1] / e.p.length], [0, 0]); return !plazas.some((p) => dentro(c, p)); });
   osm.edificios = osm.edificios.filter((e) => { if (!e.fuente || e.fuente === 'osm') return true; const c = e.p.reduce((a, q) => [a[0] + q[0] / e.p.length, a[1] + q[1] / e.p.length], [0, 0]); return !plazas.some((p) => dentro(c, p)); });
 }
 // el puerto de hoy: grúas, tanques, escollera, muelle y vías (OSM, tools/puerto.mjs)
 const puerto = osm ? await fetch('data/puerto2026.json').then((r) => r.json()).catch(() => null) : null;
-const W = buildWorld(scene, { capurro, capurroCN, osm, hoy, plaza, plazaMatriz, puerto });
+const W = buildWorld(scene, { capurro, capurroCN, osm, medidos, suelo, comercios, hoy, plaza, plazaMatriz, puerto });
 // los edificios con nombre suben enteros; el resto sigue la pendiente punto por punto
 const _ids = new Set(LUGARES.filter((L) => ['iglesia', 'cabildo', 'casaGobierno', 'galpon', 'edificio', 'fuerte', 'cubo', 'bovedas'].includes(L.tipo)).map((L) => L.id));
 aplicarRelieve(W, _ids);
@@ -128,6 +136,8 @@ await avisar('Dibujando el plano…');
 const escalaPlano = Math.min(isTouch ? 1.4 : 2.4, renderer.capabilities.maxTextureSize / AREA.ancho);
 tinta.ponerPlano(dibujarPlano(W, escalaPlano), AREA);
 tinta.recorrer(scene);
+{ const a = texturaAltura(); if (a) { tinta.U.tAlto.value = a.tex; tinta.U.uAlto.value.set(...a.area); } }
+const aparecer = crearAparecer({ scene, tinta, sinRelieve: !tinta.U.tAlto.value });   // lo nuevo de cada año crece del suelo
 const ray = new THREE.Raycaster();
 // v0.10: caminar fluido. Los rayos de caminar (piso, choques) iban triángulo por triángulo contra
 // casi un millón de triángulos: ~130 ms por cuadro. Con un BVH (three-mesh-bvh, MIT) cada rayo es casi gratis.
@@ -144,7 +154,7 @@ function bvh(lista) {
 
 // ---------------------------------------------------------------- ETIQUETAS
 const labels = [];
-const skipLabels = new Set(['terreno', 'tejido', 'capurro', 'ciudad_nueva', 'barcos', 'costa_muro', 'hoy2026', 'hoy2026_supuestos', 'hoy2026_suelo', 'plaza_independencia_hoy', 'plaza_independencia_balasto', 'cantero_central_thays', 'calles_empedrado', 'calles_empedrado_nueva', 'calles_asfalto', 'relleno_ciudad_nueva', 'relleno_puerto', 'relleno_rambla_sur', 'tierra_puerto', 'tierra_rambla_sur', 'palacio_estevez_miradores', 'palacio_estevez_fronton', 'teatro_solis_alas', 'ciudadela_bandera', 'ciudadela_artilleria', 'relleno_ciudadela', 'relleno_foso_norte', 'vias_puerto', 'vias_puerto_desuso', 'relleno_explanada', 'calles_empedrado_explanada']);
+const skipLabels = new Set(['terreno', 'tejido', 'capurro', 'ciudad_nueva', 'barcos', 'costa_muro', 'hoy2026', 'hoy2026_supuestos', 'hoy2026_suelo', 'arbolado2026', 'comercios2026', 'plaza_independencia_hoy', 'plaza_independencia_balasto', 'cantero_central_thays', 'calles_empedrado', 'calles_empedrado_nueva', 'calles_asfalto', 'relleno_ciudad_nueva', 'relleno_puerto', 'relleno_rambla_sur', 'tierra_puerto', 'tierra_rambla_sur', 'palacio_estevez_miradores', 'palacio_estevez_fronton', 'teatro_solis_alas', 'ciudadela_bandera', 'ciudadela_artilleria', 'relleno_ciudadela', 'relleno_foso_norte', 'vias_puerto', 'vias_puerto_desuso', 'relleno_explanada', 'calles_empedrado_explanada']);
 for (const [id, g] of Object.entries(W.groups)) {
   if (skipLabels.has(id)) continue;
   const info = g.userData.info;
@@ -269,7 +279,7 @@ const RECORRIDOS = [
 ];
 const sel = $('#recorridos');
 RECORRIDOS.forEach((r, i) => { const o = document.createElement('option'); o.value = i; o.textContent = t(r.n); sel.appendChild(o); });
-sel.onchange = () => { if (sel.value === '') return; const r = RECORRIDOS[+sel.value]; setMode('aereo'); flyTo(r.p, r.t); sel.value = ''; };
+sel.onchange = () => { if (sel.value === '') return; const r = RECORRIDOS[+sel.value]; setMode('aereo'); if (r.n === 'Puerta de la Ciudadela') flyTo(puertaAhora(r.p), puertaAhora(r.t)); else flyTo(r.p, r.t); sel.value = ''; };
 
 let fly = null;
 let giro = null;
@@ -461,6 +471,7 @@ function showFuentes() {
 let certezaOn = false;
 const certMats = Object.fromEntries(Object.entries(CERTEZA).map(([k, v]) => [k, tinta.preparar(Object.assign(new THREE.MeshLambertMaterial({ color: v.color, side: THREE.DoubleSide }), { userData: { tipo: 'crudo' } }))]));
 function toggleCerteza() {
+  aparecer.terminar();
   certezaOn = !certezaOn;
   $('#btn-certeza').classList.toggle('activo', certezaOn); document.body.classList.toggle('certeza', certezaOn);
   $('#leyenda').classList.toggle('oculto', !certezaOn);
@@ -1120,7 +1131,7 @@ const markerTex = (() => {
 const markers = W.interactables.map((it) => {
   const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: markerTex, depthTest: true, transparent: true, alphaTest: 0.5 }));
   s.center.set(0.5, 0); s.scale.set(0.62, 0.85, 1); s.position.copy(it.pos).add(new THREE.Vector3(0, 0.9, 0)); s.visible = false;
-  s.userData.base = s.position.y; scene.add(s); return s;
+  s.userData.base = s.position.y; scene.add(s); it.marca = s; return s;
 });
 function updateMarkers() {
   const on = mode === 'caminar', t = performance.now() / 600;
@@ -1237,6 +1248,7 @@ function adaptar(ms) {
 function tick() {
   const dt = Math.min(0.05, clock.getDelta()); const t = clock.elapsedTime;
   for (const a of [...W.animators]) a(dt, t);
+  const naciendo = aparecer.avanzar(dt); if (naciendo) pedirDibujo();
   updateMarkers(); updatePersonajes(); juego.tick(dt);
   let focus;
   if (fly) {
@@ -1294,7 +1306,7 @@ function tick() {
   const activo = fly || ahora - ultimaAccion < 1500 || !camPrev.equals(camera.matrixWorld) || (mode === 'caminar' && (Object.values(keys).some(Boolean) || joy.x || joy.y || Math.abs(player.vy) > 0.01)) || W.ocupado?.();
   const intervalo = activo ? 0 : ahora - ultimaAccion > 6000 ? 500 : 125;
   if (ahora - ultimoDibujo < intervalo) { requestAnimationFrame(tick); return; }
-  if (activo && ultimoDibujo > 0) adaptar(ahora - ultimoDibujo);
+  if (activo && ultimoDibujo > 0 && !naciendo) adaptar(ahora - ultimoDibujo);
   ultimoDibujo = ahora; camPrev.copy(camera.matrixWorld);
   grabado.render(scene, camera);
   W.dibujos = (W.dibujos || 0) + 1;
@@ -1315,8 +1327,29 @@ addEventListener('resize', () => {
 // (el plano viejo, ~32 MB, antes de dibujar el nuevo)
 function soltarLienzo(c) { if (c?.getContext) c.width = c.height = 0; }
 let _clavePlano = '', _tPlano = null;
-function replanoPorAnio(a) {
-  anioVista = a;
+// La Puerta: hasta 1877 en su lugar de 1810 (0, 0); desde 1959, donde la marca OSM (data/plaza2026.json), en la isla entre las dos
+// calzadas de Juncal. El giro es el de esas calzadas (OSM: de [1,7; 0,9] a [-6,9; 30,8]); mira a la ciudad, como antes.
+const PUERTA_HOY = plaza?.puerta ? { x: plaza.puerta.pos[0], z: plaza.puerta.pos[1], giro: -Math.atan2(8.6, 29.9) } : null;
+let puertaMovida = false;
+const aHoy = ([x, y, z]) => { const { x: px, z: pz, giro: g } = PUERTA_HOY; return [px + x * Math.cos(g) + z * Math.sin(g), y, pz - x * Math.sin(g) + z * Math.cos(g)]; };
+function puertaAhora(p) { return puertaMovida ? aHoy(p) : p; }
+function ubicarPuerta(a) {
+  const hoy = !!PUERTA_HOY && a >= 1959, g = W.groups.puerta, dy = (hoy ? alturaHoy(PUERTA_HOY.x, PUERTA_HOY.z) - alturaEn(0, 0) : 0) + (a >= 2026 ? 0.2 : 0);   // 0,2: el cordón de la isla
+  g.position.set(hoy ? PUERTA_HOY.x : 0, dy, hoy ? PUERTA_HOY.z : 0); g.rotation.y = hoy ? PUERTA_HOY.giro : 0; g.updateMatrixWorld(true);
+  if (hoy === puertaMovida) return;
+  puertaMovida = hoy;
+  const mover = (v) => { v.userData0 ??= v.clone(); const o = v.userData0, q = puertaAhora([o.x, o.y, o.z]); v.set(q[0], o.y + (hoy ? dy : 0), q[2]); };
+  for (const it of W.interactables) if (it.id === 'puerta_hojas' || it.id === 'puerta_info') { mover(it.pos); it.marca.position.copy(it.pos).y += 0.9; it.marca.userData.base = it.marca.position.y; }
+  const l = labels.find((q) => q.grupo === 'puerta'); if (l) mover(l.o.position);
+}
+function replanoPorAnio(a, cambio) {
+  const otro = a !== anioVista; anioVista = a;
+  const p = W.groups.puerta, seMuda = p.visible && !!PUERTA_HOY && (a >= 1959) !== puertaMovida && !cambio.entran.includes(p);
+  if (!_clavePlano) ubicarPuerta(a);   // el arranque no se anima
+  else if (otro) {   // (el mismo año otra vez no hace onda)
+    const foco = mode === 'aereo' ? map.target : player.pos, radio = THREE.MathUtils.clamp(mode === 'aereo' ? camera.position.distanceTo(map.target) * 1.3 : 250, 200, 1800);
+    aparecer.cambiar({ salen: seMuda ? [...cambio.salen, p] : cambio.salen, entran: seMuda ? [...cambio.entran, p] : cambio.entran, foco, radio, medio: () => ubicarPuerta(a) });
+  }
   const clave = [a >= 1833, a >= 1877, ...LUGARES.map((L) => estaba(L.anios, a))].join();
   if (clave === _clavePlano) return;
   const primera = !_clavePlano; _clavePlano = clave;
@@ -1328,6 +1361,7 @@ function replanoPorAnio(a) {
 // Dibuja la escena desde otra cámara, con el tamaño pedido y siempre pintada y levantada, y la devuelve en un canvas.
 // La vista de la pantalla queda como estaba.
 function foto({ w, h, pos, mira, fov = 36, nitidez = isTouch ? 1.25 : 2 }) {
+  aparecer.terminar();
   const c = camera.clone(), d = pos.distanceTo(mira), U = tinta.U, antes = [U.uColor.value, U.uAcostar.value, grabado.U.uColor.value], sombra = shadowSize, pr = renderer.getPixelRatio();
   if (renderer.getContext().isContextLost()) throw new Error('WebGL en pausa');   // (si no, saldría una imagen vacía sin aviso)
   c.fov = fov; c.aspect = w / h; c.near = Math.max(1, d * 0.02); c.position.copy(pos); c.lookAt(mira); c.updateProjectionMatrix(); c.updateMatrixWorld();
@@ -1349,7 +1383,7 @@ function rayoVisible(desde, dir, largo = 2000) {
   ray.set(desde, dir); ray.far = largo;
   return ray.intersectObjects(mallasHover.filter(seVe), false)[0] ?? null;
 }
-const app = { foto, soltarLienzo, rayoVisible, alturaEn, capurro, fuentesHTML, anioVista: () => anioVista, planoListo: () => !_tPlano, cerrarInfo: () => $('#cerrar-info').onclick(),
+const app = { puertaAhora, ondaLibre: aparecer.libre, foto, soltarLienzo, rayoVisible, alturaEn, capurro, fuentesHTML, anioVista: () => anioVista, planoListo: () => !_tPlano, cerrarInfo: () => $('#cerrar-info').onclick(),
   caminarEn: (x, z, yaw) => { startWalk(false, new THREE.Vector3(x, 0, z)); player.yaw = yaw; player.pitch = 0.08; },
   irALugar, alCambiarAnio: replanoPorAnio, W, tinta, grabado, camera, map, scene, labels, player, flyTo, toast, showInfo, pedirDibujo, setMode, escalaPlano,
   animators: W.animators, modo: () => mode, volando: () => !!fly, lienzo: labelRenderer.domElement, dentro: (p) => inPoly(p, W.intramuros), sombra: (k) => { sun.shadow.intensity = k; } };
@@ -1363,4 +1397,4 @@ $('#cargando').classList.add('oculto');
 // (un link a una esquina, #esquina=sarandi-650, va directo a ella)
 if (!esquina.abrirDelLink() && !new URLSearchParams(location.search).has('sinbienvenida') && !saltarBienvenidaUnaVez()) showBienvenida();   // v54: no se repite al cambiar de idioma desde la interfaz
 tick();
-window.__app = { esquina, irAPuerta, W, tinta, grabado, scene, Raycaster: THREE.Raycaster, interfaz, alturaEn, ir: (x, z, yaw = 0, pitch = 0.05) => { startWalk(false, new THREE.Vector3(x, 0, z)); player.yaw = yaw; player.pitch = pitch; }, camera, player, setMode, startWalk, flyTo, map, keys, step: (dt) => { for (const a of [...W.animators]) a(dt, 0); scene.updateMatrixWorld(); updateWalk(dt); }, act: () => doAction(), escondidos, juego, personajes: () => updatePersonajes(), prompt: () => currentAction && currentAction.etiqueta() };
+window.__app = { aparecer, esquina, irAPuerta, W, tinta, grabado, scene, Raycaster: THREE.Raycaster, interfaz, alturaEn, ir: (x, z, yaw = 0, pitch = 0.05) => { startWalk(false, new THREE.Vector3(x, 0, z)); player.yaw = yaw; player.pitch = pitch; }, camera, player, setMode, startWalk, flyTo, map, keys, step: (dt) => { for (const a of [...W.animators]) a(dt, 0); scene.updateMatrixWorld(); updateWalk(dt); }, act: () => doAction(), escondidos, juego, personajes: () => updatePersonajes(), prompt: () => currentAction && currentAction.etiqueta() };

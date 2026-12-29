@@ -114,7 +114,7 @@ U = {
 'Abrir la puerta del balcón': 'Open the balcony door', 'Cerrar la puerta del balcón': 'Close the balcony door',
 'Toda la ciudad': 'The whole town',
 'No está en el modelo. Probá con una calle, una esquina («Sarandí y Ituzaingó») o un lugar.': 'Not in the model. Try a street, a corner («Sarandí and Ituzaingó») or a place.',
-'Dentro de la Ciudadela': 'Inside the Ciudadela',
+'Dentro de la Ciudadela': 'Inside the Ciudadela', 'Donde estaba la Ciudadela': 'Where the Ciudadela stood',
 'Junto a la Ciudadela, fuera de la muralla': 'Next to the Ciudadela, outside the wall',
 'Extramuros': 'Outside the walls',
 'Dentro de la manzana, cerca de {n} (hoy {hoy})': 'Inside the block, near {n} (today {hoy})',
@@ -209,7 +209,6 @@ U.update({
 'Tierra ganada: el puerto': 'Reclaimed land: the port',
 'Tierra ganada: la Rambla Sur': 'Reclaimed land: the Rambla Sur',
 'Ciudad Nueva según el catastro de Capurro': 'Ciudad Nueva according to Capurro\'s cadastre',
-'Edificios de hoy (OpenStreetMap)': 'Today\'s buildings (OpenStreetMap)',
 'Edificios de hoy sin altura conocida': 'Today\'s buildings with unknown height',
 'Calles y veredas de hoy': 'Today\'s streets and pavements',
 'Calles empedradas (Ciudad Vieja)': 'Cobbled streets (Ciudad Vieja)',
@@ -290,7 +289,7 @@ U.update({
 'Calle {n}': 'Calle {n}',
 'Buscá tu esquina de Ciudad Vieja': 'Find your corner in Ciudad Vieja',
 'Reconstrucción 3D con fuentes. Las casas de 1810 y las fachadas de 2026 son supuestas.': '3D reconstruction from sources. The 1810 houses and the 2026 façades are assumed.',
-'Ciudadela 3D, de Gustavo Rodríguez. Edificios de hoy: © colaboradores de OpenStreetMap y Overture Maps.': 'Ciudadela 3D, by Gustavo Rodríguez. Today\'s buildings: © OpenStreetMap contributors and Overture Maps.',
+'Ciudadela 3D, de Gustavo Rodríguez. Edificios de hoy: © OpenStreetMap, Overture Maps e Intendencia de Montevideo.': 'Ciudadela 3D, by Gustavo Rodríguez. Today\'s buildings: © OpenStreetMap, Overture Maps and Intendencia de Montevideo.',
 'Acá pasaba la muralla, y todavía quedan restos.': 'The wall ran through here, and remains of it survive.',
 'Acá estaba el foso de la muralla, y todavía quedan restos de su muro.': 'The moat of the wall was here, and remains of its outer face survive.',
 'Acá estaba la Ciudadela, la fortaleza que cerraba la ciudad del lado del campo.': 'The Ciudadela stood here, the fortress that closed off the town on its landward side.',
@@ -326,3 +325,25 @@ U.update({
 'la Puerta de la Ciudadela': 'the Puerta de la Ciudadela',
 })
 NOMBRES += ['Las Bóvedas', 'c. 1810']
+# --- 2026 con datos medidos (29/12/2026): fichas de js/hoy2026.js, js/calles2026.js y js/lugares2026.js ---
+U.update({
+'Alturas de 2024; plantas consultadas el 29 de diciembre de 2026 (afuera de la zona medida, OpenStreetMap al 25 de noviembre de 2026).': 'Heights from 2024; footprints consulted on 29 December 2026 (outside the measured area, OpenStreetMap as of 25 November 2026).',
+'La ciudad de hoy, edificio por edificio. En la Ciudad Vieja y el Centro, la planta sale de las siluetas de la Intendencia (S79) y de OpenStreetMap, y la altura se midió en su relevamiento aéreo de 2024 (S80). Un edificio con partes de distinta altura va en varios cuerpos. La cantidad de pisos se calcula con la altura, salvo donde OSM la da. Afuera de esa zona están los edificios de OSM que tienen altura registrada. Las fachadas son genéricas (ventanas por piso, vidrio en oficinas), no las reales, y los techos son azoteas planas en grises de hormigón o membrana (color supuesto). Datos © colaboradores de OpenStreetMap, licencia ODbL, e Intendencia de Montevideo.': 'Today\'s city, building by building. In the Ciudad Vieja and the Centro, the footprint comes from the outlines of the Intendencia (S79) and from OpenStreetMap, and the height was measured in its 2024 aerial survey (S80). A building with parts of different height is drawn as several volumes. The number of floors is worked out from the height, except where OSM gives it. Outside that area are the OSM buildings with a recorded height. The façades are generic (windows on each floor, glass on offices), not the real ones, and the roofs are flat, in the greys of concrete or roofing membrane (assumed colour). Data © OpenStreetMap contributors, ODbL licence, and Intendencia de Montevideo.',
+'Aceras de la Intendencia de Montevideo al 29 de diciembre de 2026; afuera de la Ciudad Vieja y el Centro, calles de 2010.': 'Pavements from the Intendencia de Montevideo as of 29 December 2026; outside the Ciudad Vieja and the Centro, streets from 2010.',
+'El suelo de hoy. En la Ciudad Vieja y el Centro, el borde de cada vereda y el pasto de las plazas son los de la Intendencia (S81). Afuera de esa zona: calzadas sobre el eje de cada calle según la Intendencia de Montevideo, con un ancho aproximado (9 m; 15 m en 18 de Julio; 18 m en avenidas y ramblas), y el resto de la península pavimentado.': 'Today\'s ground. In the Ciudad Vieja and the Centro, the edge of each pavement and the grass of the squares are those of the Intendencia (S81). Outside that area: roadways on the centre line of each street according to the Intendencia de Montevideo, with an approximate width (9 m; 15 m on 18 de Julio; 18 m on avenues and ramblas), and the rest of the peninsula paved.',
+'Comercios de hoy': 'Today\'s shops',
+'OpenStreetMap al 29 de diciembre de 2026.': 'OpenStreetMap as of 29 December 2026.',
+'Dónde hay un local con puerta a la calle sale de OpenStreetMap (S82). Se dibujan todos igual, sin nombre ni marca. El ancho del frente, la vidriera, la puerta y los colores son SUPUESTOS.': 'Where there is a shop with a door to the street comes from OpenStreetMap (S82). They are all drawn alike, with no name or brand. The width of the front, the window, the door and the colours are ASSUMED.',
+'Edificios de hoy': 'Today\'s buildings',
+'Árboles y faroles de hoy': 'Today\'s trees and street lights',
+'Registros de la Intendencia al 29 de diciembre de 2026.': 'Records of the Intendencia as of 29 December 2026.',
+'Cada árbol y cada farol está donde lo ubica el registro de la Intendencia de Montevideo (S81), y el alto de los árboles sale del mismo registro o del relevamiento de 2024. La forma es genérica: no copia la especie ni el modelo de farol.': 'Each tree and each street light is where the records of the Intendencia de Montevideo place it (S81), and the height of the trees comes from the same records or from the 2024 survey. The shape is generic: it does not copy the species or the model of street light.',
+'Edificio de la Aduana': 'Aduana building',
+'Inaugurado el 10 de octubre de 1868 (S83). El modelo lo muestra sólo en 2026.': 'Opened on 10 October 1868 (S83). The model shows it only in 2026.',
+'Mercado de hierro y vidrio, con las piezas de hierro hechas en Liverpool (S83). La planta es de la Intendencia (S79). La altura del muro, de las naves y del pabellón del medio, de tres escalones, se midió en 2024 (S80). Los arcos y las entradas siguen una foto del frente a la rambla (S84) y se repiten en la otra punta: APROXIMADO. Los colores son a ojo.': 'An iron and glass market, with the iron parts made in Liverpool (S83). The footprint is from the Intendencia (S79). The height of the wall, of the halls and of the three-tiered central pavilion was measured in 2024 (S80). The arches and entrances follow a photo of the front facing the rambla (S84) and are repeated at the other end: APPROXIMATE. The colours are by eye.',
+'Proyecto de Jorge Herrán, ganador del concurso (S85). El modelo lo muestra sólo en 2026.': 'Designed by Jorge Herrán, who won the competition (S85). The model shows it only in 2026.',
+'La sede de la Aduana, frente al puerto. La planta y los dos patios son de OpenStreetMap (S56). La altura del cuerpo, de 28 metros, y la de la torre, de 72, se midieron en 2024 (S80); OpenStreetMap da menos. Las ventanas del cuerpo son genéricas, y las de la torre, la cúpula y la entrada siguen fotos (S84): APROXIMADO. No se encontró una fuente abierta firme con la fecha de la obra.': 'The customs headquarters, facing the port. The footprint and the two courtyards are from OpenStreetMap (S56). The height of the main body, 28 metres, and of the tower, 72, were measured in 2024 (S80); OpenStreetMap gives less. The windows of the main body are generic, and those of the tower, the dome and the entrance follow photos (S84): APPROXIMATE. No solid open source was found for the date of the works.',
+'El modelo lo muestra sólo en 2026.': 'The model shows it only in 2026.',
+'La catedral anglicana de la Santísima Trinidad, sobre la rambla. La planta es de OpenStreetMap (S56). El alero, a 13,5 metros del piso, y la cumbrera, a 16,5, se midieron en 2024 (S80). El pórtico de columnas rojizas, la escalinata y las ventanas siguen una foto (S84): APROXIMADO. No se encontró una fuente abierta firme con las fechas del templo.': 'The Anglican cathedral of the Holy Trinity, on the rambla. The footprint is from OpenStreetMap (S56). The eaves, 13.5 metres above the floor, and the ridge, at 16.5, were measured in 2024 (S80). The portico of reddish columns, the steps and the windows follow a photo (S84): APPROXIMATE. No solid open source was found for the dates of the church.',
+})
+NOMBRES += ['Mercado del Puerto', 'Templo Inglés']

@@ -39,13 +39,26 @@ export async function cargarRelieve() {
 export function alturaEn(x, z) { return grilla(G, H, x, z); }
 // el suelo de hoy, con la tierra ganada al río: lo que se construyó desde 1860 sigue a éste
 export function alturaHoy(x, z) { return G2 ? grilla(G2, H2, x, z) : grilla(G, H, x, z); }
-function grilla(G, H, x, z) {
+// Entre 1860 y 2025 no hay suelo dibujado al este de x = 1477: ahí la altura sigue cayendo a cero, como antes de sumar
+// ESTE_HOY (js/data.js), para que las calles de esos años no queden en el aire.
+const TOPE = 1480;
+function alturaSiglo(x, z) { return G2 ? grilla(G2, H2, x, z, TOPE) : grilla(G, H, x, z); }
+function grilla(G, H, x, z, tope = Infinity) {
   if (!G) return 0;
   const fx = (x - G.x0) / G.paso, fz = (z - G.z0) / G.paso;
   const i = Math.max(0, Math.min(G.nx - 2, Math.floor(fx))), j = Math.max(0, Math.min(G.nz - 2, Math.floor(fz)));
   const u = Math.max(0, Math.min(1, fx - i)), v = Math.max(0, Math.min(1, fz - j));
-  const a = H[j * G.nx + i], b = H[j * G.nx + i + 1], c = H[(j + 1) * G.nx + i], d = H[(j + 1) * G.nx + i + 1];
+  const e0 = G.x0 + i * G.paso < tope ? 1 : 0, e1 = G.x0 + (i + 1) * G.paso < tope ? 1 : 0;
+  const a = H[j * G.nx + i] * e0, b = H[j * G.nx + i + 1] * e1, c = H[(j + 1) * G.nx + i] * e0, d = H[(j + 1) * G.nx + i + 1] * e1;
   return ((a * (1 - u) + b * u) * (1 - v) + (c * (1 - u) + d * u) * v) / 10 * K;
+}
+
+/** El suelo de hoy como textura (metros), para el dibujo: { tex, area: x0, z0, 1/ancho, 1/alto }, o null sin relieve. */
+export function texturaAltura() {
+  const g = G2 || G, h = H2 || H; if (!g) return null;
+  const d = new Uint16Array(g.nx * g.nz); for (let i = 0; i < d.length; i++) d[i] = THREE.DataUtils.toHalfFloat(h[i] / 10 * K);
+  const tex = new THREE.DataTexture(d, g.nx, g.nz, THREE.RedFormat, THREE.HalfFloatType); tex.minFilter = tex.magFilter = THREE.LinearFilter; tex.unpackAlignment = 1; tex.needsUpdate = true;
+  return { tex, area: [g.x0 - g.paso / 2, g.z0 - g.paso / 2, 1 / (g.nx * g.paso), 1 / (g.nz * g.paso)] };
 }
 
 const caja = new THREE.Box3(), tam = new THREE.Vector3();
@@ -89,6 +102,7 @@ function recorrer(o, alt = alturaEn) {
     if (c.userData.sinRelieve) continue;   // ya levantado al construirlo (los edificios de hoy, uno por uno)
     // lo que debe subir entero (un puente: pilares, tablero y barandas juntos) a la altura de un punto dado
     if (c.userData.entero) { const [ex, ez] = c.userData.entero; c.updateMatrixWorld(); const w = c.localToWorld(new THREE.Vector3(ex, 0, ez)); subir(c, alt(w.x, w.z)); continue; }
+    if (c.userData.seguir) { deformar(c, null, alt); continue; }   // chico, pero apoyado en la pendiente de punta a punta (la boca y las barandas del Mausoleo)
     const ancho = anchoEnPlanta(c);
     if (ancho < 30) {                 // chico: entero, a la altura de su centro
       caja.setFromObject(c); const cx = (caja.min.x + caja.max.x) / 2, cz = (caja.min.z + caja.max.z) / 2;
@@ -100,7 +114,7 @@ function recorrer(o, alt = alturaEn) {
   }
 }
 // lo que empieza desde 1860 sigue el suelo de hoy (con la tierra ganada); lo anterior, el de 1810
-const deHoy = (g) => { const an = g.userData.info?.anios; if (!an) return false; const t0 = Array.isArray(an[0]) ? an[0][0] : an[0]; return t0 != null && t0 >= 1860; };
+const deHoy = (g) => { const an = g.userData.info?.anios; if (!an) return false; const t0 = Array.isArray(an[0]) ? an[0][0] : an[0]; return t0 != null && t0 >= 1860 && (t0 >= 2026 ? alturaHoy : alturaSiglo); };
 
 // Aplica el relieve a todo el mundo ya construido.
 export function aplicarRelieve(W, idsEnteros) {
@@ -120,7 +134,7 @@ export function aplicarRelieve(W, idsEnteros) {
       g.position.y += h; g.updateMatrixWorld(true);
       continue;
     }
-    const alt = deHoy(g) ? alturaHoy : alturaEn;
+    const alt = deHoy(g) || alturaEn;
     if (g.isMesh) deformar(g, null, alt);
     recorrer(g, alt);
     g.updateMatrixWorld(true);
