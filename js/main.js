@@ -102,6 +102,8 @@ const FUENTES_EXTRA = { osm: true, microsoft: true, google: true };
 if (osm) { const ov = await fetch('data/overture2026.json').then((r) => r.json()).catch(() => null); if (ov) osm.edificios.push(...ov.edificios.filter((e) => FUENTES_EXTRA[e.fuente])); }
 // plantas de la Intendencia y de OSM con la altura medida en 2024 (S74, S75), sólo para 2026 (tools/medidos.mjs)
 const medidos = osm ? await fetch('data/medidos2026.json').then((r) => r.json()).catch(() => null) : null;
+// calzadas, pasto, árboles y faroles de 2026 en esa zona (S76, tools/suelo2026.py)
+const suelo = osm ? await fetch('data/suelo2026.json').then((r) => r.json()).catch(() => null) : null;
 // la Ciudad Nueva de 1867 (libros 5 a 8 de Capurro), si está
 const capurroCN = await fetch('data/capurro_cn.json').then((r) => r.json()).catch(() => null);
 // las calles de hoy (S34), para el suelo de 2026
@@ -121,7 +123,7 @@ if (osm) {
 }
 // el puerto de hoy: grúas, tanques, escollera, muelle y vías (OSM, tools/puerto.mjs)
 const puerto = osm ? await fetch('data/puerto2026.json').then((r) => r.json()).catch(() => null) : null;
-const W = buildWorld(scene, { capurro, capurroCN, osm, medidos, hoy, plaza, plazaMatriz, puerto });
+const W = buildWorld(scene, { capurro, capurroCN, osm, medidos, suelo, hoy, plaza, plazaMatriz, puerto });
 // los edificios con nombre suben enteros; el resto sigue la pendiente punto por punto
 const _ids = new Set(LUGARES.filter((L) => ['iglesia', 'cabildo', 'casaGobierno', 'galpon', 'edificio', 'fuerte', 'cubo', 'bovedas'].includes(L.tipo)).map((L) => L.id));
 aplicarRelieve(W, _ids);
@@ -147,7 +149,7 @@ function bvh(lista) {
 
 // ---------------------------------------------------------------- ETIQUETAS
 const labels = [];
-const skipLabels = new Set(['terreno', 'tejido', 'capurro', 'ciudad_nueva', 'barcos', 'costa_muro', 'hoy2026', 'hoy2026_supuestos', 'hoy2026_suelo', 'plaza_independencia_hoy', 'plaza_independencia_balasto', 'cantero_central_thays', 'calles_empedrado', 'calles_empedrado_nueva', 'calles_asfalto', 'relleno_ciudad_nueva', 'relleno_puerto', 'relleno_rambla_sur', 'tierra_puerto', 'tierra_rambla_sur', 'palacio_estevez_miradores', 'palacio_estevez_fronton', 'teatro_solis_alas', 'ciudadela_bandera', 'ciudadela_artilleria', 'relleno_ciudadela', 'relleno_foso_norte', 'vias_puerto', 'vias_puerto_desuso', 'relleno_explanada', 'calles_empedrado_explanada']);
+const skipLabels = new Set(['terreno', 'tejido', 'capurro', 'ciudad_nueva', 'barcos', 'costa_muro', 'hoy2026', 'hoy2026_supuestos', 'hoy2026_suelo', 'arbolado2026', 'plaza_independencia_hoy', 'plaza_independencia_balasto', 'cantero_central_thays', 'calles_empedrado', 'calles_empedrado_nueva', 'calles_asfalto', 'relleno_ciudad_nueva', 'relleno_puerto', 'relleno_rambla_sur', 'tierra_puerto', 'tierra_rambla_sur', 'palacio_estevez_miradores', 'palacio_estevez_fronton', 'teatro_solis_alas', 'ciudadela_bandera', 'ciudadela_artilleria', 'relleno_ciudadela', 'relleno_foso_norte', 'vias_puerto', 'vias_puerto_desuso', 'relleno_explanada', 'calles_empedrado_explanada']);
 for (const [id, g] of Object.entries(W.groups)) {
   if (skipLabels.has(id)) continue;
   const info = g.userData.info;

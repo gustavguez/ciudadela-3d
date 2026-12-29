@@ -45,6 +45,8 @@ SOFTWARE.
 - **S35**, curvas de nivel (github.com/liber-dovat/mapa-topologico): `fuentes/relieve/`, `data/relieve.json`.
 - **S56**, edificios de OpenStreetMap, © colaboradores de OpenStreetMap, licencia ODbL 1.0 (https://www.openstreetmap.org/copyright): `data/fuentes/osm_edificios_2026-11-25.json`, `data/osm2026.json`. Se usan sólo para el año 2026 de la línea de tiempo.
 - **S73**, números de puerta de Montevideo: Intendencia de Montevideo e IDE Uruguay, Licencia de Datos Abiertos del Uruguay (con atribución), vía OpenAddresses y Overture Maps (release 2026-12-16.0): `data/fuentes/overture_direcciones_2026-12-16.json`, `data/direcciones.json`.
+- **S74 y S76**, siluetas de edificios, aceras, espacios públicos, árboles y luminarias: Intendencia de Montevideo, Licencia de Datos Abiertos del Uruguay (con atribución), consulta del 29/12/2026: `data/medidos2026.json` y `data/suelo2026.json`. Parte de las plantas es de OpenStreetMap (ODbL 1.0). Se usan sólo para 2026.
+- **S75**, alturas del Modelo Digital de Superficie 2024 de la Intendencia de Montevideo: `data/medidos2026.json`. **Falta confirmar con qué licencia se publica antes de subirlo.**
 - Las fotos de `fotos/` llevan cada una su licencia en su `.json`.
 
 

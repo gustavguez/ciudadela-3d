@@ -21,6 +21,7 @@ import { QuadBuilder, pointInPoly } from './geom.js';
 import { alturaHoy } from './relieve.js';
 import { COSTA } from './data.js';
 import * as TX from './textures.js';
+import { sueloMedido, buildArbolado2026 } from './calles2026.js';
 
 const PISO = 3.2, VANO = 3.6;
 // altura por defecto (m) cuando OSM no la da: SUPUESTA
@@ -36,7 +37,7 @@ const area = (p) => { let a = 0; for (let i = 0; i < p.length; i++) { const [x1,
  * @param ctx    { group, add, pbr, W } de world.js
  * @param quedan cajas [x0, z0, x1, z1] de lo que sigue en pie y no se tapa
  */
-export function buildHoy2026(data, { group, add, pbr, W, medidos = null, hoy = null, tierraNueva = [] }, quedan = []) {
+export function buildHoy2026(data, { group, add, pbr, W, medidos = null, suelo = null, hoy = null, tierraNueva = [] }, quedan = []) {
   if (!data?.edificios?.length) return null;
   const g = group('hoy2026', 'documentado', {
     id: 'hoy2026', nombre: 'Edificios de hoy', certeza: 'documentado', fuentes: ['S74', 'S75', 'S56'], anios: [2026, null],
@@ -117,7 +118,7 @@ export function buildHoy2026(data, { group, add, pbr, W, medidos = null, hoy = n
     }
   }
   W.hoy2026 = { edificios: n, alturasSupuestas: supuestas, tapadosPorLugares: tapados };
-  if (hoy?.calles) { buildSuelo(hoy, { group, add, pbr }, tierraNueva); buildCallesPorEpoca(hoy, { group, add, pbr, W }); }
+  if (hoy?.calles) { buildSuelo(hoy, { group, add, pbr }, tierraNueva, suelo); if (suelo) buildArbolado2026(suelo, { group }); buildCallesPorEpoca(hoy, { group, add, pbr, W }); }
   return g;
 }
 
@@ -128,11 +129,11 @@ export function buildHoy2026(data, { group, add, pbr, W, medidos = null, hoy = n
 //  edificación está a unos 7,5 m del eje, medido sobre OSM). `tierraNueva`: polígonos de la tierra
 //  ganada al río después de 1810 (puerto, Rambla Sur), si están cargados.
 // ---------------------------------------------------------------------
-function buildSuelo(hoy, { group, add, pbr }, tierraNueva) {
+function buildSuelo(hoy, { group, add, pbr }, tierraNueva, suelo) {
   const g = group('hoy2026_suelo', 'aproximado', {
-    id: 'hoy2026_suelo', nombre: 'Calles y veredas de hoy', certeza: 'aproximado', fuentes: ['S34', 'S56'], anios: [2026, null],
-    fechas: 'Calles de la Intendencia de Montevideo (2010).',
-    descripcion: 'El suelo de hoy: calzadas sobre el eje de cada calle según la Intendencia de Montevideo, con un ancho aproximado (9 m; 15 m en 18 de Julio; 18 m en avenidas y ramblas), y el resto de la península pavimentado.',
+    id: 'hoy2026_suelo', nombre: 'Calles y veredas de hoy', certeza: 'aproximado', fuentes: ['S76', 'S34', 'S56'], anios: [2026, null],
+    fechas: 'Aceras de la Intendencia de Montevideo al 29 de diciembre de 2026; afuera de la Ciudad Vieja y el Centro, calles de 2010.',
+    descripcion: 'El suelo de hoy. En la Ciudad Vieja y el Centro, el borde de cada vereda y el pasto de las plazas son los de la Intendencia (S76). Afuera de esa zona: calzadas sobre el eje de cada calle según la Intendencia de Montevideo, con un ancho aproximado (9 m; 15 m en 18 de Julio; 18 m en avenidas y ramblas), y el resto de la península pavimentado.',
   });
   const vereda = pbr('piedra', { color: 0xdedad2 });
   const calzada = pbr('roca', { color: 0x8a8782 });
@@ -155,12 +156,14 @@ function buildSuelo(hoy, { group, add, pbr }, tierraNueva) {
     for (let i = 0; i + 1 < c.p.length; i++) {
       const [x1, z1] = c.p[i], [x2, z2] = c.p[i + 1];
       const L = Math.hypot(x2 - x1, z2 - z1); if (L < 0.2) continue;
+      if (suelo?.areas.some((q) => pointInPoly([(x1 + x2) / 2, (z1 + z2) / 2], q))) continue;   // ahí la calzada tiene su borde medido
       const ux = (x2 - x1) / L, uz = (z2 - z1) / L, nx = -uz * hw, nz = ux * hw;
       const a = [x1 - ux * hw * 0.5, z1 - uz * hw * 0.5], b = [x2 + ux * hw * 0.5, z2 + uz * hw * 0.5];
       qbC.quad([[a[0] + nx, 0.16, a[1] + nz], [b[0] + nx, 0.16, b[1] + nz], [b[0] - nx, 0.16, b[1] - nz], [a[0] - nx, 0.16, a[1] - nz]],
         [[0, 0], [L / 3, 0], [L / 3, hw / 1.5], [0, hw / 1.5]], blanco, [0, 1, 0]);
     }
   }
+  if (suelo) sueloMedido(suelo, g, add, calzada);
   for (const [qb, mat] of [[qbV, vereda], [qbC, calzada]]) {
     const m = new THREE.Mesh(qb.build(), mat); m.receiveShadow = true;
     add(g, m, { walk: true });
