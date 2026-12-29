@@ -205,16 +205,21 @@ export function crearInterfaz(app) {
     return `<button data-a="${h.anio}" class="${ve ? '' : 'sin'}" style="left:${x}%" title="${h.anio}: ${esc(t(h.texto))}" aria-label="${h.anio}">${h.anio}</button>`;
   }).join('');
   $('#tiempo-marcas').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { rango.value = b.dataset.a; pedirAnio(+b.dataset.a, true); } });
-  // Al arrastrar la barra llegan muchos años seguidos: cada onda termina su viaje y recién ahí sale la del último año pedido
-  // (si no, cada paso cortaba la anterior y sólo se veía la del final).
-  let pedido = null;
+  // Una sola onda por movimiento (Gus, 29/12/2026): mientras se arrastra la barra cambian el año y el hito escritos, y la ciudad
+  // cambia al soltar. Con las flechas del teclado, cuando se deja de apretar. Si todavía corre la onda anterior, la nueva la espera.
+  let pedido = null, quieta = 0;
+  const pintarHito = (a) => {
+    const h = [...LT.hitos].reverse().find((h) => h.anio <= a);
+    pie.innerHTML = h ? `<b>${h.anio}</b> ${esc(t(h.texto))}` : ''; pie.title = h ? `${h.anio}: ${t(h.texto)}` : '';
+    return h;
+  };
   function pedirAnio(a, contar = false) {
     rotulo.textContent = a;
     if (app.ondaLibre()) ponerAnio(a, contar); else pedido = [a, contar];
   }
   app.animators.push(() => { if (pedido && app.ondaLibre()) ponerAnio(...pedido); });
   function ponerAnio(a, contar = false) {
-    pedido = null;
+    pedido = null; clearTimeout(quieta);
     rotulo.textContent = a;
     const fuera = [], salen = [], entran = [];
     for (const [id, g] of Object.entries(W.groups)) {
@@ -226,11 +231,9 @@ export function crearInterfaz(app) {
       g.visible = esta; if (!esta) fuera.push(t(g.userData.info.nombre));
     }
     for (const l of app.labels) if (l.grupo) l.oculto = !W.groups[l.grupo].visible;
-    const h = [...LT.hitos].reverse().find((h) => h.anio <= a);
     // v0.13 (Gus: «en años lo que dice ocultarlo, poner un ver eventos y abre en otro popup»): en el panel queda
     // sólo una línea; el hito entero, la lista de hitos y lo que no estaba se leen en la ventana de «Ver eventos»
-    pie.innerHTML = h ? `<b>${h.anio}</b> ${esc(t(h.texto))}` : '';
-    pie.title = h ? `${h.anio}: ${t(h.texto)}` : '';
+    const h = pintarHito(a);
     estadoAnio = { a, h, fuera };
     if (contar && fuera.length) toast(`${a}: ${fuera.length} ${fuera.length === 1 ? t('lugar no estaba') : t('lugares no estaban')}.`);
     app.alCambiarAnio?.(a, { salen, entran });
@@ -246,7 +249,8 @@ export function crearInterfaz(app) {
   }
   $('#ver-eventos').onclick = verEventos;
   $('#modal-cuerpo').addEventListener('click', (e) => { const b = e.target.closest('.hitos button'); if (!b) return; rango.value = b.dataset.a; pedirAnio(+b.dataset.a, true); $('#modal').classList.remove('abierto'); });
-  rango.addEventListener('input', () => pedirAnio(+rango.value));
+  rango.addEventListener('input', () => { clearTimeout(quieta); pedido = null; rotulo.textContent = rango.value; pintarHito(+rango.value); });
+  rango.addEventListener('change', () => { clearTimeout(quieta); quieta = setTimeout(() => pedirAnio(+rango.value), 220); });
   rango.addEventListener('keydown', (e) => e.stopPropagation());
   ponerAnio(LT.inicial);
   // v53: el buscador lleva a un lugar que en el año elegido no existía: se prende la línea de tiempo en un año en que sí
