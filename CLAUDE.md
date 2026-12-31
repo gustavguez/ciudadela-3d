@@ -322,6 +322,8 @@ Se publica como Artifact (https://claude.ai/artifact/26gTs2uiDTLYcDdiVtcDTx), de
     con reflejo del cielo y borde limpio a cualquier distancia. Estos colores van en `C()`, sin conversión sRGB: son los que se ven.
   - Balcones, cornisas y rejas son una caja repetida (InstancedMesh) dentro de un `THREE.LOD` por zona: se ven a menos de 480 m, 260 m en el
     celular. En el celular, los edificios de altura supuesta no los llevan (memoria). En la capa de certeza van como `ambientacion`.
+- v61: en pantallas retina las superficies salían rayadas. El contorno y la sombra de los rincones (js/tinta.js) buscaban la profundidad a pasos de
+  1,5 píxeles, y los dos vecinos quedaban a distinta distancia. Ahora los pasos son enteros. Probar siempre también con deviceScaleFactor 2.
 - Caché: Cloudflare guarda los .js 4 horas. Si se cambian js/main.js y js/tinta.js a la vez, subir el `?v=` en index.html, en/index.html, artifact.html y en el import de tinta.js, para que no se mezcle uno nuevo con uno viejo.
 - Puerto (Gus: «del puerto usá Google también»): los depósitos ya vienen de Google Open Buildings; grúas y muelles necesitan Overpass por el navegador de Gus (el dispositivo estaba desconectado el 25/11 a las 17:40).
 - Que el mapa arranque pintado (en color) por defecto, y poder apuntar el cañón: cerca de uno, la cureña gira (±35°) y el tubo se eleva (-3° a 20°) adonde mirás; E dispara (`W.apuntar` en world.js) (25/11/2026).

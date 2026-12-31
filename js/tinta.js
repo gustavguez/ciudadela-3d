@@ -382,7 +382,7 @@ export function crearPagina(renderer, liviano = false) {
         float giro = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) * 3.14159;
         for (int i = 0; i < PARES; i++) {
           float f = (float(i) + 0.5) / float(PARES), a = giro + f * 3.14159 * 2.4;
-          vec2 o = vec2(cos(a), sin(a)) * rad * (0.15 + 0.85 * f) / uSize;
+          vec2 o = floor(vec2(cos(a), sin(a)) * rad * (0.15 + 0.85 * f) + 0.5) / uSize;   // en píxeles enteros: los dos puntos quedan a la misma distancia
           float h = (2.0 * c - texture(tDepth, uv + o).r - texture(tDepth, uv - o).r) * k * z * z, R = m * (0.15 + 0.85 * f);
           oc += smoothstep(0.04, 0.9, h / R) * (1.0 - smoothstep(3.0, 9.0, h / R));
         }
@@ -392,11 +392,12 @@ export function crearPagina(renderer, liviano = false) {
       float h21(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
       float vnoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h21(i), h21(i + vec2(1, 0)), f.x), mix(h21(i + vec2(0, 1)), h21(i + vec2(1, 1)), f.x), f.y); }
       void main() {
-        vec2 t = uLine / uSize;
+        // v61: el paso va en píxeles enteros. Con 1,5 (pantallas retina) un vecino caía a 1 píxel y el otro a 2, y las paredes y los techos salían rayados
+        float paso = max(1.0, floor(uLine + 0.5)); vec2 t = paso / uSize;
         float c = d(vUv), l = d(vUv - vec2(t.x, 0.0)), r = d(vUv + vec2(t.x, 0.0)), u = d(vUv + vec2(0.0, t.y)), b = d(vUv - vec2(0.0, t.y));
         float k = (uFar - uNear) / (uNear * uFar), z = 1.0 / max(1.0 / uNear - c * k, 1e-6);
         // el salto, en metros, contra lo que mide un píxel a esa distancia
-        float lap = max(abs(l + r - 2.0 * c), abs(u + b - 2.0 * c)) * k * z * z, pix = z * uPix * uLine;
+        float lap = max(abs(l + r - 2.0 * c), abs(u + b - 2.0 * c)) * k * z * z, pix = z * uPix * paso;
         float edge = smoothstep(0.35, 1.1, lap / pix);
         // (lejos, donde una casa son dos píxeles, las líneas se aflojan)
         edge *= clamp(1.25 - pix * 0.55, 0.0, 1.0) * step(c, 0.99999);
