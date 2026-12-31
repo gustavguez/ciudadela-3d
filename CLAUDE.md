@@ -103,8 +103,7 @@ Gus revisa caminando con el celular y ve todo. Antes de publicar, recorrer de ce
 - **Hoy (2026):** (desde v59, en la Ciudad Vieja y el Centro mandan los datos medidos: ver v59 en la sección 5.) `js/hoy2026.js` levanta los edificios de OpenStreetMap (S56). El archivo bajado está en
   `data/fuentes/osm_edificios_2026-11-25.json` y `tools/osm.mjs` lo pasa a `data/osm2026.json`. Altura:
   `height`, o `building:levels` × 3,2 m. Sin dato en OSM, la altura es supuesta según el tipo y el edificio va
-  al grupo `hoy2026_supuestos` (aproximado). Las fachadas son genéricas: ventanas por piso, y vidrio en
-  oficinas y hoteles. En 2026 se ocultan `tejido` y `capurro`. Sobre lo que sigue en pie no se levanta
+  al grupo `hoy2026_supuestos` (aproximado). Las fachadas son genéricas (`js/fachadas2026.js`, v60 en la sección 5). En 2026 se ocultan `tejido` y `capurro`. Sobre lo que sigue en pie no se levanta
   nada (cajas de los grupos visibles en 2026). OSM no tiene todos los edificios: lo que falta queda vacío
   y no se rellena. Para renovar los datos, bajar otra vez la consulta de Overpass, que figura en
   `tools/osm.mjs`, y correr `node tools/osm.mjs`.
@@ -314,6 +313,15 @@ Se publica como Artifact (https://claude.ai/artifact/26gTs2uiDTLYcDdiVtcDTx), de
     Gus: «hacerlo para cada cambio de año, no solo en 2026»: la onda sale siempre (aro claro, y `saltito` en lo que sigue en pie). Los controles de la
     línea de tiempo pasan por `pedirAnio` (js/interfaz.js), que espera a que la onda llegue; `ponerAnio` cambia en el momento.
   - Falta: probar en un teléfono real; fechas con fuente firme para la Aduana y el Templo Inglés.
+- v60, edificios de 2026 (31/12/2026, Gus: «podemos mejorar los edificios del 2026, parece una maqueta de PSX1»): `js/fachadas2026.js`.
+  - Sale de la planta: `crearVecinos` mira qué hay enfrente de cada pared y dice si es frente (da a la calle), fondo o medianera (otro
+    edificio pegado). Las medianeras van ciegas. Es una deducción geométrica, no un dato relevado.
+  - SUPUESTO: el tipo (casa, renta, moderno, torre, oficina, galpón; `tipoDe`), los vanos, cortinas, balcones, cornisas, pretil (se suma arriba
+    de la altura medida), caja de escalera, tanque y colores. Dependen del id del edificio: no cambian al recargar.
+  - Las ventanas las dibuja el sombreador (tipos `fachada`, `azoteahoy`, `obra`, `reja` y `vidriera` de js/tinta.js), sin textura: hundidas,
+    con reflejo del cielo y borde limpio a cualquier distancia. Estos colores van en `C()`, sin conversión sRGB: son los que se ven.
+  - Balcones, cornisas y rejas son una caja repetida (InstancedMesh) dentro de un `THREE.LOD` por zona: se ven a menos de 480 m, 260 m en el
+    celular. En el celular, los edificios de altura supuesta no los llevan (memoria). En la capa de certeza van como `ambientacion`.
 - Caché: Cloudflare guarda los .js 4 horas. Si se cambian js/main.js y js/tinta.js a la vez, subir el `?v=` en index.html, en/index.html, artifact.html y en el import de tinta.js, para que no se mezcle uno nuevo con uno viejo.
 - Puerto (Gus: «del puerto usá Google también»): los depósitos ya vienen de Google Open Buildings; grúas y muelles necesitan Overpass por el navegador de Gus (el dispositivo estaba desconectado el 25/11 a las 17:40).
 - Que el mapa arranque pintado (en color) por defecto, y poder apuntar el cañón: cerca de uno, la cureña gira (±35°) y el tubo se eleva (-3° a 20°) adonde mirás; E dispara (`W.apuntar` en world.js) (25/11/2026).

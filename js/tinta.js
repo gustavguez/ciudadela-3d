@@ -20,11 +20,14 @@
 //  Cada material dice QUÉ es en material.userData.tipo (lo pone world.js):
 //  piedra · pared · teja · azotea · tierra · pasto · roca · madera · agua ·
 //  tinta · pintado (fachadas con dibujo) · arbol · crudo (colores planos,
-//  como la capa de certeza).
+//  como la capa de certeza) · fachada, azoteahoy, obra, reja y vidriera (los edificios
+//  de 2026, js/fachadas2026.js).
 // =====================================================================
 import * as THREE from 'three';
+import { VERTICE_HOY, DIBUJO_HOY } from './fachadas2026.js';
 
-const TIPOS = { piedra: 0, pared: 1, teja: 2, azotea: 3, tierra: 4, pasto: 5, roca: 6, madera: 7, agua: 8, tinta: 9, pintado: 10, arbol: 11, crudo: 12 };
+const TIPOS = { piedra: 0, pared: 1, teja: 2, azotea: 3, tierra: 4, pasto: 5, roca: 6, madera: 7, agua: 8, tinta: 9, pintado: 10, arbol: 11, crudo: 12,
+  fachada: 13, azoteahoy: 14, obra: 15, reja: 16, vidriera: 17 };
 
 // ---- El aire del modo pintado (v55): cielo de media tarde con nubes a la acuarela. Es AMBIENTACIÓN: no
 // representa el tiempo de un día documentado. Lo usan el agua (que lo refleja) y la página (que lo pinta).
@@ -169,10 +172,11 @@ export function crearTinta() {
     if (!m || hechos.has(m) || !m.isMeshLambertMaterial) return m;
     hechos.add(m);
     const tipo = TIPOS[m.userData.tipo] ?? (m.map ? TIPOS.pintado : TIPOS.crudo);
+    const hoyT = tipo >= 13;
     m.onBeforeCompile = (sh) => {
       Object.assign(sh.uniforms, U); sh.uniforms.uTipo = { value: tipo }; sh.uniforms.uNace = { value: nace }; sh.uniforms.uSinPlano = { value: m.userData.sinPlano ? 1 : 0 };
       sh.vertexShader = sh.vertexShader
-        .replace('#include <common>', `#include <common>\n${COMUN}\n${VERTICE_NACE}\n varying float vNace;`)
+        .replace('#include <common>', `#include <common>\n${COMUN}\n${VERTICE_NACE}\n varying float vNace;\n${hoyT ? VERTICE_HOY : ''}`)
         .replace('#include <project_vertex>', /* glsl */ `
           vec4 tw = vec4(transformed, 1.0);
           #ifdef USE_INSTANCING
@@ -185,10 +189,16 @@ export function crearTinta() {
           // acostada: la ciudad se aplasta sobre el plano (modo «Plano»). El suelo queda apenas debajo.
           if (uAcostar > 0.0) { float suelo = (uTipo > 3.5 && uTipo < 6.5) || uTipo > 7.5 && uTipo < 8.5 ? 1.0 : 0.0; tw.y = mix(tw.y, suelo > 0.5 ? -0.3 : max(tw.y * 0.01, 0.0), uAcostar); }
           vMundo = tw.xyz;
+          ${hoyT ? `vUF = uv; vF = ${tipo === 13 ? 'aFach' : 'vec4(0.0)'};
+          #ifdef USE_INSTANCING
+            vNw = normalize(mat3(modelMatrix) * mat3(instanceMatrix) * (objectNormal / vec3(dot(instanceMatrix[0].xyz, instanceMatrix[0].xyz), dot(instanceMatrix[1].xyz, instanceMatrix[1].xyz), dot(instanceMatrix[2].xyz, instanceMatrix[2].xyz))));
+          #else
+            vNw = normalize(mat3(modelMatrix) * objectNormal);
+          #endif` : ''}
           vec4 mvPosition = viewMatrix * tw;
           gl_Position = projectionMatrix * mvPosition;`);
       sh.fragmentShader = sh.fragmentShader
-        .replace('#include <common>', `#include <common>\n${COMUN}\n${FRAG}\nuniform float uSinPlano; varying float vNace; uniform float uReloj; uniform vec4 uOnda;`)
+        .replace('#include <common>', `#include <common>\n${COMUN}\n${FRAG}\n${hoyT ? DIBUJO_HOY : ''}\nuniform float uSinPlano; varying float vNace; uniform float uReloj; uniform vec4 uOnda;`)
         .replace('#include <opaque_fragment>', /* glsl */ `
           if (vNace < 0.0) discard;   // la onda todavía no llegó (o ya pasó, para lo que se va)
           // acostada del todo, sólo queda el plano
@@ -200,7 +210,7 @@ export function crearTinta() {
           float n = n3(vec3(xz * 0.045, 1.0)) * 0.6 + n3(vec3(xz * 0.3, 2.0)) * 0.4, nf = n3(vec3(vMundo * 1.9));
           // la sombra propia de las paredes, rayada como en el grabado
           float raya = rayado((dot(xz, vec2(0.7071)) + vMundo.y * 1.4) / 0.42, 0.42);
-          vec3 col, pinta;
+          vec3 col, pinta, vidrio = vec3(0.0); float gl = 0.0;
           int T = int(uTipo + 0.5);
           if (T == 4 || T == 5 || T == 6 || T == 8 || T == 3) {
             // suelo, agua y azoteas: el plano, y encima la sombra
@@ -242,6 +252,12 @@ export function crearTinta() {
             pinta = mix(vec3(0.13, 0.2, 0.09), mix(vec3(0.36, 0.46, 0.17), vec3(0.47, 0.5, 0.2), n), smoothstep(0.22, 0.78, tono)) / max(luzColor(luz), vec3(0.3));
           } else if (T == 9) {
             col = uInk * 1.12; pinta = diffuseColor.rgb * 0.9;
+          ${hoyT ? `} else if (T > 12) {
+            // los edificios de 2026 (js/fachadas2026.js)
+            ${tipo === 13 ? 'fachadaHoy(diffuseColor.rgb, pinta, vidrio, gl);' : tipo === 14 ? 'pinta = azoteaHoy(diffuseColor.rgb);' : tipo === 16 ? 'rejaHoy(); pinta = diffuseColor.rgb;' : tipo === 17 ? 'vidrieraHoy(pinta, vidrio, gl);' : 'pinta = diffuseColor.rgb;'}
+            float claridad = dot(mix(pinta, vec3(0.16), gl), vec3(0.3333));
+            col = mix(uInk, uPaper, smoothstep(0.08, 0.72, claridad)) * mix(0.72, 1.045, k);
+            col = mix(col, uInk, raya * (1.0 - k) * 0.3);` : ''}
           } else if (T == 12) {
             col = diffuseColor.rgb * mix(0.65, 1.05, k); pinta = diffuseColor.rgb;
           } else {
@@ -288,6 +304,11 @@ export function crearTinta() {
             float nub = T == 12 ? 1.0 : mix(0.82, 1.0, smoothstep(0.36, 0.56, cfbm(xz * 0.0017 + vec2(uTiempo * 0.0035, 3.1))));
             vec3 c2 = pinta * luzColor(luz) * mix(vec3(1.0), vec3(nub, nub, mix(nub, 1.0, 0.25)), smoothstep(0.4, 0.9, luz) * (1.0 - uAcostar));
             if (T == 8 && uAcostar < 0.5) c2 = rio(vMundo, smoothstep(0.42, 0.94, luz) * mix(0.4, 1.0, nub));
+            if (T > 12) {
+              // sombra más clara que la del resto: en una calle angosta rebota la luz de enfrente
+              c2 = pinta * mix(vec3(0.60, 0.62, 0.70), vec3(1.10, 1.02, 0.90), smoothstep(0.3, 0.95, luz)) * mix(1.0, nub, smoothstep(0.4, 0.9, luz));
+              c2 = mix(c2, vidrio, gl);
+            }
             if (T <= 2 || T == 7 || T == 10) c2 = mix(c2, c2 * 0.7, raya * (1.0 - k) * 0.35);
             col = mix(col, c2, uColor);
           }
