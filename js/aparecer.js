@@ -9,7 +9,7 @@
 //  Si el equipo pide menos movimiento (prefers-reduced-motion), el cambio es directo.
 // =====================================================================
 import * as THREE from 'three';
-import { VERTICE_NACE } from './tinta.js?v=59';
+import { VERTICE_NACE } from './tinta.js?v=60';
 
 const DURA = 1.15, SALE = 0.32, VIAJE = 0.75;   // s: el rebote, lo que tarda en irse lo viejo, y lo que tarda la onda en llegar lejos
 

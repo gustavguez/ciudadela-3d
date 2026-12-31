@@ -13,10 +13,10 @@ import * as THREE from 'three';
 import { QuadBuilder } from './geom.js';
 import { aModelo } from './geo.js';
 import { alturaHoy } from './relieve.js';
-import * as TX from './textures.js';
+import { Paredes, C as CV, RENTA, FRENTE } from './fachadas2026.js';
 
 const { cos, sin, PI, atan2, hypot, floor, min, max } = Math;
-const C = (h) => new THREE.Color(h);
+const C = (h) => new THREE.Color(h), FACHADA = CV(0xe6dcc6);
 const CREMA = C(0xeadfc8), CALIZA = C(0xd9d2c2), ROJIZA = C(0xc4a08e), CHAPA = C(0xb3b1aa), NEGRO = C(0x3f3a35), BLANCO = C(0xf0ebe0), VIDRIO = C(0x5b6870), MADERA = C(0x7a4a34);
 
 // Las medidas a mano están en los metros de Uruguay 3D (al este y al sur de este punto); acá pasan a los del modelo.
@@ -31,7 +31,7 @@ const lados = (p) => { const r = area(p) < 0 ? p : [...p].reverse(); return r.ma
 
 // Arma las piezas en el marco propio de cada frente (+z sale hacia la calle, y desde el piso).
 class Pieza {
-  constructor() { this.liso = new QuadBuilder(); this.fachada = new QuadBuilder(); this.m = new THREE.Matrix4(); }
+  constructor() { this.liso = new QuadBuilder(); this.fachada = new Paredes(); this.m = new THREE.Matrix4(); }
   marco(x, y, z, giro = 0) { this.m.makeRotationY(giro).setPosition(x, y, z); return this; }
   marcoU(x, y, z, giro) { const [a, b] = U(x, z); return this.marco(a, y, b, giroU(giro)); }
   en(x, z, giro, f) { const m = this.m; this.m = m.clone().multiply(new THREE.Matrix4().makeRotationY(giro).setPosition(x, 0, z)); f(); this.m = m; }
@@ -63,8 +63,8 @@ class Pieza {
     const base = this.m.elements[13];
     for (const [k, an] of [p, ...huecos].entries()) for (const [a, b] of lados(an)) {
       const L = hypot(b[0] - a[0], b[1] - a[1]); if (L < 0.05) continue;
-      const s = k ? -1 : 1, n = [-(b[1] - a[1]) / L * s, 0, (b[0] - a[0]) / L * s], q = [[a[0], base + y0, a[1]], [b[0], base + y0, b[1]], [b[0], base + y1, b[1]], [a[0], base + y1, a[1]]], u = max(1, Math.round(L / 3.6));
-      if (piso) this.fachada.quad(q, [[0, y0 / piso], [u, y0 / piso], [u, y1 / piso], [0, y1 / piso]], col, n); else this.liso.quad(q, [[0, 0], [1, 0], [1, 1], [0, 1]], col, n);
+      const s = k ? -1 : 1, n = [-(b[1] - a[1]) / L * s, 0, (b[0] - a[0]) / L * s], q = [[a[0], base + y0, a[1]], [b[0], base + y0, b[1]], [b[0], base + y1, b[1]], [a[0], base + y1, a[1]]];
+      if (piso) this.fachada.pared(a, b, base + y0, base + y1, base, n[0], n[2], FACHADA, piso, Math.round(y1 / piso), RENTA, FRENTE, 0.31); else this.liso.quad(q, [[0, 0], [1, 0], [1, 1], [0, 1]], col, n);
     }
     if (!techo) return;
     const vs = [p, ...huecos].map((r) => r.map(([x, z]) => new THREE.Vector2(x, z))), todos = vs.flat();
@@ -142,7 +142,7 @@ export function tapadoPorLugar(medidos) {
 
 export function buildLugares2026(medidos, { group, add }) {
   const liso = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }); liso.userData.tipo = 'crudo';
-  const fachada = new THREE.MeshLambertMaterial({ map: TX.modernFacadeTexture('muro'), vertexColors: true, side: THREE.DoubleSide }); fachada.userData.tipo = 'pintado';
+  const fachada = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }); fachada.userData.tipo = 'fachada';
   for (const e of medidos.edificios) {
     const F = FICHAS[e.id]; if (!F) continue;
     const [id, armar, info] = F, M = new Pieza(), pos = medio(e.p);
